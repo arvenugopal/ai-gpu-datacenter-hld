@@ -54,14 +54,14 @@
 <path d='M933.0,430 L933.0,251.0 Q933.0,247.0 937.0,247.0 L967.0,247.0 Q971.0,247.0 971.0,251.0 L971.0,430 Z' fill='#2D6DB5'/>
 <text x='952.0' y='448.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#1B2A41' text-anchor='middle'>N2</text>
 <text x='952.0' y='241.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='600' fill='#1B2A41' text-anchor='middle'>20.0</text>
-<path d='M982.0,430 L982.0,332.5 Q982.0,328.5 986.0,328.5 L1016.0,328.5 Q1020.0,328.5 1020.0,332.5 L1020.0,430 Z' fill='#7A4FB3'/>
+<path d='M982.0,430 L982.0,259.4 Q982.0,255.4 986.0,255.4 L1016.0,255.4 Q1020.0,255.4 1020.0,259.4 L1020.0,430 Z' fill='#7A4FB3'/>
 <text x='1001.0' y='448.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#1B2A41' text-anchor='middle'>M1</text>
-<text x='1001.0' y='322.5' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='600' fill='#1B2A41' text-anchor='middle'>11.1</text>
+<text x='1001.0' y='249.4' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='600' fill='#1B2A41' text-anchor='middle'>19.1</text>
 <rect x='80.0' y='470.0' width='14.0' height='14.0' rx='2' fill='#4E8200' stroke='#4E8200' stroke-width='1'/>
 <text x='102.0' y='482.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>Compute</text>
 <rect x='280.0' y='470.0' width='14.0' height='14.0' rx='2' fill='#2D6DB5' stroke='#2D6DB5' stroke-width='1'/>
 <text x='302.0' y='482.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>Network</text>
 <rect x='480.0' y='470.0' width='14.0' height='14.0' rx='2' fill='#7A4FB3' stroke='#7A4FB3' stroke-width='1'/>
 <text x='502.0' y='482.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>Management and storage</text>
-<text x='30.0' y='508.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>Total IT load at maximum: 488 kW. M1 includes vendor allowances that the storage and server quotes replace.</text>
+<text x='30.0' y='508.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>Total IT load at maximum: 496 kW. M1 includes vendor allowances that the storage and server quotes replace.</text>
 </svg>

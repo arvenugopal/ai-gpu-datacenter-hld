@@ -3,49 +3,54 @@
 <rect width='1100' height='520' fill='#FFFFFF'/>
 <text x='30.0' y='38.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='21' font-weight='700' fill='#1B2A41' text-anchor='start'>Phased rollout and gates</text>
 <text x='30.0' y='62.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='400' fill='#5B6B82' text-anchor='start'>Each phase starts only when the gate before it passes</text>
-<rect x='40.0' y='230.0' width='300.0' height='170.0' rx='6' fill='#E8F1DA' stroke='#4E8200' stroke-width='1.5'/>
+<rect x='40.0' y='230.0' width='300.0' height='180.0' rx='6' fill='#E8F1DA' stroke='#4E8200' stroke-width='1.5'/>
 <text x='56.0' y='258.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='16' font-weight='700' fill='#1B2A41' text-anchor='start'>Phase 0: pilot</text>
-<text x='56.0' y='288.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Facility ready for 19 racks</text>
-<text x='56.0' y='312.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Build N1, N2, M1 in full</text>
-<text x='56.0' y='336.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>4 DGX in A01, A02</text>
-<text x='56.0' y='360.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>1 storage appliance</text>
-<rect x='400.0' y='230.0' width='300.0' height='170.0' rx='6' fill='#E8F1DA' stroke='#4E8200' stroke-width='1.5'/>
+<text x='56.0' y='286.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Facility ready for 19 racks</text>
+<text x='56.0' y='310.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Build N1, N2, M1 in full</text>
+<text x='56.0' y='334.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>4 DGX in A01, A02</text>
+<text x='56.0' y='358.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>1 storage appliance</text>
+<text x='56.0' y='382.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Object store, MLflow, gateway</text>
+<rect x='400.0' y='230.0' width='300.0' height='180.0' rx='6' fill='#E8F1DA' stroke='#4E8200' stroke-width='1.5'/>
 <text x='416.0' y='258.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='16' font-weight='700' fill='#1B2A41' text-anchor='start'>Phase 1: full unit</text>
-<text x='416.0' y='288.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>27 more DGX in 14 racks</text>
-<text x='416.0' y='312.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Second storage appliance</text>
-<text x='416.0' y='336.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Full fabric burn-in</text>
-<text x='416.0' y='360.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Slurm and Kubernetes live</text>
-<rect x='760.0' y='230.0' width='300.0' height='170.0' rx='6' fill='#E8F1DA' stroke='#4E8200' stroke-width='1.5'/>
+<text x='416.0' y='286.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>27 more DGX in 14 racks</text>
+<text x='416.0' y='310.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Second storage appliance</text>
+<text x='416.0' y='334.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Full fabric burn-in</text>
+<text x='416.0' y='358.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Slurm and Kubernetes live</text>
+<text x='416.0' y='382.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>First model served end to end</text>
+<rect x='760.0' y='230.0' width='300.0' height='180.0' rx='6' fill='#E8F1DA' stroke='#4E8200' stroke-width='1.5'/>
 <text x='776.0' y='258.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='16' font-weight='700' fill='#1B2A41' text-anchor='start'>Phase 2: service</text>
-<text x='776.0' y='288.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Training and inference</text>
-<text x='776.0' y='312.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>partitions in production</text>
-<text x='776.0' y='336.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Operations hand-over</text>
-<text x='776.0' y='360.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Capacity review at 6 months</text>
+<text x='776.0' y='286.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Training and inference</text>
+<text x='776.0' y='310.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>partitions in production</text>
+<text x='776.0' y='334.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Operations hand-over</text>
+<text x='776.0' y='358.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Capacity review at 6 months</text>
 <polygon points='370,290 386,315 370,340 354,315' fill='#FFFFFF' stroke='#B26B00' stroke-width='2'/>
 <text x='370.0' y='320.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='700' fill='#B26B00' text-anchor='middle'>G1</text>
 <polygon points='730,290 746,315 730,340 714,315' fill='#FFFFFF' stroke='#B26B00' stroke-width='2'/>
 <text x='730.0' y='320.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='700' fill='#B26B00' text-anchor='middle'>G2</text>
-<rect x='40.0' y='90.0' width='300.0' height='120.0' rx='6' fill='#F7F8FA' stroke='#9AA7BA' stroke-width='1'/>
-<text x='56.0' y='114.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13.5' font-weight='700' fill='#5B6B82' text-anchor='start'>Before Phase 0</text>
-<text x='56.0' y='140.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>Gate G0: investment approved</text>
-<text x='56.0' y='160.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>Colo contract: 30 kW per rack,</text>
-<text x='56.0' y='180.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>490 kW IT for the hall</text>
-<text x='56.0' y='200.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>Purchase orders placed</text>
-<path d='M190.0,210.0 L190.0,230.0' fill='none' stroke='#5B6B82' stroke-width='1.5' stroke-dasharray='4 3'/>
-<rect x='400.0' y='90.0' width='300.0' height='120.0' rx='6' fill='#F7F8FA' stroke='#9AA7BA' stroke-width='1'/>
-<text x='416.0' y='114.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13.5' font-weight='700' fill='#5B6B82' text-anchor='start'>Gate G1 needs</text>
-<text x='416.0' y='140.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>Racks A01 and A02 hold</text>
-<text x='416.0' y='160.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>28.6 kW with inlet in range</text>
-<text x='416.0' y='180.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>Pilot benchmarks recorded</text>
-<text x='416.0' y='200.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>Assumptions A3 to A6 replaced</text>
-<path d='M550.0,210.0 L550.0,230.0' fill='none' stroke='#5B6B82' stroke-width='1.5' stroke-dasharray='4 3'/>
-<rect x='760.0' y='90.0' width='300.0' height='120.0' rx='6' fill='#F7F8FA' stroke='#9AA7BA' stroke-width='1'/>
-<text x='776.0' y='114.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13.5' font-weight='700' fill='#5B6B82' text-anchor='start'>Gate G2 needs</text>
-<text x='776.0' y='140.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>All 31 nodes pass burn-in</text>
-<text x='776.0' y='160.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>NCCL and storage targets met</text>
-<text x='776.0' y='180.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>Runbooks and on-call staffed</text>
-<text x='776.0' y='200.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>Security review closed</text>
-<path d='M910.0,210.0 L910.0,230.0' fill='none' stroke='#5B6B82' stroke-width='1.5' stroke-dasharray='4 3'/>
-<text x='30.0' y='440.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#5B6B82' text-anchor='start'>A gate is a go or no-go review. Phase 1 hardware is ordered with Phase 0 but racks are only powered after G1.</text>
-<text x='30.0' y='462.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#5B6B82' text-anchor='start'>Durations come from vendor lead times at order and are tracked in the build plan, not in this HLD.</text>
+<rect x='40.0' y='84.0' width='300.0' height='138.0' rx='6' fill='#F7F8FA' stroke='#9AA7BA' stroke-width='1'/>
+<text x='56.0' y='106.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13.5' font-weight='700' fill='#5B6B82' text-anchor='start'>Before Phase 0</text>
+<text x='56.0' y='132.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>Gate G0: investment approved</text>
+<text x='56.0' y='151.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>Colo contract: 30 kW per rack,</text>
+<text x='56.0' y='170.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>500 kW IT for the hall</text>
+<text x='56.0' y='189.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>Purchase orders placed</text>
+<text x='56.0' y='208.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>NVIDIA support position for K8s</text>
+<path d='M190.0,222.0 L190.0,230.0' fill='none' stroke='#5B6B82' stroke-width='1.5' stroke-dasharray='4 3'/>
+<rect x='400.0' y='84.0' width='300.0' height='138.0' rx='6' fill='#F7F8FA' stroke='#9AA7BA' stroke-width='1'/>
+<text x='416.0' y='106.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13.5' font-weight='700' fill='#5B6B82' text-anchor='start'>Gate G1 needs</text>
+<text x='416.0' y='132.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>Racks A01 and A02 hold</text>
+<text x='416.0' y='151.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>28.6 kW with inlet in range</text>
+<text x='416.0' y='170.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>Pilot benchmarks recorded</text>
+<text x='416.0' y='189.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>Assumptions A3 to A6 replaced</text>
+<text x='416.0' y='208.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>Inference baseline on 1 DGX</text>
+<path d='M550.0,222.0 L550.0,230.0' fill='none' stroke='#5B6B82' stroke-width='1.5' stroke-dasharray='4 3'/>
+<rect x='760.0' y='84.0' width='300.0' height='138.0' rx='6' fill='#F7F8FA' stroke='#9AA7BA' stroke-width='1'/>
+<text x='776.0' y='106.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13.5' font-weight='700' fill='#5B6B82' text-anchor='start'>Gate G2 needs</text>
+<text x='776.0' y='132.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>All 31 nodes pass burn-in</text>
+<text x='776.0' y='151.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>NCCL and storage targets met</text>
+<text x='776.0' y='170.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>Runbooks and on-call staffed</text>
+<text x='776.0' y='189.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>Security review closed</text>
+<text x='776.0' y='208.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>Data to endpoint test passed</text>
+<path d='M910.0,222.0 L910.0,230.0' fill='none' stroke='#5B6B82' stroke-width='1.5' stroke-dasharray='4 3'/>
+<text x='30.0' y='446.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#5B6B82' text-anchor='start'>A gate is a go or no-go review. Phase 1 hardware is ordered with Phase 0 but racks are only powered after G1.</text>
+<text x='30.0' y='468.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#5B6B82' text-anchor='start'>Durations come from vendor lead times at order and are tracked in the build plan, not in this HLD.</text>
 </svg>

@@ -1,4 +1,4 @@
-"""Build the HLD v3.0 PDF (docs/pack/02-hld.pdf) from docs/HLD.md.
+"""Build the HLD PDF (docs/pack/02-hld.pdf) from docs/HLD.md.
 
     python -m pip install -e ".[pack]"
     python tools/hld_figures.py
@@ -30,11 +30,11 @@ CSS = build_pack.CSS.replace(
 COVER = (
     "<section class='cover'><div class='band'></div><div class='inner'>"
     "<div class='kicker'>KSA-DES-002 &middot; High-level design</div>"
-    "<h1>AI training cluster<br>One DGX B200 scalable unit</h1>"
+    "<h1>AI training cluster and AI platform<br>One DGX B200 scalable unit</h1>"
     "<div class='sub'>31 DGX B200, 248 GPUs, one Singapore colocation hall<br>"
-    "Bill of materials, racks, power, fabrics, storage, cost, rollout and acceptance<br>"
+    "Racks, power, fabrics, storage, AI platform, cost, rollout and acceptance<br>"
     "Reference design. Nothing is bought or deployed.</div>"
-    "</div><div class='meta'>Venugopal A.R. &middot; Version 3.0 &middot; December 2026</div></section>"
+    "</div><div class='meta'>Venugopal A.R. &middot; Version 3.1 &middot; December 2026</div></section>"
 )
 
 

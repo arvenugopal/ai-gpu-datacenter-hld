@@ -71,10 +71,11 @@ def racks():
             out.append((f"{row}0{i}", "compute", f"{dgx} x DGX B200", dgx * DGX_KW))
     n1 = 8 * QM9700_KW + SN2201_KW * 2
     n2 = 8 * QM9700_KW + 2 * SN5600_KW + 2 * 1.0 + SN2201_KW
-    m1 = 5 * 1.0 + 2 * 3.0 + SN2201_KW
+    # 5 management servers, 2 storage appliances, 3 service nodes, 4 object store nodes
+    m1 = 5 * 1.0 + 2 * 3.0 + 3 * 1.0 + 4 * 1.25 + SN2201_KW
     out.append(("N1", "network", "8 compute leaf", n1))
     out.append(("N2", "network", "spine, storage, in-band, UFM", n2))
-    out.append(("M1", "mgmt", "5 servers, 2 storage", m1))
+    out.append(("M1", "mgmt", "servers, storage, object store", m1))
     assert n == 31
     return out
 
@@ -196,6 +197,10 @@ def elevations():
             + [
                 (15, 2, "Storage appliance 1", STO),
                 (18, 2, "Storage appliance 2", STO),
+            ]
+            + [(21 + 2 * i, 2, f"Service node {i + 1}", MGT) for i in range(3)]
+            + [(28 + 2 * i, 2, f"Object store node {i + 1}", STO) for i in range(4)]
+            + [
                 (40, 1, "SN2201 OOB", "#F2F4F7"),
             ],
         ),
@@ -236,7 +241,7 @@ def elevations():
         t(
             30,
             top + units * U + 54,
-            "Storage appliance and management server heights are placeholders until the vendor quotes; the LLD fixes every U position.",
+            "Storage, object store, management and service node heights are placeholders until the vendor quotes; the LLD fixes every U position.",
             12,
             400,
             SUB,
@@ -344,6 +349,7 @@ def phases():
                 "Build N1, N2, M1 in full",
                 "4 DGX in A01, A02",
                 "1 storage appliance",
+                "Object store, MLflow, gateway",
             ],
             GPU,
         ),
@@ -355,6 +361,7 @@ def phases():
                 "Second storage appliance",
                 "Full fabric burn-in",
                 "Slurm and Kubernetes live",
+                "First model served end to end",
             ],
             GPU,
         ),
@@ -371,10 +378,10 @@ def phases():
         ),
     ]
     for x, title, lines, fill in boxes:
-        b.append(r(x, 230, 300, 170, fill, ACCENT, 6, 1.5))
+        b.append(r(x, 230, 300, 180, fill, ACCENT, 6, 1.5))
         b.append(t(x + 16, 258, title, 16, 700))
         for i, s in enumerate(lines):
-            b.append(t(x + 16, 288 + i * 24, s, 13, 400))
+            b.append(t(x + 16, 286 + i * 24, s, 13, 400))
     for x, g in ((340, "G1"), (700, "G2")):
         b.append(
             f"<polygon points='{x + 30},{290} {x + 46},{315} {x + 30},{340} {x + 14},{315}' fill='#FFFFFF' stroke='{AMBER}' stroke-width='2'/>"
@@ -387,8 +394,9 @@ def phases():
             [
                 "Gate G0: investment approved",
                 "Colo contract: 30 kW per rack,",
-                "490 kW IT for the hall",
+                "500 kW IT for the hall",
                 "Purchase orders placed",
+                "NVIDIA support position for K8s",
             ],
         ),
         (
@@ -399,6 +407,7 @@ def phases():
                 "28.6 kW with inlet in range",
                 "Pilot benchmarks recorded",
                 "Assumptions A3 to A6 replaced",
+                "Inference baseline on 1 DGX",
             ],
         ),
         (
@@ -409,19 +418,20 @@ def phases():
                 "NCCL and storage targets met",
                 "Runbooks and on-call staffed",
                 "Security review closed",
+                "Data to endpoint test passed",
             ],
         ),
     ]
     for x, title, lines in deps:
-        b.append(r(x, 90, 300, 120, "#F7F8FA", LINE, 6))
-        b.append(t(x + 16, 114, title, 13.5, 700, SUB))
+        b.append(r(x, 84, 300, 138, "#F7F8FA", LINE, 6))
+        b.append(t(x + 16, 106, title, 13.5, 700, SUB))
         for i, s in enumerate(lines):
-            b.append(t(x + 16, 140 + i * 20, s, 12.5, 400))
-        b.append(ln(x + 150, 210, x + 150, 230, SUB, 1.5, "4 3"))
+            b.append(t(x + 16, 132 + i * 19, s, 12.5, 400))
+        b.append(ln(x + 150, 222, x + 150, 230, SUB, 1.5, "4 3"))
     b.append(
         t(
             30,
-            440,
+            446,
             "A gate is a go or no-go review. Phase 1 hardware is ordered with Phase 0 but racks are only powered after G1.",
             12.5,
             400,
@@ -431,7 +441,7 @@ def phases():
     b.append(
         t(
             30,
-            462,
+            468,
             "Durations come from vendor lead times at order and are tracked in the build plan, not in this HLD.",
             12.5,
             400,
@@ -492,12 +502,114 @@ def power_chart():
     )
 
 
+def ai_platform():
+    W, H = 1100, 640
+    b = [
+        "<defs><marker id='ah' markerWidth='10' markerHeight='8' refX='9' refY='4' orient='auto'>"
+        f"<path d='M0,0 L10,4 L0,8 Z' fill='{SUB}'/></marker></defs>"
+    ]
+
+    def arrow(x1, y1, x2, y2, dash=None):
+        d = f" stroke-dasharray='{dash}'" if dash else ""
+        return (
+            f"<path d='M{x1:.1f},{y1:.1f} L{x2:.1f},{y2:.1f}' fill='none' stroke='{SUB}' "
+            f"stroke-width='1.6' marker-end='url(#ah)'{d}/>"
+        )
+
+    TRAIN, SERVE, SVC, GATE = GPU, COLD, MGT, STO
+    bw, bh = 180, 78
+
+    def box(x, y, title, l1, l2, fill):
+        b.append(r(x, y, bw, bh, fill, LINE, 6, 1.2))
+        b.append(t(x + 12, y + 24, title, 13.5, 700))
+        b.append(t(x + 12, y + 45, l1, 11.5, 400, SUB))
+        b.append(t(x + 12, y + 62, l2, 11.5, 400, SUB))
+
+    y1, y2 = 110, 290
+    xs = [40, 255, 470, 685, 900]
+    row1 = [
+        ("Data intake", "Review for rights and PDPA", "Dataset register", SVC),
+        ("Object store", "1 PB usable, S3 API", "Raw, curated, archive", SVC),
+        ("Prepare data", "Clean, dedupe, tokenise", "Slurm jobs", TRAIN),
+        ("Train or fine-tune", "NeMo, FP8, Slurm, pyxis", "27 DGX partition", TRAIN),
+        ("Checkpoints", "Parallel file system", "Archived to object store", TRAIN),
+    ]
+    for x, (a, c, d, f) in zip(xs, row1, strict=True):
+        box(x, y1, a, c, d, f)
+    for i in range(4):
+        b.append(arrow(xs[i] + bw, y1 + bh / 2, xs[i + 1] - 4, y1 + bh / 2))
+    row2 = [
+        ("Applications", "Internal apps and agents", "One API key per team", "#FFFFFF"),
+        ("Gateway", "Auth, quotas, request log", "NeMo Guardrails rails", SVC),
+        ("Serve", "NIM or vLLM, OpenAI API", "Kubernetes, 4 DGX", SERVE),
+        ("Registry", "MLflow, lineage, aliases", "Alias decides what serves", SVC),
+        ("Eval gate", "lm-eval-harness and", "team task tests", GATE),
+    ]
+    for x, (a, c, d, f) in zip(xs, row2, strict=True):
+        box(x, y2, a, c, d, f)
+    b.append(arrow(xs[4] + bw / 2, y1 + bh, xs[4] + bw / 2, y2 - 4))
+    for i in range(4, 0, -1):
+        b.append(arrow(xs[i], y2 + bh / 2, xs[i - 1] + bw + 4, y2 + bh / 2))
+    b.append(t(xs[4] + bw / 2 + 8, y1 + bh + 58, "candidate", 11, 600, SUB))
+    b.append(t((xs[3] + xs[4] + bw) / 2, y2 - 8, "pass", 11, 600, AMBER, "middle"))
+    b.append(t((xs[2] + xs[3] + bw) / 2, y2 - 8, "alias moves", 11, 600, SUB, "middle"))
+
+    my = 440
+    b.append(r(40, my, 1040, 64, "#F7F8FA", LINE, 6))
+    b.append(t(56, my + 26, "Monitor", 13.5, 700))
+    b.append(
+        t(
+            56,
+            my + 47,
+            "DCGM GPU metrics, Slurm and Kubernetes jobs, tokens per second, time to first token, errors, "
+            "guardrail blocks. Prometheus, kept in Singapore",
+            11.5,
+            400,
+            SUB,
+        )
+    )
+    for x in (xs[2], xs[1]):
+        b.append(ln(x + bw / 2, y2 + bh, x + bw / 2, my, SUB, 1.2, "4 3"))
+    b.append(ln(xs[0] + bw / 2, my, xs[0] + bw / 2, y2 + bh + 30, SUB, 1.2, "4 3"))
+    b.append(t(xs[0] + bw / 2 + 8, y2 + bh + 46, "feedback and new data", 11, 600, SUB))
+    b.append(arrow(xs[0] + bw / 2, y2 + bh + 30, xs[0] + bw / 2 + 0.01, y1 + bh + 4, "4 3"))
+
+    lx, ly = 40, 548
+    for fill, label in (
+        (TRAIN, "Training partition, 27 DGX"),
+        (SERVE, "Inference partition, 4 DGX"),
+        (SVC, "Service nodes and rack M1"),
+        (GATE, "Promotion check"),
+    ):
+        b.append(r(lx, ly, 16, 16, fill, LINE, 3))
+        b.append(t(lx + 24, ly + 13, label, 12.5))
+        lx += 250
+    b.append(
+        t(
+            30,
+            606,
+            "A model reaches an application only through the eval gate and a registry alias. Rollback moves the alias back.",
+            12.5,
+            400,
+            SUB,
+        )
+    )
+    return svg(
+        W,
+        H,
+        "AI platform: from data to a served model",
+        "Components and where they run. Details in HLD section 11",
+        b,
+    )
+
+
 FIGURES = {
     "hld3-01-floor-layout.svg": floor_plan,
     "hld3-02-rack-elevations.svg": elevations,
     "hld3-03-compute-fabric.svg": fabric,
     "hld3-04-phases.svg": phases,
     "hld3-05-rack-power.svg": power_chart,
+    "hld3-06-ai-platform.svg": ai_platform,
 }
 
 

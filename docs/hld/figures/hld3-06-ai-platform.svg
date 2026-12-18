@@ -1,0 +1,76 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1100' height='640' viewBox='0 0 1100 640' role='img' aria-label='AI platform: from data to a served model'>
+<title>AI platform: from data to a served model</title>
+<rect width='1100' height='640' fill='#FFFFFF'/>
+<text x='30.0' y='38.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='21' font-weight='700' fill='#1B2A41' text-anchor='start'>AI platform: from data to a served model</text>
+<text x='30.0' y='62.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='400' fill='#5B6B82' text-anchor='start'>Components and where they run. Details in HLD section 11</text>
+<defs><marker id='ah' markerWidth='10' markerHeight='8' refX='9' refY='4' orient='auto'><path d='M0,0 L10,4 L0,8 Z' fill='#5B6B82'/></marker></defs>
+<rect x='40.0' y='110.0' width='180.0' height='78.0' rx='6' fill='#EDE7F6' stroke='#9AA7BA' stroke-width='1.2'/>
+<text x='52.0' y='134.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13.5' font-weight='700' fill='#1B2A41' text-anchor='start'>Data intake</text>
+<text x='52.0' y='155.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='start'>Review for rights and PDPA</text>
+<text x='52.0' y='172.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='start'>Dataset register</text>
+<rect x='255.0' y='110.0' width='180.0' height='78.0' rx='6' fill='#EDE7F6' stroke='#9AA7BA' stroke-width='1.2'/>
+<text x='267.0' y='134.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13.5' font-weight='700' fill='#1B2A41' text-anchor='start'>Object store</text>
+<text x='267.0' y='155.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='start'>1 PB usable, S3 API</text>
+<text x='267.0' y='172.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='start'>Raw, curated, archive</text>
+<rect x='470.0' y='110.0' width='180.0' height='78.0' rx='6' fill='#E8F1DA' stroke='#9AA7BA' stroke-width='1.2'/>
+<text x='482.0' y='134.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13.5' font-weight='700' fill='#1B2A41' text-anchor='start'>Prepare data</text>
+<text x='482.0' y='155.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='start'>Clean, dedupe, tokenise</text>
+<text x='482.0' y='172.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='start'>Slurm jobs</text>
+<rect x='685.0' y='110.0' width='180.0' height='78.0' rx='6' fill='#E8F1DA' stroke='#9AA7BA' stroke-width='1.2'/>
+<text x='697.0' y='134.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13.5' font-weight='700' fill='#1B2A41' text-anchor='start'>Train or fine-tune</text>
+<text x='697.0' y='155.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='start'>NeMo, FP8, Slurm, pyxis</text>
+<text x='697.0' y='172.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='start'>27 DGX partition</text>
+<rect x='900.0' y='110.0' width='180.0' height='78.0' rx='6' fill='#E8F1DA' stroke='#9AA7BA' stroke-width='1.2'/>
+<text x='912.0' y='134.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13.5' font-weight='700' fill='#1B2A41' text-anchor='start'>Checkpoints</text>
+<text x='912.0' y='155.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='start'>Parallel file system</text>
+<text x='912.0' y='172.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='start'>Archived to object store</text>
+<path d='M220.0,149.0 L251.0,149.0' fill='none' stroke='#5B6B82' stroke-width='1.6' marker-end='url(#ah)'/>
+<path d='M435.0,149.0 L466.0,149.0' fill='none' stroke='#5B6B82' stroke-width='1.6' marker-end='url(#ah)'/>
+<path d='M650.0,149.0 L681.0,149.0' fill='none' stroke='#5B6B82' stroke-width='1.6' marker-end='url(#ah)'/>
+<path d='M865.0,149.0 L896.0,149.0' fill='none' stroke='#5B6B82' stroke-width='1.6' marker-end='url(#ah)'/>
+<rect x='40.0' y='290.0' width='180.0' height='78.0' rx='6' fill='#FFFFFF' stroke='#9AA7BA' stroke-width='1.2'/>
+<text x='52.0' y='314.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13.5' font-weight='700' fill='#1B2A41' text-anchor='start'>Applications</text>
+<text x='52.0' y='335.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='start'>Internal apps and agents</text>
+<text x='52.0' y='352.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='start'>One API key per team</text>
+<rect x='255.0' y='290.0' width='180.0' height='78.0' rx='6' fill='#EDE7F6' stroke='#9AA7BA' stroke-width='1.2'/>
+<text x='267.0' y='314.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13.5' font-weight='700' fill='#1B2A41' text-anchor='start'>Gateway</text>
+<text x='267.0' y='335.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='start'>Auth, quotas, request log</text>
+<text x='267.0' y='352.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='start'>NeMo Guardrails rails</text>
+<rect x='470.0' y='290.0' width='180.0' height='78.0' rx='6' fill='#E3F2FB' stroke='#9AA7BA' stroke-width='1.2'/>
+<text x='482.0' y='314.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13.5' font-weight='700' fill='#1B2A41' text-anchor='start'>Serve</text>
+<text x='482.0' y='335.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='start'>NIM or vLLM, OpenAI API</text>
+<text x='482.0' y='352.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='start'>Kubernetes, 4 DGX</text>
+<rect x='685.0' y='290.0' width='180.0' height='78.0' rx='6' fill='#EDE7F6' stroke='#9AA7BA' stroke-width='1.2'/>
+<text x='697.0' y='314.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13.5' font-weight='700' fill='#1B2A41' text-anchor='start'>Registry</text>
+<text x='697.0' y='335.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='start'>MLflow, lineage, aliases</text>
+<text x='697.0' y='352.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='start'>Alias decides what serves</text>
+<rect x='900.0' y='290.0' width='180.0' height='78.0' rx='6' fill='#FFF1D6' stroke='#9AA7BA' stroke-width='1.2'/>
+<text x='912.0' y='314.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13.5' font-weight='700' fill='#1B2A41' text-anchor='start'>Eval gate</text>
+<text x='912.0' y='335.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='start'>lm-eval-harness and</text>
+<text x='912.0' y='352.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='start'>team task tests</text>
+<path d='M990.0,188.0 L990.0,286.0' fill='none' stroke='#5B6B82' stroke-width='1.6' marker-end='url(#ah)'/>
+<path d='M900.0,329.0 L869.0,329.0' fill='none' stroke='#5B6B82' stroke-width='1.6' marker-end='url(#ah)'/>
+<path d='M685.0,329.0 L654.0,329.0' fill='none' stroke='#5B6B82' stroke-width='1.6' marker-end='url(#ah)'/>
+<path d='M470.0,329.0 L439.0,329.0' fill='none' stroke='#5B6B82' stroke-width='1.6' marker-end='url(#ah)'/>
+<path d='M255.0,329.0 L224.0,329.0' fill='none' stroke='#5B6B82' stroke-width='1.6' marker-end='url(#ah)'/>
+<text x='998.0' y='246.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#5B6B82' text-anchor='start'>candidate</text>
+<text x='882.5' y='282.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#B26B00' text-anchor='middle'>pass</text>
+<text x='667.5' y='282.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#5B6B82' text-anchor='middle'>alias moves</text>
+<rect x='40.0' y='440.0' width='1040.0' height='64.0' rx='6' fill='#F7F8FA' stroke='#9AA7BA' stroke-width='1'/>
+<text x='56.0' y='466.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13.5' font-weight='700' fill='#1B2A41' text-anchor='start'>Monitor</text>
+<text x='56.0' y='487.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='start'>DCGM GPU metrics, Slurm and Kubernetes jobs, tokens per second, time to first token, errors, guardrail blocks. Prometheus, kept in Singapore</text>
+<path d='M560.0,368.0 L560.0,440.0' fill='none' stroke='#5B6B82' stroke-width='1.2' stroke-dasharray='4 3'/>
+<path d='M345.0,368.0 L345.0,440.0' fill='none' stroke='#5B6B82' stroke-width='1.2' stroke-dasharray='4 3'/>
+<path d='M130.0,440.0 L130.0,398.0' fill='none' stroke='#5B6B82' stroke-width='1.2' stroke-dasharray='4 3'/>
+<text x='138.0' y='414.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#5B6B82' text-anchor='start'>feedback and new data</text>
+<path d='M130.0,398.0 L130.0,192.0' fill='none' stroke='#5B6B82' stroke-width='1.6' marker-end='url(#ah)' stroke-dasharray='4 3'/>
+<rect x='40.0' y='548.0' width='16.0' height='16.0' rx='3' fill='#E8F1DA' stroke='#9AA7BA' stroke-width='1'/>
+<text x='64.0' y='561.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>Training partition, 27 DGX</text>
+<rect x='290.0' y='548.0' width='16.0' height='16.0' rx='3' fill='#E3F2FB' stroke='#9AA7BA' stroke-width='1'/>
+<text x='314.0' y='561.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>Inference partition, 4 DGX</text>
+<rect x='540.0' y='548.0' width='16.0' height='16.0' rx='3' fill='#EDE7F6' stroke='#9AA7BA' stroke-width='1'/>
+<text x='564.0' y='561.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>Service nodes and rack M1</text>
+<rect x='790.0' y='548.0' width='16.0' height='16.0' rx='3' fill='#FFF1D6' stroke='#9AA7BA' stroke-width='1'/>
+<text x='814.0' y='561.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>Promotion check</text>
+<text x='30.0' y='606.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#5B6B82' text-anchor='start'>A model reaches an application only through the eval gate and a registry alias. Rollback moves the alias back.</text>
+</svg>
