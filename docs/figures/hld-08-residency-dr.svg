@@ -1,0 +1,75 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='560' viewBox='0 0 1000 560' role='img' aria-label='Data residency and disaster recovery'>
+<title>Data residency and disaster recovery</title>
+<defs><marker id='m2E8B57' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#2E8B57'/></marker><marker id='mD08A12' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#D08A12'/></marker></defs>
+<rect width='1000' height='560' fill='#FFFFFF'/>
+<text x='30.0' y='38.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='21' font-weight='700' fill='#1B2A41' text-anchor='start'>Data residency and disaster recovery</text>
+<text x='30.0' y='62.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='400' fill='#5B6B82' text-anchor='start'>What stays in each country, what moves, and how each service recovers</text>
+<rect x='30.0' y='84.0' width='280.0' height='300.0' rx='12' fill='#F4F6FA' stroke='#D5DBE5' stroke-width='1.2'/>
+<text x='46.0' y='108.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#5B6B82' text-anchor='start'>SIN1 Singapore</text>
+<text x='46.0' y='128.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#C0392B' text-anchor='start'>Stays in site</text>
+<rect x='46.0' y='142.0' width='248.0' height='34.0' rx='6' fill='#FFFFFF' stroke='#D5DBE5' stroke-width='1.0'/>
+<rect x='46.0' y='142.0' width='6.0' height='34.0' rx='3' fill='#C0392B'/>
+<text x='64.0' y='164.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Prompts and outputs</text>
+<rect x='46.0' y='186.0' width='248.0' height='34.0' rx='6' fill='#FFFFFF' stroke='#D5DBE5' stroke-width='1.0'/>
+<rect x='46.0' y='186.0' width='6.0' height='34.0' rx='3' fill='#C0392B'/>
+<text x='64.0' y='208.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Request and audit logs</text>
+<rect x='46.0' y='230.0' width='248.0' height='34.0' rx='6' fill='#FFFFFF' stroke='#D5DBE5' stroke-width='1.0'/>
+<rect x='46.0' y='230.0' width='6.0' height='34.0' rx='3' fill='#C0392B'/>
+<text x='64.0' y='252.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Fine-tuning data</text>
+<rect x='46.0' y='274.0' width='248.0' height='34.0' rx='6' fill='#FFFFFF' stroke='#D5DBE5' stroke-width='1.0'/>
+<rect x='46.0' y='274.0' width='6.0' height='34.0' rx='3' fill='#C0392B'/>
+<text x='64.0' y='296.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Retrieval indexes</text>
+<rect x='46.0' y='318.0' width='248.0' height='34.0' rx='6' fill='#FFFFFF' stroke='#D5DBE5' stroke-width='1.0'/>
+<rect x='46.0' y='318.0' width='6.0' height='34.0' rx='3' fill='#C0392B'/>
+<text x='64.0' y='340.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Checkpoints</text>
+<rect x='690.0' y='84.0' width='280.0' height='300.0' rx='12' fill='#F4F6FA' stroke='#D5DBE5' stroke-width='1.2'/>
+<text x='706.0' y='108.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#5B6B82' text-anchor='start'>MAA1 Chennai</text>
+<text x='706.0' y='128.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#C0392B' text-anchor='start'>Stays in site</text>
+<rect x='706.0' y='142.0' width='248.0' height='34.0' rx='6' fill='#FFFFFF' stroke='#D5DBE5' stroke-width='1.0'/>
+<rect x='706.0' y='142.0' width='6.0' height='34.0' rx='3' fill='#C0392B'/>
+<text x='724.0' y='164.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Prompts and outputs</text>
+<rect x='706.0' y='186.0' width='248.0' height='34.0' rx='6' fill='#FFFFFF' stroke='#D5DBE5' stroke-width='1.0'/>
+<rect x='706.0' y='186.0' width='6.0' height='34.0' rx='3' fill='#C0392B'/>
+<text x='724.0' y='208.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Request and audit logs</text>
+<rect x='706.0' y='230.0' width='248.0' height='34.0' rx='6' fill='#FFFFFF' stroke='#D5DBE5' stroke-width='1.0'/>
+<rect x='706.0' y='230.0' width='6.0' height='34.0' rx='3' fill='#C0392B'/>
+<text x='724.0' y='252.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Fine-tuning data</text>
+<rect x='706.0' y='274.0' width='248.0' height='34.0' rx='6' fill='#FFFFFF' stroke='#D5DBE5' stroke-width='1.0'/>
+<rect x='706.0' y='274.0' width='6.0' height='34.0' rx='3' fill='#C0392B'/>
+<text x='724.0' y='296.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Retrieval indexes</text>
+<rect x='706.0' y='318.0' width='248.0' height='34.0' rx='6' fill='#FFFFFF' stroke='#D5DBE5' stroke-width='1.0'/>
+<rect x='706.0' y='318.0' width='6.0' height='34.0' rx='3' fill='#C0392B'/>
+<text x='724.0' y='340.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Checkpoints</text>
+<path d='M330.0,150.0 L670.0,150.0' fill='none' stroke='#2E8B57' stroke-width='3' marker-end='url(#m2E8B57)' marker-start='url(#m2E8B57)'/>
+<text x='500.0' y='138.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#2E8B57' text-anchor='middle'>Signed base model weights</text>
+<text x='500.0' y='172.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#5B6B82' text-anchor='middle'>registry to registry, verified on pull</text>
+<path d='M330.0,236.0 L670.0,236.0' fill='none' stroke='#C0392B' stroke-width='3' stroke-dasharray='7 5'/>
+<text x='500.0' y='208.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#C0392B' text-anchor='middle'>Tenant data: blocked</text>
+<text x='500.0' y='274.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#5B6B82' text-anchor='middle'>gateway policy, network ACLs, audit</text>
+<rect x='482.0' y='218.0' width='36.0' height='36.0' rx='18' fill='#FFFFFF' stroke='#C0392B' stroke-width='2.5'/>
+<path d='M490.0,226.0 L510.0,246.0' fill='none' stroke='#C0392B' stroke-width='2.5'/>
+<path d='M510.0,226.0 L490.0,246.0' fill='none' stroke='#C0392B' stroke-width='2.5'/>
+<path d='M330,346 C430,318 570,318 670,346' fill='none' stroke='#D08A12' stroke-width='2.5' stroke-dasharray='6 4' marker-end='url(#mD08A12)' marker-start='url(#mD08A12)'/>
+<text x='500.0' y='306.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#D08A12' text-anchor='middle'>Opt-in failover (per tenant contract)</text>
+<text x='500.0' y='368.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#5B6B82' text-anchor='middle'>endpoint in both sites; default is no cross-border</text>
+<rect x='30.0' y='410.0' width='218.0' height='118.0' rx='10' fill='#FFFFFF' stroke='#D5DBE5' stroke-width='1.2'/>
+<rect x='30.0' y='410.0' width='6.0' height='118.0' rx='3' fill='#5E9C00'/>
+<text x='52.0' y='471.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='26' font-weight='800' fill='#5E9C00' text-anchor='start'>30 min</text>
+<text x='52.0' y='495.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#5B6B82' text-anchor='start'>training RPO</text>
+<text x='52.0' y='511.9' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#5B6B82' text-anchor='start'>latest checkpoint</text>
+<rect x='270.0' y='410.0' width='218.0' height='118.0' rx='10' fill='#FFFFFF' stroke='#D5DBE5' stroke-width='1.2'/>
+<rect x='270.0' y='410.0' width='6.0' height='118.0' rx='3' fill='#3F6E00'/>
+<text x='292.0' y='471.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='26' font-weight='800' fill='#3F6E00' text-anchor='start'>N+1</text>
+<text x='292.0' y='495.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#5B6B82' text-anchor='start'>inference inside each site</text>
+<text x='292.0' y='511.9' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#5B6B82' text-anchor='start'>stateless serving</text>
+<rect x='510.0' y='410.0' width='218.0' height='118.0' rx='10' fill='#FFFFFF' stroke='#D5DBE5' stroke-width='1.2'/>
+<rect x='510.0' y='410.0' width='6.0' height='118.0' rx='3' fill='#3D4F7A'/>
+<text x='532.0' y='471.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='26' font-weight='800' fill='#3D4F7A' text-anchor='start'>Daily</text>
+<text x='532.0' y='495.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#5B6B82' text-anchor='start'>Slurm DB, etcd, Terraform</text>
+<text x='532.0' y='511.9' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#5B6B82' text-anchor='start'>state backed up in site</text>
+<rect x='750.0' y='410.0' width='218.0' height='118.0' rx='10' fill='#FFFFFF' stroke='#D5DBE5' stroke-width='1.2'/>
+<rect x='750.0' y='410.0' width='6.0' height='118.0' rx='3' fill='#7A5AA6'/>
+<text x='772.0' y='471.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='26' font-weight='800' fill='#7A5AA6' text-anchor='start'>30 days</text>
+<text x='772.0' y='495.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#5B6B82' text-anchor='start'>checkpoint archive</text>
+<text x='772.0' y='511.9' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#5B6B82' text-anchor='start'>every 6th to object</text>
+</svg>

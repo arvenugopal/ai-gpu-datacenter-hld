@@ -1,0 +1,66 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='600' viewBox='0 0 1000 600' role='img' aria-label='Power distribution for a GPU rack'>
+<title>Power distribution for a GPU rack</title>
+<defs><marker id='m2F6DB5' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#2F6DB5'/></marker><marker id='mA8571C' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#A8571C'/></marker></defs>
+<rect width='1000' height='600' fill='#FFFFFF'/>
+<text x='30.0' y='38.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='21' font-weight='700' fill='#1B2A41' text-anchor='start'>Power distribution for a GPU rack</text>
+<text x='30.0' y='62.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='400' fill='#5B6B82' text-anchor='start'>Two independent paths; one side alone can carry the whole rack</text>
+<rect x='60.0' y='86.0' width='380.0' height='48.0' rx='8' fill='#2F6DB5'/>
+<text x='250.0' y='114.5' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Utility and generator path A</text>
+<rect x='60.0' y='154.0' width='380.0' height='48.0' rx='8' fill='#2F6DB5'/>
+<text x='250.0' y='182.5' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#FFFFFF' text-anchor='middle'>UPS A (colo, 2N)</text>
+<rect x='60.0' y='222.0' width='380.0' height='48.0' rx='8' fill='#2F6DB5'/>
+<text x='250.0' y='250.5' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Floor PDU / busway A</text>
+<path d='M250.0,134.0 L250.0,154.0' fill='none' stroke='#2F6DB5' stroke-width='2.5' marker-end='url(#m2F6DB5)'/>
+<path d='M250.0,202.0 L250.0,222.0' fill='none' stroke='#2F6DB5' stroke-width='2.5' marker-end='url(#m2F6DB5)'/>
+<rect x='80.0' y='300.0' width='150.0' height='58.0' rx='8' fill='#FFFFFF' stroke='#2F6DB5' stroke-width='1.0'/>
+<text x='155.0' y='325.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#1B2A41' text-anchor='middle'>Rack PDU A1</text>
+<text x='155.0' y='344.5' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#1B2A41' text-anchor='middle'>415 V 3-phase 63 A</text>
+<path d='M250.0,270.0 L155.0,300.0' fill='none' stroke='#2F6DB5' stroke-width='2' marker-end='url(#m2F6DB5)'/>
+<rect x='270.0' y='300.0' width='150.0' height='58.0' rx='8' fill='#FFFFFF' stroke='#2F6DB5' stroke-width='1.0'/>
+<text x='345.0' y='325.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#1B2A41' text-anchor='middle'>Rack PDU A2</text>
+<text x='345.0' y='344.5' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#1B2A41' text-anchor='middle'>415 V 3-phase 63 A</text>
+<path d='M250.0,270.0 L345.0,300.0' fill='none' stroke='#2F6DB5' stroke-width='2' marker-end='url(#m2F6DB5)'/>
+<rect x='560.0' y='86.0' width='380.0' height='48.0' rx='8' fill='#A8571C'/>
+<text x='750.0' y='114.5' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Utility and generator path B</text>
+<rect x='560.0' y='154.0' width='380.0' height='48.0' rx='8' fill='#A8571C'/>
+<text x='750.0' y='182.5' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#FFFFFF' text-anchor='middle'>UPS B (colo, 2N)</text>
+<rect x='560.0' y='222.0' width='380.0' height='48.0' rx='8' fill='#A8571C'/>
+<text x='750.0' y='250.5' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Floor PDU / busway B</text>
+<path d='M750.0,134.0 L750.0,154.0' fill='none' stroke='#A8571C' stroke-width='2.5' marker-end='url(#mA8571C)'/>
+<path d='M750.0,202.0 L750.0,222.0' fill='none' stroke='#A8571C' stroke-width='2.5' marker-end='url(#mA8571C)'/>
+<rect x='580.0' y='300.0' width='150.0' height='58.0' rx='8' fill='#FFFFFF' stroke='#A8571C' stroke-width='1.0'/>
+<text x='655.0' y='325.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#1B2A41' text-anchor='middle'>Rack PDU B1</text>
+<text x='655.0' y='344.5' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#1B2A41' text-anchor='middle'>415 V 3-phase 63 A</text>
+<path d='M750.0,270.0 L655.0,300.0' fill='none' stroke='#A8571C' stroke-width='2' marker-end='url(#mA8571C)'/>
+<rect x='770.0' y='300.0' width='150.0' height='58.0' rx='8' fill='#FFFFFF' stroke='#A8571C' stroke-width='1.0'/>
+<text x='845.0' y='325.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#1B2A41' text-anchor='middle'>Rack PDU B2</text>
+<text x='845.0' y='344.5' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#1B2A41' text-anchor='middle'>415 V 3-phase 63 A</text>
+<path d='M750.0,270.0 L845.0,300.0' fill='none' stroke='#A8571C' stroke-width='2' marker-end='url(#mA8571C)'/>
+<rect x='60.0' y='412.0' width='210.0' height='92.0' rx='8' fill='#5E9C00'/>
+<text x='165.0' y='446.9' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#FFFFFF' text-anchor='middle'>DGX node 1</text>
+<text x='165.0' y='466.8' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#FFFFFF' text-anchor='middle'>PSU 1-3 on side A</text>
+<text x='165.0' y='482.4' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#FFFFFF' text-anchor='middle'>PSU 4-6 on side B</text>
+<path d='M155.0,358.0 L120.0,412.0' fill='none' stroke='#2F6DB5' stroke-width='1.6'/>
+<path d='M655.0,358.0 L210.0,412.0' fill='none' stroke='#A8571C' stroke-width='1.6'/>
+<rect x='290.0' y='412.0' width='210.0' height='92.0' rx='8' fill='#5E9C00'/>
+<text x='395.0' y='446.9' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#FFFFFF' text-anchor='middle'>DGX node 2</text>
+<text x='395.0' y='466.8' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#FFFFFF' text-anchor='middle'>PSU 1-3 on side A</text>
+<text x='395.0' y='482.4' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#FFFFFF' text-anchor='middle'>PSU 4-6 on side B</text>
+<path d='M155.0,358.0 L350.0,412.0' fill='none' stroke='#2F6DB5' stroke-width='1.6'/>
+<path d='M655.0,358.0 L440.0,412.0' fill='none' stroke='#A8571C' stroke-width='1.6'/>
+<rect x='520.0' y='412.0' width='210.0' height='92.0' rx='8' fill='#5E9C00'/>
+<text x='625.0' y='446.9' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#FFFFFF' text-anchor='middle'>DGX node 3</text>
+<text x='625.0' y='466.8' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#FFFFFF' text-anchor='middle'>PSU 1-3 on side A</text>
+<text x='625.0' y='482.4' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#FFFFFF' text-anchor='middle'>PSU 4-6 on side B</text>
+<path d='M345.0,358.0 L580.0,412.0' fill='none' stroke='#2F6DB5' stroke-width='1.6'/>
+<path d='M845.0,358.0 L670.0,412.0' fill='none' stroke='#A8571C' stroke-width='1.6'/>
+<rect x='750.0' y='412.0' width='210.0' height='92.0' rx='8' fill='#5E9C00'/>
+<text x='855.0' y='446.9' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#FFFFFF' text-anchor='middle'>DGX node 4</text>
+<text x='855.0' y='466.8' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#FFFFFF' text-anchor='middle'>PSU 1-3 on side A</text>
+<text x='855.0' y='482.4' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#FFFFFF' text-anchor='middle'>PSU 4-6 on side B</text>
+<path d='M345.0,358.0 L810.0,412.0' fill='none' stroke='#2F6DB5' stroke-width='1.6'/>
+<path d='M845.0,358.0 L900.0,412.0' fill='none' stroke='#A8571C' stroke-width='1.6'/>
+<rect x='30.0' y='520.0' width='940.0' height='66.0' rx='12' fill='#F4F6FA' stroke='#D5DBE5' stroke-width='1.2'/>
+<text x='50.0' y='546.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Rack load 57.35 kW. One 63 A 3-phase PDU gives about 36 kW at 80% continuous rating,</text>
+<text x='50.0' y='568.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>so each side (two PDUs, 72 kW) carries the full rack if the other side fails. Day-1 test pulls one side at full load.</text>
+</svg>

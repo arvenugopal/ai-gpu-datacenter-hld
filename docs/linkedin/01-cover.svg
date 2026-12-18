@@ -1,0 +1,47 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='627' viewBox='0 0 1200 627' role='img' aria-label='Designing an AI data center end to end'>
+<title>Designing an AI data center end to end</title>
+
+<rect width='1200' height='627' fill='#FFFFFF'/>
+<rect x='0.0' y='0.0' width='1200.0' height='627.0' rx='0' fill='#0F1B2D'/>
+<rect x='0.0' y='0.0' width='14.0' height='627.0' rx='0' fill='#5E9C00'/>
+<text x='60.0' y='70.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='18' font-weight='700' fill='#8FD14F' text-anchor='start'>GPU INFRASTRUCTURE, A REFERENCE DESIGN</text>
+<text x='60.0' y='118.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='38' font-weight='800' fill='#FFFFFF' text-anchor='start'>Designing an AI data center end to end</text>
+<text x='60.0' y='160.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='20' font-weight='400' fill='#B8C4D6' text-anchor='start'>From the workload to day 2 operations, for a sovereign AI cloud in Singapore and Chennai</text>
+<rect x='60.0' y='230.0' width='255.0' height='190.0' rx='14' fill='#17263D'/>
+<rect x='60.0' y='230.0' width='255.0' height='6.0' rx='3' fill='#5E9C00'/>
+<text x='84.0' y='320.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='44' font-weight='800' fill='#FFFFFF' text-anchor='start'>248</text>
+<text x='84.0' y='360.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='17' font-weight='400' fill='#B8C4D6' text-anchor='start'>B200 GPUs for training</text>
+<rect x='335.0' y='230.0' width='255.0' height='190.0' rx='14' fill='#17263D'/>
+<rect x='335.0' y='230.0' width='255.0' height='6.0' rx='3' fill='#5E9C00'/>
+<text x='359.0' y='320.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='44' font-weight='800' fill='#FFFFFF' text-anchor='start'>21.8 days</text>
+<text x='359.0' y='360.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='17' font-weight='400' fill='#B8C4D6' text-anchor='start'>70B model, 1T tokens</text>
+<rect x='610.0' y='230.0' width='255.0' height='190.0' rx='14' fill='#17263D'/>
+<rect x='610.0' y='230.0' width='255.0' height='6.0' rx='3' fill='#5E9C00'/>
+<text x='634.0' y='320.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='44' font-weight='800' fill='#FFFFFF' text-anchor='start'>8 rails</text>
+<text x='634.0' y='360.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='17' font-weight='400' fill='#B8C4D6' text-anchor='start'>400G InfiniBand per node</text>
+<rect x='885.0' y='230.0' width='255.0' height='190.0' rx='14' fill='#17263D'/>
+<rect x='885.0' y='230.0' width='255.0' height='6.0' rx='3' fill='#5E9C00'/>
+<text x='909.0' y='320.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='44' font-weight='800' fill='#FFFFFF' text-anchor='start'>931 kW</text>
+<text x='909.0' y='360.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='17' font-weight='400' fill='#B8C4D6' text-anchor='start'>of a 1,200 kW contract</text>
+<rect x='60.0' y='470.0' width='140.0' height='54.0' rx='27' fill='#1E3352'/>
+<text x='130.0' y='503.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='17' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Workload</text>
+<path d='M200.0,497.0 L215.0,497.0' fill='none' stroke='#8FD14F' stroke-width='2'/>
+<rect x='215.0' y='470.0' width='140.0' height='54.0' rx='27' fill='#1E3352'/>
+<text x='285.0' y='503.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='17' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Compute</text>
+<path d='M355.0,497.0 L370.0,497.0' fill='none' stroke='#8FD14F' stroke-width='2'/>
+<rect x='370.0' y='470.0' width='140.0' height='54.0' rx='27' fill='#1E3352'/>
+<text x='440.0' y='503.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='17' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Fabric</text>
+<path d='M510.0,497.0 L525.0,497.0' fill='none' stroke='#8FD14F' stroke-width='2'/>
+<rect x='525.0' y='470.0' width='140.0' height='54.0' rx='27' fill='#1E3352'/>
+<text x='595.0' y='503.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='17' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Storage</text>
+<path d='M665.0,497.0 L680.0,497.0' fill='none' stroke='#8FD14F' stroke-width='2'/>
+<rect x='680.0' y='470.0' width='140.0' height='54.0' rx='27' fill='#1E3352'/>
+<text x='750.0' y='503.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='17' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Power</text>
+<path d='M820.0,497.0 L835.0,497.0' fill='none' stroke='#8FD14F' stroke-width='2'/>
+<rect x='835.0' y='470.0' width='140.0' height='54.0' rx='27' fill='#1E3352'/>
+<text x='905.0' y='503.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='17' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Platform</text>
+<path d='M975.0,497.0 L990.0,497.0' fill='none' stroke='#8FD14F' stroke-width='2'/>
+<rect x='990.0' y='470.0' width='140.0' height='54.0' rx='27' fill='#1E3352'/>
+<text x='1060.0' y='503.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='17' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Operations</text>
+<text x='60.0' y='585.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15' font-weight='400' fill='#7F8EA6' text-anchor='start'>Reference design for a fictional operator. Not a deployed system.</text>
+</svg>

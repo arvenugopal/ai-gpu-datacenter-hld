@@ -1,0 +1,97 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1100' height='520' viewBox='0 0 1100 520' role='img' aria-label='Kestrel design pack'>
+<title>Kestrel design pack</title>
+<defs><marker id='m9AA5B1' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#9AA5B1'/></marker></defs>
+<rect width='1100' height='520' fill='#FFFFFF'/>
+<text x='30.0' y='38.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='21' font-weight='700' fill='#1B2A41' text-anchor='start'>Kestrel design pack</text>
+<text x='30.0' y='62.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='400' fill='#5B6B82' text-anchor='start'>Six documents, one source of truth in config/sites.yaml</text>
+<rect x='30.0' y='96.0' width='160.0' height='150.0' rx='10' fill='#FFFFFF' stroke='#A8571C' stroke-width='2'/>
+<rect x='30.0' y='96.0' width='160.0' height='34.0' rx='10' fill='#A8571C'/>
+<rect x='30.0' y='116.0' width='160.0' height='14.0' rx='0' fill='#A8571C'/>
+<text x='110.0' y='119.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='700' fill='#FFFFFF' text-anchor='middle'>KSA-DES-001</text>
+<text x='110.0' y='164.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15' font-weight='700' fill='#1B2A41' text-anchor='middle'>Business case</text>
+<text x='110.0' y='194.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='middle'>need, scope, RACI</text>
+<text x='110.0' y='209.6' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='middle'>requirements, cost model</text>
+<path d='M190.0,171.0 L208.0,171.0' fill='none' stroke='#9AA5B1' stroke-width='2' marker-end='url(#m9AA5B1)'/>
+<rect x='208.0' y='96.0' width='160.0' height='150.0' rx='10' fill='#FFFFFF' stroke='#3D4F7A' stroke-width='2'/>
+<rect x='208.0' y='96.0' width='160.0' height='34.0' rx='10' fill='#3D4F7A'/>
+<rect x='208.0' y='116.0' width='160.0' height='14.0' rx='0' fill='#3D4F7A'/>
+<text x='288.0' y='119.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='700' fill='#FFFFFF' text-anchor='middle'>KSA-DES-002</text>
+<text x='288.0' y='164.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15' font-weight='700' fill='#1B2A41' text-anchor='middle'>HLD</text>
+<text x='288.0' y='194.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='middle'>architecture, decisions</text>
+<text x='288.0' y='209.6' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='middle'>sizing, traceability</text>
+<path d='M368.0,171.0 L386.0,171.0' fill='none' stroke='#9AA5B1' stroke-width='2' marker-end='url(#m9AA5B1)'/>
+<rect x='386.0' y='96.0' width='160.0' height='150.0' rx='10' fill='#FFFFFF' stroke='#2F6DB5' stroke-width='2'/>
+<rect x='386.0' y='96.0' width='160.0' height='34.0' rx='10' fill='#2F6DB5'/>
+<rect x='386.0' y='116.0' width='160.0' height='14.0' rx='0' fill='#2F6DB5'/>
+<text x='466.0' y='119.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='700' fill='#FFFFFF' text-anchor='middle'>KSA-DES-003</text>
+<text x='466.0' y='164.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15' font-weight='700' fill='#1B2A41' text-anchor='middle'>LLD</text>
+<text x='466.0' y='194.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='middle'>racks, cabling, IP plan</text>
+<text x='466.0' y='209.6' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='middle'>configs, power, BOM</text>
+<path d='M546.0,171.0 L564.0,171.0' fill='none' stroke='#9AA5B1' stroke-width='2' marker-end='url(#m9AA5B1)'/>
+<rect x='564.0' y='96.0' width='160.0' height='150.0' rx='10' fill='#FFFFFF' stroke='#1F8A84' stroke-width='2'/>
+<rect x='564.0' y='96.0' width='160.0' height='34.0' rx='10' fill='#1F8A84'/>
+<rect x='564.0' y='116.0' width='160.0' height='14.0' rx='0' fill='#1F8A84'/>
+<text x='644.0' y='119.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='700' fill='#FFFFFF' text-anchor='middle'>KSA-DES-004</text>
+<text x='644.0' y='164.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15' font-weight='700' fill='#1B2A41' text-anchor='middle'>Build and cutover</text>
+<text x='644.0' y='194.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='middle'>work packages, day 0</text>
+<text x='644.0' y='209.6' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='middle'>cutover and rollback</text>
+<path d='M724.0,171.0 L742.0,171.0' fill='none' stroke='#9AA5B1' stroke-width='2' marker-end='url(#m9AA5B1)'/>
+<rect x='742.0' y='96.0' width='160.0' height='150.0' rx='10' fill='#FFFFFF' stroke='#5E9C00' stroke-width='2'/>
+<rect x='742.0' y='96.0' width='160.0' height='34.0' rx='10' fill='#5E9C00'/>
+<rect x='742.0' y='116.0' width='160.0' height='14.0' rx='0' fill='#5E9C00'/>
+<text x='822.0' y='119.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='700' fill='#FFFFFF' text-anchor='middle'>KSA-DES-005</text>
+<text x='822.0' y='164.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15' font-weight='700' fill='#1B2A41' text-anchor='middle'>Test and acceptance</text>
+<text x='822.0' y='194.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='middle'>30 tests, 7 gates</text>
+<text x='822.0' y='209.6' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='middle'>exit criteria</text>
+<path d='M902.0,171.0 L920.0,171.0' fill='none' stroke='#9AA5B1' stroke-width='2' marker-end='url(#m9AA5B1)'/>
+<rect x='920.0' y='96.0' width='160.0' height='150.0' rx='10' fill='#FFFFFF' stroke='#7A5AA6' stroke-width='2'/>
+<rect x='920.0' y='96.0' width='160.0' height='34.0' rx='10' fill='#7A5AA6'/>
+<rect x='920.0' y='116.0' width='160.0' height='14.0' rx='0' fill='#7A5AA6'/>
+<text x='1000.0' y='119.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='700' fill='#FFFFFF' text-anchor='middle'>KSA-DES-006</text>
+<text x='1000.0' y='164.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15' font-weight='700' fill='#1B2A41' text-anchor='middle'>Operations</text>
+<text x='1000.0' y='194.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='middle'>SLOs, on-call, change</text>
+<text x='1000.0' y='209.6' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='middle'>runbooks</text>
+<rect x='30.0' y='290.0' width='1040.0' height='200.0' rx='12' fill='#F4F6FA' stroke='#D5DBE5' stroke-width='1.2'/>
+<text x='46.0' y='314.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#5B6B82' text-anchor='start'>Generated from config/sites.yaml by aidc gen, checked in CI by aidc verify</text>
+<rect x='50.0' y='330.0' width='190.0' height='60.0' rx='8' fill='#FFFFFF' stroke='#D5DBE5' stroke-width='1.2'/>
+<rect x='50.0' y='330.0' width='6.0' height='60.0' rx='3' fill='#3D4F7A'/>
+<text x='68.0' y='356.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13.5' font-weight='700' fill='#1B2A41' text-anchor='start'>Sizing report</text>
+<text x='68.0' y='376.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>docs/generated</text>
+<rect x='254.0' y='330.0' width='190.0' height='60.0' rx='8' fill='#FFFFFF' stroke='#D5DBE5' stroke-width='1.2'/>
+<rect x='254.0' y='330.0' width='6.0' height='60.0' rx='3' fill='#A8571C'/>
+<text x='272.0' y='356.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13.5' font-weight='700' fill='#1B2A41' text-anchor='start'>BOM</text>
+<text x='272.0' y='376.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>docs/generated</text>
+<rect x='458.0' y='330.0' width='190.0' height='60.0' rx='8' fill='#FFFFFF' stroke='#D5DBE5' stroke-width='1.2'/>
+<rect x='458.0' y='330.0' width='6.0' height='60.0' rx='3' fill='#2F6DB5'/>
+<text x='476.0' y='356.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13.5' font-weight='700' fill='#1B2A41' text-anchor='start'>LLD tables</text>
+<text x='476.0' y='376.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>docs/generated</text>
+<rect x='662.0' y='330.0' width='190.0' height='60.0' rx='8' fill='#FFFFFF' stroke='#D5DBE5' stroke-width='1.2'/>
+<rect x='662.0' y='330.0' width='6.0' height='60.0' rx='3' fill='#2F6DB5'/>
+<text x='680.0' y='356.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13.5' font-weight='700' fill='#1B2A41' text-anchor='start'>IB cable plan</text>
+<text x='680.0' y='376.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>network/*.csv</text>
+<rect x='866.0' y='330.0' width='190.0' height='60.0' rx='8' fill='#FFFFFF' stroke='#D5DBE5' stroke-width='1.2'/>
+<rect x='866.0' y='330.0' width='6.0' height='60.0' rx='3' fill='#1F8A84'/>
+<text x='884.0' y='356.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13.5' font-weight='700' fill='#1B2A41' text-anchor='start'>Ethernet cable plan</text>
+<text x='884.0' y='376.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>network/*.csv</text>
+<rect x='50.0' y='406.0' width='190.0' height='60.0' rx='8' fill='#FFFFFF' stroke='#D5DBE5' stroke-width='1.2'/>
+<rect x='50.0' y='406.0' width='6.0' height='60.0' rx='3' fill='#1F8A84'/>
+<text x='68.0' y='432.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13.5' font-weight='700' fill='#1B2A41' text-anchor='start'>IP plans</text>
+<text x='68.0' y='452.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>network/*.csv</text>
+<rect x='254.0' y='406.0' width='190.0' height='60.0' rx='8' fill='#FFFFFF' stroke='#D5DBE5' stroke-width='1.2'/>
+<rect x='254.0' y='406.0' width='6.0' height='60.0' rx='3' fill='#1F8A84'/>
+<text x='272.0' y='432.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13.5' font-weight='700' fill='#1B2A41' text-anchor='start'>Leaf NVUE configs</text>
+<text x='272.0' y='452.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>network/nvue</text>
+<rect x='458.0' y='406.0' width='190.0' height='60.0' rx='8' fill='#FFFFFF' stroke='#D5DBE5' stroke-width='1.2'/>
+<rect x='458.0' y='406.0' width='6.0' height='60.0' rx='3' fill='#3F6E00'/>
+<text x='476.0' y='432.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13.5' font-weight='700' fill='#1B2A41' text-anchor='start'>Slurm nodes, topology</text>
+<text x='476.0' y='452.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>slurm/</text>
+<rect x='662.0' y='406.0' width='190.0' height='60.0' rx='8' fill='#FFFFFF' stroke='#D5DBE5' stroke-width='1.2'/>
+<rect x='662.0' y='406.0' width='6.0' height='60.0' rx='3' fill='#3F6E00'/>
+<text x='680.0' y='432.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13.5' font-weight='700' fill='#1B2A41' text-anchor='start'>PKey map</text>
+<text x='680.0' y='452.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>slurm/ib-pkeys.csv</text>
+<rect x='866.0' y='406.0' width='190.0' height='60.0' rx='8' fill='#FFFFFF' stroke='#D5DBE5' stroke-width='1.2'/>
+<rect x='866.0' y='406.0' width='6.0' height='60.0' rx='3' fill='#D08A12'/>
+<text x='884.0' y='432.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13.5' font-weight='700' fill='#1B2A41' text-anchor='start'>26 figures</text>
+<text x='884.0' y='452.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>docs/figures, linkedin</text>
+<path d='M550.0,246.0 L550.0,290.0' fill='none' stroke='#9AA5B1' stroke-width='2' stroke-dasharray='5 4' marker-start='url(#m9AA5B1)'/>
+</svg>

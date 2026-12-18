@@ -61,4 +61,4 @@ jobs:
             kubernetes/network-operator/nic-cluster-policy.yaml \
             kubernetes/security kubernetes/inference
       - name: Shellcheck Slurm scripts
-        run: shellcheck slurm/prolog.d/*.sh slurm/epilog.d/*.sh slurm/jobs/*.sbatch
+        run: shellcheck slurm/prolog.d/*.sh slurm/epilog.d/*.sh slurm/ctld.d/*.sh slurm/task.d/*.sh slurm/jobs/*.sbatch

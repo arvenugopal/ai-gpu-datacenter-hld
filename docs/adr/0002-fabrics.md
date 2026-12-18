@@ -11,7 +11,8 @@ in-band traffic must reach both the training pod and the inference clusters.
 
 - Compute fabric: InfiniBand NDR (400 Gb/s per GPU), rail-optimised full fat tree, as in the
   SuperPOD reference architecture, managed by UFM with adaptive routing and SHARP.
-- Storage and in-band fabric: Spectrum-X 400GbE with RoCE, shared by training and inference.
+- Storage and in-band fabric: Spectrum-X 400GbE with RoCE, shared by training and inference,
+  built as an MLAG leaf pair with dual-homed servers (ADR-0008).
 
 ## Reasons
 

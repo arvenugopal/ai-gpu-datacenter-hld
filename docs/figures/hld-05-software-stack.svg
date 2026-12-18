@@ -1,0 +1,62 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='660' viewBox='0 0 1000 660' role='img' aria-label='Software stack'>
+<title>Software stack</title>
+
+<rect width='1000' height='660' fill='#FFFFFF'/>
+<text x='30.0' y='38.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='21' font-weight='700' fill='#1B2A41' text-anchor='start'>Software stack</text>
+<text x='30.0' y='62.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='400' fill='#5B6B82' text-anchor='start'>Training and inference share hardware types and tooling, not schedulers</text>
+<rect x='200.0' y='80.0' width='370.0' height='40.0' rx='8' fill='#5E9C00'/>
+<text x='385.0' y='104.8' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Training: SIN1 train-a</text>
+<rect x='590.0' y='80.0' width='370.0' height='40.0' rx='8' fill='#3F6E00'/>
+<text x='775.0' y='104.8' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Inference: infer-a and infer-b</text>
+<rect x='30.0' y='132.0' width='160.0' height='64.0' rx='8' fill='#3D4F7A'/>
+<text x='110.0' y='168.5' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Workloads</text>
+<rect x='200.0' y='132.0' width='370.0' height='64.0' rx='8' fill='#FFFFFF' stroke='#5E9C00' stroke-width='1.5'/>
+<text x='216.0' y='159.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='start'>NeMo and Megatron-style trainers</text>
+<text x='216.0' y='180.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#5B6B82' text-anchor='start'>PyTorch, NCCL</text>
+<rect x='590.0' y='132.0' width='370.0' height='64.0' rx='8' fill='#FFFFFF' stroke='#3F6E00' stroke-width='1.5'/>
+<text x='606.0' y='159.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='start'>LLM serving runtime</text>
+<text x='606.0' y='180.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#5B6B82' text-anchor='start'>OpenAI-compatible endpoints, embeddings</text>
+<rect x='30.0' y='204.0' width='160.0' height='64.0' rx='8' fill='#3D4F7A'/>
+<text x='110.0' y='240.5' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Containers</text>
+<rect x='200.0' y='204.0' width='370.0' height='64.0' rx='8' fill='#FFFFFF' stroke='#5E9C00' stroke-width='1.5'/>
+<text x='216.0' y='231.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='start'>Enroot + Pyxis</text>
+<text x='216.0' y='252.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#5B6B82' text-anchor='start'>NGC base images, CUDA in the image</text>
+<rect x='590.0' y='204.0' width='370.0' height='64.0' rx='8' fill='#FFFFFF' stroke='#3F6E00' stroke-width='1.5'/>
+<text x='606.0' y='231.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='start'>containerd + NVIDIA Container Toolkit</text>
+<text x='606.0' y='252.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#5B6B82' text-anchor='start'>signed images only</text>
+<rect x='30.0' y='276.0' width='160.0' height='64.0' rx='8' fill='#3D4F7A'/>
+<text x='110.0' y='312.5' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Scheduling</text>
+<rect x='200.0' y='276.0' width='370.0' height='64.0' rx='8' fill='#FFFFFF' stroke='#5E9C00' stroke-width='1.5'/>
+<text x='216.0' y='303.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='start'>Slurm 26.05, topology/tree</text>
+<text x='216.0' y='324.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#5B6B82' text-anchor='start'>fair share per tenant account</text>
+<rect x='590.0' y='276.0' width='370.0' height='64.0' rx='8' fill='#FFFFFF' stroke='#3F6E00' stroke-width='1.5'/>
+<text x='606.0' y='303.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='start'>Kubernetes + Kueue 0.21.2</text>
+<text x='606.0' y='324.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#5B6B82' text-anchor='start'>ClusterQueue per tenant, cohort borrowing</text>
+<rect x='30.0' y='348.0' width='160.0' height='64.0' rx='8' fill='#3D4F7A'/>
+<text x='110.0' y='384.5' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Operators</text>
+<rect x='200.0' y='348.0' width='370.0' height='64.0' rx='8' fill='#FFFFFF' stroke='#5E9C00' stroke-width='1.5'/>
+<text x='216.0' y='375.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='start'>Base Command Manager</text>
+<text x='216.0' y='396.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#5B6B82' text-anchor='start'>UFM subnet manager, SHARP</text>
+<rect x='590.0' y='348.0' width='370.0' height='64.0' rx='8' fill='#FFFFFF' stroke='#3F6E00' stroke-width='1.5'/>
+<text x='606.0' y='375.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='start'>GPU Operator v26.7.3 (mixed MIG)</text>
+<text x='606.0' y='396.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#5B6B82' text-anchor='start'>Network Operator 26.10.1 (RoCE)</text>
+<rect x='30.0' y='420.0' width='160.0' height='64.0' rx='8' fill='#3D4F7A'/>
+<text x='110.0' y='456.5' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#FFFFFF' text-anchor='middle'>OS and driver</text>
+<rect x='200.0' y='420.0' width='370.0' height='64.0' rx='8' fill='#FFFFFF' stroke='#5E9C00' stroke-width='1.5'/>
+<text x='216.0' y='447.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='start'>DGX OS, R570 driver branch</text>
+<text x='216.0' y='468.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#5B6B82' text-anchor='start'>DOCA host drivers</text>
+<rect x='590.0' y='420.0' width='370.0' height='64.0' rx='8' fill='#FFFFFF' stroke='#3F6E00' stroke-width='1.5'/>
+<text x='606.0' y='447.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='start'>Ubuntu LTS</text>
+<text x='606.0' y='468.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#5B6B82' text-anchor='start'>R570 at 570.133.20 or later, operator managed</text>
+<rect x='30.0' y='492.0' width='160.0' height='64.0' rx='8' fill='#3D4F7A'/>
+<text x='110.0' y='528.5' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Hardware</text>
+<rect x='200.0' y='492.0' width='370.0' height='64.0' rx='8' fill='#FFFFFF' stroke='#5E9C00' stroke-width='1.5'/>
+<text x='216.0' y='519.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='start'>DGX B200, 8 x B200 180 GB</text>
+<text x='216.0' y='540.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#5B6B82' text-anchor='start'>8 x 400G IB + 2 x 400GbE</text>
+<rect x='590.0' y='492.0' width='370.0' height='64.0' rx='8' fill='#FFFFFF' stroke='#3F6E00' stroke-width='1.5'/>
+<text x='606.0' y='519.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='start'>HGX B200, 8 x B200 180 GB</text>
+<text x='606.0' y='540.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#5B6B82' text-anchor='start'>2 x 400GbE RoCE</text>
+<rect x='30.0' y='568.0' width='930.0' height='52.0' rx='8' fill='#1F8A84'/>
+<text x='495.0' y='590.4' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Shared across both</text>
+<text x='495.0' y='610.9' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>DCGM exporter  |  kube-prometheus-stack 96.7.0  |  UFM and switch telemetry  |  Terraform and Git-based CI</text>
+</svg>

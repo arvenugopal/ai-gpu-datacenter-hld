@@ -1,0 +1,88 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='520' viewBox='0 0 1000 520' role='img' aria-label='MIG layouts on one B200 (180 GB)'>
+<title>MIG layouts on one B200 (180 GB)</title>
+
+<rect width='1000' height='520' fill='#FFFFFF'/>
+<text x='30.0' y='38.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='21' font-weight='700' fill='#1B2A41' text-anchor='start'>MIG layouts on one B200 (180 GB)</text>
+<text x='30.0' y='62.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='400' fill='#5B6B82' text-anchor='start'>Seven compute slices per GPU; a node applies one layout through the GPU Operator</text>
+<text x='30.0' y='112.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='start'>mixed-inference</text>
+<text x='30.0' y='130.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>GPU 0 to 3</text>
+<rect x='250.0' y='90.0' width='560.0' height='44.0' rx='6' fill='#EEF1F5'/>
+<rect x='252.0' y='93.0' width='236.0' height='38.0' rx='5' fill='#D08A12'/>
+<text x='370.0' y='117.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#FFFFFF' text-anchor='middle'>3g.90gb</text>
+<rect x='492.0' y='93.0' width='236.0' height='38.0' rx='5' fill='#D08A12'/>
+<text x='610.0' y='117.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#FFFFFF' text-anchor='middle'>3g.90gb</text>
+<text x='824.0' y='117.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>8 x 3g.90gb per node</text>
+<text x='30.0' y='168.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='start'>mixed-inference</text>
+<text x='30.0' y='186.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>GPU 4 to 7</text>
+<rect x='250.0' y='146.0' width='560.0' height='44.0' rx='6' fill='#EEF1F5'/>
+<rect x='252.0' y='149.0' width='76.0' height='38.0' rx='5' fill='#1F8A84'/>
+<text x='290.0' y='173.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#FFFFFF' text-anchor='middle'>1g.23gb</text>
+<rect x='332.0' y='149.0' width='76.0' height='38.0' rx='5' fill='#1F8A84'/>
+<text x='370.0' y='173.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#FFFFFF' text-anchor='middle'>1g.23gb</text>
+<rect x='412.0' y='149.0' width='76.0' height='38.0' rx='5' fill='#1F8A84'/>
+<text x='450.0' y='173.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#FFFFFF' text-anchor='middle'>1g.23gb</text>
+<rect x='492.0' y='149.0' width='76.0' height='38.0' rx='5' fill='#1F8A84'/>
+<text x='530.0' y='173.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#FFFFFF' text-anchor='middle'>1g.23gb</text>
+<rect x='572.0' y='149.0' width='76.0' height='38.0' rx='5' fill='#1F8A84'/>
+<text x='610.0' y='173.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#FFFFFF' text-anchor='middle'>1g.23gb</text>
+<rect x='652.0' y='149.0' width='76.0' height='38.0' rx='5' fill='#1F8A84'/>
+<text x='690.0' y='173.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#FFFFFF' text-anchor='middle'>1g.23gb</text>
+<rect x='732.0' y='149.0' width='76.0' height='38.0' rx='5' fill='#1F8A84'/>
+<text x='770.0' y='173.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#FFFFFF' text-anchor='middle'>1g.23gb</text>
+<text x='824.0' y='173.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>28 x 1g.23gb per node</text>
+<text x='30.0' y='224.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='start'>all-1g.23gb</text>
+<text x='30.0' y='242.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>every GPU</text>
+<rect x='250.0' y='202.0' width='560.0' height='44.0' rx='6' fill='#EEF1F5'/>
+<rect x='252.0' y='205.0' width='76.0' height='38.0' rx='5' fill='#1F8A84'/>
+<text x='290.0' y='229.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#FFFFFF' text-anchor='middle'>1g.23gb</text>
+<rect x='332.0' y='205.0' width='76.0' height='38.0' rx='5' fill='#1F8A84'/>
+<text x='370.0' y='229.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#FFFFFF' text-anchor='middle'>1g.23gb</text>
+<rect x='412.0' y='205.0' width='76.0' height='38.0' rx='5' fill='#1F8A84'/>
+<text x='450.0' y='229.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#FFFFFF' text-anchor='middle'>1g.23gb</text>
+<rect x='492.0' y='205.0' width='76.0' height='38.0' rx='5' fill='#1F8A84'/>
+<text x='530.0' y='229.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#FFFFFF' text-anchor='middle'>1g.23gb</text>
+<rect x='572.0' y='205.0' width='76.0' height='38.0' rx='5' fill='#1F8A84'/>
+<text x='610.0' y='229.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#FFFFFF' text-anchor='middle'>1g.23gb</text>
+<rect x='652.0' y='205.0' width='76.0' height='38.0' rx='5' fill='#1F8A84'/>
+<text x='690.0' y='229.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#FFFFFF' text-anchor='middle'>1g.23gb</text>
+<rect x='732.0' y='205.0' width='76.0' height='38.0' rx='5' fill='#1F8A84'/>
+<text x='770.0' y='229.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#FFFFFF' text-anchor='middle'>1g.23gb</text>
+<text x='824.0' y='229.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>56 per node</text>
+<text x='30.0' y='280.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='start'>all-1g.45gb</text>
+<text x='30.0' y='298.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>every GPU</text>
+<rect x='250.0' y='258.0' width='560.0' height='44.0' rx='6' fill='#EEF1F5'/>
+<rect x='252.0' y='261.0' width='76.0' height='38.0' rx='5' fill='#2F6DB5'/>
+<text x='290.0' y='285.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#FFFFFF' text-anchor='middle'>1g.45gb</text>
+<rect x='332.0' y='261.0' width='76.0' height='38.0' rx='5' fill='#2F6DB5'/>
+<text x='370.0' y='285.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#FFFFFF' text-anchor='middle'>1g.45gb</text>
+<rect x='412.0' y='261.0' width='76.0' height='38.0' rx='5' fill='#2F6DB5'/>
+<text x='450.0' y='285.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#FFFFFF' text-anchor='middle'>1g.45gb</text>
+<rect x='492.0' y='261.0' width='76.0' height='38.0' rx='5' fill='#2F6DB5'/>
+<text x='530.0' y='285.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#FFFFFF' text-anchor='middle'>1g.45gb</text>
+<text x='824.0' y='285.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>32 per node</text>
+<text x='30.0' y='336.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='start'>all-2g.45gb</text>
+<text x='30.0' y='354.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>every GPU</text>
+<rect x='250.0' y='314.0' width='560.0' height='44.0' rx='6' fill='#EEF1F5'/>
+<rect x='252.0' y='317.0' width='156.0' height='38.0' rx='5' fill='#7A5AA6'/>
+<text x='330.0' y='341.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#FFFFFF' text-anchor='middle'>2g.45gb</text>
+<rect x='412.0' y='317.0' width='156.0' height='38.0' rx='5' fill='#7A5AA6'/>
+<text x='490.0' y='341.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#FFFFFF' text-anchor='middle'>2g.45gb</text>
+<rect x='572.0' y='317.0' width='156.0' height='38.0' rx='5' fill='#7A5AA6'/>
+<text x='650.0' y='341.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#FFFFFF' text-anchor='middle'>2g.45gb</text>
+<text x='824.0' y='341.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>24 per node</text>
+<text x='30.0' y='392.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='start'>all-3g.90gb</text>
+<text x='30.0' y='410.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>every GPU</text>
+<rect x='250.0' y='370.0' width='560.0' height='44.0' rx='6' fill='#EEF1F5'/>
+<rect x='252.0' y='373.0' width='236.0' height='38.0' rx='5' fill='#D08A12'/>
+<text x='370.0' y='397.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#FFFFFF' text-anchor='middle'>3g.90gb</text>
+<rect x='492.0' y='373.0' width='236.0' height='38.0' rx='5' fill='#D08A12'/>
+<text x='610.0' y='397.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#FFFFFF' text-anchor='middle'>3g.90gb</text>
+<text x='824.0' y='397.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>16 per node</text>
+<text x='30.0' y='448.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='start'>all-disabled</text>
+<text x='30.0' y='466.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>every GPU</text>
+<rect x='250.0' y='426.0' width='560.0' height='44.0' rx='6' fill='#EEF1F5'/>
+<rect x='252.0' y='429.0' width='556.0' height='38.0' rx='5' fill='#5E9C00'/>
+<text x='530.0' y='453.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#FFFFFF' text-anchor='middle'>whole GPU, 180 GB</text>
+<text x='824.0' y='453.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>8 whole GPUs</text>
+<text x='30.0' y='500.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>Profiles from the NVIDIA MIG user guide for B200. A test checks each layout fits 7 slices and 180 GB.</text>
+</svg>

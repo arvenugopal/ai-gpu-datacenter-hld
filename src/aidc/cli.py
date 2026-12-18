@@ -1,4 +1,4 @@
-"""Command line: `aidc check`, `aidc report`, `aidc gen`, `aidc verify`."""
+"""Command line: `aidc check`, `report`, `gen`, `verify` and `validate-cabling`."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import re
 import sys
 from pathlib import Path
 
-from aidc import config, render, sizing
+from aidc import config, render, sizing, validate
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -56,7 +56,24 @@ def main(argv: list[str] | None = None) -> int:
         "target", nargs="?", choices=["all", "slurm"], default="all"
     )
     sub.add_parser("verify", help="exit 1 if generated files differ from config")
+    val = sub.add_parser("validate-cabling", help="compare observed links with a cable plan")
+    val.add_argument("plan", help="cable plan CSV, for example network/sin1-ib-cable-plan.csv")
+    src = val.add_mutually_exclusive_group(required=True)
+    src.add_argument("--ibnetdiscover", help="output of `ibnetdiscover -p`")
+    src.add_argument("--lldp", help="CSV of LLDP neighbours: device,port,peer_device,peer_port")
+    val.add_argument("--speed", default="4x NDR", help="expected IB width and speed")
     args = parser.parse_args(argv)
+
+    if args.command == "validate-cabling":
+        expected = validate.load_plan(Path(args.plan))
+        if args.ibnetdiscover:
+            text = Path(args.ibnetdiscover).read_text(encoding="utf-8")
+            result = validate.compare(expected, validate.parse_ibnetdiscover(text), args.speed)
+        else:
+            text = Path(args.lldp).read_text(encoding="utf-8")
+            result = validate.compare(expected, validate.parse_lldp_csv(text))
+        print(result.report())
+        return 0 if result.passed else 1
 
     design = config.load(args.config)
     root = Path(args.root)

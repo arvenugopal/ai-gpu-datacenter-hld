@@ -22,3 +22,15 @@ def test_topology_has_su_and_spine(design):
 def test_cli_check_exit_code(capsys):
     assert cli.main(["check"]) == 0
     assert "FAIL" not in capsys.readouterr().out
+
+
+def test_every_figure_is_valid_svg(design):
+    import xml.etree.ElementTree as ET
+
+    from aidc import drawings
+
+    assert len(drawings.ALL_FIGURES) == 26
+    for rel, fn in drawings.ALL_FIGURES.items():
+        root = ET.fromstring(fn(design))
+        assert root.tag.endswith("svg"), rel
+        assert root.get("viewBox"), rel

@@ -1,0 +1,36 @@
+# Host side of the MLAG bond, shown for sin1-inf001 (values from network/sin1-ip-plan.csv).
+# BCM renders this file per node from the IP plan. NIC names are examples: take the real
+# names from the server's PCI layout at build. Port A cables to leaf A, port B to leaf B.
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    nic-a:
+      match: {name: ens1f0np0}
+      mtu: 9000
+    nic-b:
+      match: {name: ens2f0np0}
+      mtu: 9000
+  bonds:
+    bond0:
+      interfaces: [nic-a, nic-b]
+      mtu: 9000
+      parameters:
+        mode: 802.3ad
+        lacp-rate: fast
+        transmit-hash-policy: layer3+4
+        mii-monitor-interval: 100
+      # VLAN 200 in-band is untagged on the bond (PXE and LACP bypass on the leaves).
+      addresses: [10.10.9.1/22]
+      routes:
+        - to: default
+          via: 10.10.11.254
+      nameservers:
+        addresses: [10.10.10.201]  # BCM head node VIP (DNS and DHCP for provisioning)
+  vlans:
+    bond0.300:
+      id: 300
+      link: bond0
+      mtu: 9000
+      # Storage VLAN, RoCE lossless. Not routed outside the site.
+      addresses: [10.10.17.1/22]

@@ -1,0 +1,36 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='627' viewBox='0 0 1200 627' role='img' aria-label='Two jobs, two platforms'>
+<title>Two jobs, two platforms</title>
+
+<rect width='1200' height='627' fill='#FFFFFF'/>
+<rect x='0.0' y='0.0' width='1200.0' height='627.0' rx='0' fill='#0F1B2D'/>
+<rect x='0.0' y='0.0' width='14.0' height='627.0' rx='0' fill='#5E9C00'/>
+<text x='60.0' y='70.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='18' font-weight='700' fill='#8FD14F' text-anchor='start'>TRAINING AND INFERENCE</text>
+<text x='60.0' y='118.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='38' font-weight='800' fill='#FFFFFF' text-anchor='start'>Two jobs, two platforms</text>
+<rect x='60.0' y='170.0' width='520.0' height='380.0' rx='16' fill='#17263D'/>
+<rect x='60.0' y='170.0' width='520.0' height='8.0' rx='4' fill='#5E9C00'/>
+<text x='90.0' y='226.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='32' font-weight='800' fill='#FFFFFF' text-anchor='start'>Training</text>
+<rect x='90.0' y='262.0' width='10.0' height='10.0' rx='5' fill='#5E9C00'/>
+<text x='114.0' y='274.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='20' font-weight='400' fill='#DDE5F0' text-anchor='start'>Large, long, placement sensitive</text>
+<rect x='90.0' y='316.0' width='10.0' height='10.0' rx='5' fill='#5E9C00'/>
+<text x='114.0' y='328.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='20' font-weight='400' fill='#DDE5F0' text-anchor='start'>Slurm with topology-aware placement</text>
+<rect x='90.0' y='370.0' width='10.0' height='10.0' rx='5' fill='#5E9C00'/>
+<text x='114.0' y='382.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='20' font-weight='400' fill='#DDE5F0' text-anchor='start'>Fair share per tenant</text>
+<rect x='90.0' y='424.0' width='10.0' height='10.0' rx='5' fill='#5E9C00'/>
+<text x='114.0' y='436.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='20' font-weight='400' fill='#DDE5F0' text-anchor='start'>Health check before and after each job</text>
+<rect x='90.0' y='478.0' width='10.0' height='10.0' rx='5' fill='#5E9C00'/>
+<text x='114.0' y='490.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='20' font-weight='400' fill='#DDE5F0' text-anchor='start'>Auto requeue from last checkpoint</text>
+<rect x='620.0' y='170.0' width='520.0' height='380.0' rx='16' fill='#17263D'/>
+<rect x='620.0' y='170.0' width='520.0' height='8.0' rx='4' fill='#1F8A84'/>
+<text x='650.0' y='226.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='32' font-weight='800' fill='#FFFFFF' text-anchor='start'>Inference</text>
+<rect x='650.0' y='262.0' width='10.0' height='10.0' rx='5' fill='#1F8A84'/>
+<text x='674.0' y='274.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='20' font-weight='400' fill='#DDE5F0' text-anchor='start'>Long-running services</text>
+<rect x='650.0' y='316.0' width='10.0' height='10.0' rx='5' fill='#1F8A84'/>
+<text x='674.0' y='328.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='20' font-weight='400' fill='#DDE5F0' text-anchor='start'>Kubernetes + NVIDIA GPU Operator</text>
+<rect x='650.0' y='370.0' width='10.0' height='10.0' rx='5' fill='#1F8A84'/>
+<text x='674.0' y='382.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='20' font-weight='400' fill='#DDE5F0' text-anchor='start'>Kueue quota per tenant</text>
+<rect x='650.0' y='424.0' width='10.0' height='10.0' rx='5' fill='#1F8A84'/>
+<text x='674.0' y='436.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='20' font-weight='400' fill='#DDE5F0' text-anchor='start'>MIG slices for small models</text>
+<rect x='650.0' y='478.0' width='10.0' height='10.0' rx='5' fill='#1F8A84'/>
+<text x='674.0' y='490.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='20' font-weight='400' fill='#DDE5F0' text-anchor='start'>One node holds the model, so no InfiniBand</text>
+<text x='60.0' y='596.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='18' font-weight='400' fill='#8FD14F' text-anchor='start'>Shared: monitoring, storage, identity and the change pipeline.</text>
+</svg>

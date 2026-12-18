@@ -1,0 +1,76 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1100' height='584' viewBox='0 0 1100 584' role='img' aria-label='Phase 1 build schedule'>
+<title>Phase 1 build schedule</title>
+
+<rect width='1100' height='584' fill='#FFFFFF'/>
+<text x='30.0' y='38.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='21' font-weight='700' fill='#1B2A41' text-anchor='start'>Phase 1 build schedule</text>
+<text x='30.0' y='62.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='400' fill='#5B6B82' text-anchor='start'>Weeks from hardware order (T)</text>
+<path d='M330.0,102.0 L330.0,494.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<text x='330.0' y='94.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='middle'>T-4</text>
+<path d='M386.2,102.0 L386.2,494.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<text x='386.2' y='94.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='middle'>T-2</text>
+<path d='M442.3,102.0 L442.3,494.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<text x='442.3' y='94.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='middle'>T</text>
+<path d='M498.5,102.0 L498.5,494.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<text x='498.5' y='94.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='middle'>T+2</text>
+<path d='M554.6,102.0 L554.6,494.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<text x='554.6' y='94.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='middle'>T+4</text>
+<path d='M610.8,102.0 L610.8,494.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<text x='610.8' y='94.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='middle'>T+6</text>
+<path d='M666.9,102.0 L666.9,494.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<text x='666.9' y='94.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='middle'>T+8</text>
+<path d='M723.1,102.0 L723.1,494.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<text x='723.1' y='94.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='middle'>T+10</text>
+<path d='M779.2,102.0 L779.2,494.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<text x='779.2' y='94.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='middle'>T+12</text>
+<path d='M835.4,102.0 L835.4,494.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<text x='835.4' y='94.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='middle'>T+14</text>
+<path d='M891.5,102.0 L891.5,494.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<text x='891.5' y='94.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='middle'>T+16</text>
+<path d='M947.7,102.0 L947.7,494.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<text x='947.7' y='94.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='middle'>T+18</text>
+<path d='M1003.8,102.0 L1003.8,494.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<text x='1003.8' y='94.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='middle'>T+20</text>
+<path d='M1060.0,102.0 L1060.0,494.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<text x='1060.0' y='94.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='middle'>T+22</text>
+<rect x='20.0' y='110.0' width='1060.0' height='32.0' rx='0' fill='#F4F6FA'/>
+<text x='30.0' y='130.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='600' fill='#1B2A41' text-anchor='start'>WP0 Design sign-off</text>
+<rect x='330.0' y='117.0' width='112.3' height='18.0' rx='5' fill='#3D4F7A'/>
+<text x='30.0' y='162.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='600' fill='#1B2A41' text-anchor='start'>WP1 Staging lab: NVUE, UFM, BCM images</text>
+<rect x='498.5' y='149.0' width='112.3' height='18.0' rx='5' fill='#4A5A73'/>
+<rect x='20.0' y='174.0' width='1060.0' height='32.0' rx='0' fill='#F4F6FA'/>
+<text x='30.0' y='194.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='600' fill='#1B2A41' text-anchor='start'>WP2 Facility: power, cooling, racks</text>
+<rect x='442.3' y='181.0' width='224.6' height='18.0' rx='5' fill='#A8571C'/>
+<text x='30.0' y='226.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='600' fill='#1B2A41' text-anchor='start'>WP3 Hardware delivery and receipt</text>
+<rect x='610.8' y='213.0' width='140.4' height='18.0' rx='5' fill='#7B8698'/>
+<rect x='20.0' y='238.0' width='1060.0' height='32.0' rx='0' fill='#F4F6FA'/>
+<text x='30.0' y='258.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='600' fill='#1B2A41' text-anchor='start'>WP4 Rack, stack and label</text>
+<rect x='695.0' y='245.0' width='112.3' height='18.0' rx='5' fill='#A8571C'/>
+<text x='30.0' y='290.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='600' fill='#1B2A41' text-anchor='start'>WP5 Cabling and cable validation</text>
+<rect x='751.2' y='277.0' width='84.2' height='18.0' rx='5' fill='#2F6DB5'/>
+<rect x='20.0' y='302.0' width='1060.0' height='32.0' rx='0' fill='#F4F6FA'/>
+<text x='30.0' y='322.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='600' fill='#1B2A41' text-anchor='start'>WP6 Network build: IB, Ethernet, OOB, edge</text>
+<rect x='779.2' y='309.0' width='84.2' height='18.0' rx='5' fill='#1F8A84'/>
+<text x='30.0' y='354.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='600' fill='#1B2A41' text-anchor='start'>WP7 Provisioning: BCM, OS, firmware</text>
+<rect x='807.3' y='341.0' width='56.2' height='18.0' rx='5' fill='#3D4F7A'/>
+<rect x='20.0' y='366.0' width='1060.0' height='32.0' rx='0' fill='#F4F6FA'/>
+<text x='30.0' y='386.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='600' fill='#1B2A41' text-anchor='start'>WP8 Storage build and tuning</text>
+<rect x='807.3' y='373.0' width='84.2' height='18.0' rx='5' fill='#7A5AA6'/>
+<text x='30.0' y='418.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='600' fill='#1B2A41' text-anchor='start'>WP9 Slurm, Kubernetes, monitoring</text>
+<rect x='863.5' y='405.0' width='56.2' height='18.0' rx='5' fill='#3F6E00'/>
+<rect x='20.0' y='430.0' width='1060.0' height='32.0' rx='0' fill='#F4F6FA'/>
+<text x='30.0' y='450.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='600' fill='#1B2A41' text-anchor='start'>WP10 Burn-in and acceptance tests</text>
+<rect x='919.6' y='437.0' width='84.2' height='18.0' rx='5' fill='#5E9C00'/>
+<text x='30.0' y='482.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='600' fill='#1B2A41' text-anchor='start'>WP11 Tenant onboarding and go-live</text>
+<rect x='1003.8' y='469.0' width='28.1' height='18.0' rx='5' fill='#2E8B57'/>
+<path d='M442.3,106.0 L442.3,504.0' fill='none' stroke='#C0392B' stroke-width='1.4' stroke-dasharray='4 3'/>
+<text x='442.3' y='522.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='700' fill='#C0392B' text-anchor='middle'>M2 order</text>
+<path d='M666.9,106.0 L666.9,504.0' fill='none' stroke='#C0392B' stroke-width='1.4' stroke-dasharray='4 3'/>
+<text x='666.9' y='522.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='700' fill='#C0392B' text-anchor='middle'>M3 facility</text>
+<path d='M835.4,106.0 L835.4,504.0' fill='none' stroke='#C0392B' stroke-width='1.4' stroke-dasharray='4 3'/>
+<text x='835.4' y='522.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='700' fill='#C0392B' text-anchor='middle'>M4 cabled</text>
+<path d='M919.6,106.0 L919.6,504.0' fill='none' stroke='#C0392B' stroke-width='1.4' stroke-dasharray='4 3'/>
+<text x='919.6' y='522.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='700' fill='#C0392B' text-anchor='middle'>M5 built</text>
+<path d='M1003.8,106.0 L1003.8,504.0' fill='none' stroke='#C0392B' stroke-width='1.4' stroke-dasharray='4 3'/>
+<text x='1003.8' y='522.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='700' fill='#C0392B' text-anchor='middle'>M6 accepted</text>
+<text x='30.0' y='556.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#5B6B82' text-anchor='start'>Critical path: facility, delivery, cabling, acceptance. Go-live at T+21.</text>
+</svg>

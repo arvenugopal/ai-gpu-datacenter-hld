@@ -1,0 +1,40 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='580' viewBox='0 0 1000 580' role='img' aria-label='Security zones and allowed paths'>
+<title>Security zones and allowed paths</title>
+<defs><marker id='m1B2A41' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#1B2A41'/></marker></defs>
+<rect width='1000' height='580' fill='#FFFFFF'/>
+<text x='30.0' y='38.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='21' font-weight='700' fill='#1B2A41' text-anchor='start'>Security zones and allowed paths</text>
+<text x='30.0' y='62.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='400' fill='#5B6B82' text-anchor='start'>Default deny between zones; tenants isolated on the fabric, the GPU and the cluster</text>
+<rect x='30.0' y='84.0' width='940.0' height='74.0' rx='12' fill='#FDF2F0' stroke='#E9B8B0' stroke-width='1.2'/>
+<text x='46.0' y='108.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#C0392B' text-anchor='start'>Internet and private lines</text>
+<text x='250.0' y='130.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Tenants reach only the gateway (TLS, API keys or OIDC) and the upload endpoint</text>
+<rect x='30.0' y='176.0' width='940.0' height='78.0' rx='12' fill='#FFF7E8' stroke='#EBCB8B' stroke-width='1.2'/>
+<text x='46.0' y='200.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#D08A12' text-anchor='start'>Edge zone</text>
+<text x='190.0' y='210.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>DDoS filter, firewall pair, inference gateway, object upload gateway</text>
+<text x='190.0' y='228.2' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>residency check: a tenant is routed only to its home site</text>
+<rect x='30.0' y='272.0' width='455.0' height='170.0' rx='12' fill='#F1F7E8' stroke='#C5DDA0' stroke-width='1.2'/>
+<text x='46.0' y='296.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#3F6E00' text-anchor='start'>Training zone (Slurm)</text>
+<text x='50.0' y='320.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>One IB partition (PKey) per tenant</text>
+<text x='50.0' y='338.9' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>UFM is the only subnet manager</text>
+<text x='50.0' y='357.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Exclusive nodes, GPU memory cleared</text>
+<text x='50.0' y='376.6' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Login nodes per tenant group, SSO + MFA</text>
+<rect x='515.0' y='272.0' width='455.0' height='170.0' rx='12' fill='#EAF4F3' stroke='#A7D3CE' stroke-width='1.2'/>
+<text x='531.0' y='296.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1F8A84' text-anchor='start'>Inference zone (Kubernetes)</text>
+<text x='535.0' y='320.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Namespace per tenant, pod security restricted</text>
+<text x='535.0' y='338.9' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Default-deny network policies</text>
+<text x='535.0' y='357.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>MIG isolation on shared GPUs</text>
+<text x='535.0' y='376.6' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Kueue and ResourceQuota per tenant</text>
+<rect x='30.0' y='460.0' width='455.0' height='100.0' rx='12' fill='#F3EEF8' stroke='#CDBFE0' stroke-width='1.2'/>
+<text x='46.0' y='484.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#7A5AA6' text-anchor='start'>Storage zone</text>
+<text x='50.0' y='506.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Project directory and bucket per tenant</text>
+<text x='50.0' y='524.9' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Encryption at rest with per-tenant keys</text>
+<rect x='515.0' y='460.0' width='455.0' height='100.0' rx='12' fill='#EEF0F3' stroke='#C3C9D3' stroke-width='1.2'/>
+<text x='531.0' y='484.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#3D4F7A' text-anchor='start'>Management zone (OOB VRF)</text>
+<text x='535.0' y='506.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>BMCs, switch and PDU management, no tenant route</text>
+<text x='535.0' y='524.9' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>Jump host with MFA and session recording</text>
+<path d='M258.0,158.0 L258.0,176.0' fill='none' stroke='#1B2A41' stroke-width='2' marker-end='url(#m1B2A41)'/>
+<path d='M258.0,254.0 L258.0,272.0' fill='none' stroke='#1B2A41' stroke-width='2' marker-end='url(#m1B2A41)'/>
+<path d='M258.0,442.0 L258.0,460.0' fill='none' stroke='#1B2A41' stroke-width='2' marker-end='url(#m1B2A41)'/>
+<path d='M742.0,158.0 L742.0,176.0' fill='none' stroke='#1B2A41' stroke-width='2' marker-end='url(#m1B2A41)'/>
+<path d='M742.0,254.0 L742.0,272.0' fill='none' stroke='#1B2A41' stroke-width='2' marker-end='url(#m1B2A41)'/>
+<path d='M560.0,442.0 L400.0,460.0' fill='none' stroke='#1B2A41' stroke-width='2' marker-end='url(#m1B2A41)'/>
+</svg>

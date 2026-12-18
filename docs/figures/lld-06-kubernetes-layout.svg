@@ -1,0 +1,72 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='600' viewBox='0 0 1000 600' role='img' aria-label='Kubernetes layout for infer-a'>
+<title>Kubernetes layout for infer-a</title>
+<defs><marker id='m1B2A41' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#1B2A41'/></marker></defs>
+<rect width='1000' height='600' fill='#FFFFFF'/>
+<text x='30.0' y='38.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='21' font-weight='700' fill='#1B2A41' text-anchor='start'>Kubernetes layout for infer-a</text>
+<text x='30.0' y='62.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='400' fill='#5B6B82' text-anchor='start'>Two GPU pools, operator-managed drivers and MIG, one queue per tenant</text>
+<rect x='30.0' y='86.0' width='300.0' height='70.0' rx='8' fill='#3D4F7A'/>
+<text x='180.0' y='117.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15.0' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Control plane x3</text>
+<text x='180.0' y='138.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>API server, etcd, scheduler (CPU nodes)</text>
+<rect x='360.0' y='80.0' width='610.0' height='82.0' rx='12' fill='#F4F6FA' stroke='#D5DBE5' stroke-width='1.2'/>
+<text x='376.0' y='104.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#5B6B82' text-anchor='start'>Platform namespaces</text>
+<rect x='376.0' y='124.0' width='98.6' height='22.0' rx='11.0' fill='#5E9C00'/>
+<text x='425.3' y='141.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#FFFFFF' text-anchor='middle'>gpu-operator</text>
+<rect x='524.0' y='124.0' width='125.5' height='22.0' rx='11.0' fill='#1F8A84'/>
+<text x='586.8' y='141.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#FFFFFF' text-anchor='middle'>network-operator</text>
+<rect x='672.0' y='124.0' width='98.6' height='22.0' rx='11.0' fill='#D08A12'/>
+<text x='721.3' y='141.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#FFFFFF' text-anchor='middle'>kueue-system</text>
+<rect x='820.0' y='124.0' width='85.2' height='22.0' rx='11.0' fill='#3D4F7A'/>
+<text x='862.6' y='141.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#FFFFFF' text-anchor='middle'>monitoring</text>
+<rect x='30.0' y='180.0' width='460.0' height='210.0' rx='12' fill='#F4F6FA' stroke='#D5DBE5' stroke-width='1.2'/>
+<text x='46.0' y='204.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#5B6B82' text-anchor='start'>Pool: full GPU  (kestrel.ai/gpu-pool=full)</text>
+<rect x='46.0' y='216.0' width='134.0' height='70.0' rx='8' fill='#3F6E00'/>
+<text x='113.0' y='247.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#FFFFFF' text-anchor='middle'>sin1-inf01</text>
+<text x='113.0' y='266.5' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>8 x B200 whole</text>
+<rect x='192.0' y='216.0' width='134.0' height='70.0' rx='8' fill='#3F6E00'/>
+<text x='259.0' y='247.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#FFFFFF' text-anchor='middle'>sin1-inf02</text>
+<text x='259.0' y='266.5' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>8 x B200 whole</text>
+<rect x='338.0' y='216.0' width='134.0' height='70.0' rx='8' fill='#3F6E00'/>
+<text x='405.0' y='247.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#FFFFFF' text-anchor='middle'>sin1-inf03</text>
+<text x='405.0' y='266.5' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>8 x B200 whole</text>
+<rect x='46.0' y='298.0' width='134.0' height='70.0' rx='8' fill='#3F6E00'/>
+<text x='113.0' y='329.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#FFFFFF' text-anchor='middle'>sin1-inf04</text>
+<text x='113.0' y='348.5' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>8 x B200 whole</text>
+<rect x='192.0' y='298.0' width='134.0' height='70.0' rx='8' fill='#3F6E00'/>
+<text x='259.0' y='329.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#FFFFFF' text-anchor='middle'>sin1-inf05</text>
+<text x='259.0' y='348.5' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>8 x B200 whole</text>
+<rect x='338.0' y='298.0' width='134.0' height='70.0' rx='8' fill='#3F6E00'/>
+<text x='405.0' y='329.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#FFFFFF' text-anchor='middle'>sin1-inf06</text>
+<text x='405.0' y='348.5' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>8 x B200 whole</text>
+<rect x='510.0' y='180.0' width='460.0' height='210.0' rx='12' fill='#F4F6FA' stroke='#D5DBE5' stroke-width='1.2'/>
+<text x='526.0' y='204.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#5B6B82' text-anchor='start'>Pool: MIG  (kestrel.ai/gpu-pool=mig)</text>
+<rect x='526.0' y='216.0' width='206.0' height='154.0' rx='8' fill='#D08A12'/>
+<text x='629.0' y='267.3' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#FFFFFF' text-anchor='middle'>sin1-inf07</text>
+<text x='629.0' y='286.1' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>mig.config=mixed-inference</text>
+<text x='629.0' y='301.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>GPU 0-3: 2 x 3g.90gb</text>
+<text x='629.0' y='316.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>GPU 4-7: 7 x 1g.23gb</text>
+<text x='629.0' y='330.9' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>= 8 x 3g + 28 x 1g</text>
+<rect x='746.0' y='216.0' width='206.0' height='154.0' rx='8' fill='#D08A12'/>
+<text x='849.0' y='267.3' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#FFFFFF' text-anchor='middle'>sin1-inf08</text>
+<text x='849.0' y='286.1' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>mig.config=mixed-inference</text>
+<text x='849.0' y='301.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>GPU 0-3: 2 x 3g.90gb</text>
+<text x='849.0' y='316.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>GPU 4-7: 7 x 1g.23gb</text>
+<text x='849.0' y='330.9' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>= 8 x 3g + 28 x 1g</text>
+<rect x='30.0' y='408.0' width='940.0' height='170.0' rx='12' fill='#F4F6FA' stroke='#D5DBE5' stroke-width='1.2'/>
+<text x='46.0' y='432.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#5B6B82' text-anchor='start'>Admission: Kueue</text>
+<rect x='46.0' y='446.0' width='180.0' height='60.0' rx='8' fill='#D08A12'/>
+<text x='136.0' y='472.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#FFFFFF' text-anchor='middle'>ResourceFlavors</text>
+<text x='136.0' y='491.5' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>b200-full, b200-mig</text>
+<rect x='286.0' y='446.0' width='210.0' height='60.0' rx='8' fill='#3D4F7A'/>
+<text x='391.0' y='472.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#FFFFFF' text-anchor='middle'>ClusterQueue per tenant</text>
+<text x='391.0' y='491.5' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>nominal quota + borrow limit</text>
+<rect x='556.0' y='446.0' width='180.0' height='60.0' rx='8' fill='#1F8A84'/>
+<text x='646.0' y='472.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Cohort sin1-shared</text>
+<text x='646.0' y='491.5' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>idle quota can be lent</text>
+<rect x='796.0' y='446.0' width='160.0' height='60.0' rx='8' fill='#3F6E00'/>
+<text x='876.0' y='472.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#FFFFFF' text-anchor='middle'>LocalQueue</text>
+<text x='876.0' y='491.5' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>in tenant namespace</text>
+<path d='M226.0,476.0 L286.0,476.0' fill='none' stroke='#1B2A41' stroke-width='1.6' marker-end='url(#m1B2A41)'/>
+<path d='M496.0,476.0 L556.0,476.0' fill='none' stroke='#1B2A41' stroke-width='1.6' marker-end='url(#m1B2A41)'/>
+<path d='M796.0,476.0 L736.0,476.0' fill='none' stroke='#1B2A41' stroke-width='1.6' marker-end='url(#m1B2A41)'/>
+<text x='46.0' y='548.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#5B6B82' text-anchor='start'>Example: tenant-acme gets 24 whole GPUs (borrow up to 8 more), 8 x 3g.90gb and 28 x 1g.23gb.</text>
+</svg>

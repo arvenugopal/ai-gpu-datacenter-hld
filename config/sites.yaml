@@ -87,6 +87,21 @@ sites:
       object_usable_pb: 10.0
       object_power_kw: 30           # basis: assumption
     management_power_kw: 25         # head nodes, UFM, BCM, K8s control plane, basis: assumption
+    lld:                            # low-level design inputs, see docs/LLD.md
+      ip_supernet: 10.10.0.0/16
+      k8s_pod_cidr: 10.110.0.0/16
+      k8s_service_cidr: 10.111.0.0/16
+      bgp_asn_edge: 65100
+      bgp_asn_leaves: [65101, 65102]
+      storage_servers: {pfs: 8, object: 8}   # basis: assumption (vendor sizing at quote)
+      management_servers:           # role: count; 1U unless listed in two_u_roles
+        mon: 3
+        bcm: 2
+        slurm: 2
+        slurmdbd: 2
+        login: 2
+        k8s-cp: 3
+        jump: 2
 
   maa1:
     country: IN
@@ -111,6 +126,26 @@ sites:
       object_usable_pb: 4.0
       object_power_kw: 15
     management_power_kw: 12
+    lld:
+      ip_supernet: 10.20.0.0/16
+      k8s_pod_cidr: 10.120.0.0/16
+      k8s_service_cidr: 10.121.0.0/16
+      bgp_asn_edge: 65200
+      bgp_asn_leaves: [65201, 65202]
+      storage_servers: {pfs: 4, object: 4}
+      management_servers:
+        mon: 2
+        bcm: 2
+        k8s-cp: 3
+        jump: 2
+
+# Example tenants (fictional). Each training tenant gets one Slurm account and one IB partition key.
+# PKeys must be below 0x7fff; 0x7fff is the default partition.
+tenants:
+  - {name: orchid-health, site: sin1, slurm_account: orchid, pkey: "0x0101"}
+  - {name: merlion-labs, site: sin1, slurm_account: merlion, pkey: "0x0102"}
+  - {name: tamarind-bank, site: sin1, slurm_account: tamarind, pkey: "0x0103"}
+  - {name: kaveri-gov, site: maa1, slurm_account: null, pkey: null}   # inference only, no IB
 
 workloads:
   training:

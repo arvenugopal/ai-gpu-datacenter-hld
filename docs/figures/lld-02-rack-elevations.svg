@@ -1,0 +1,185 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='780' viewBox='0 0 1000 780' role='img' aria-label='Rack elevations (48U)'>
+<title>Rack elevations (48U)</title>
+
+<rect width='1000' height='780' fill='#FFFFFF'/>
+<text x='30.0' y='38.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='21' font-weight='700' fill='#1B2A41' text-anchor='start'>Rack elevations (48U)</text>
+<text x='30.0' y='62.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='400' fill='#5B6B82' text-anchor='start'>Front view, U1 at the bottom. Rack PDUs are vertical 0U units (A1, A2, B1, B2).</text>
+<text x='135.0' y='98.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15' font-weight='700' fill='#1B2A41' text-anchor='middle'>A01 training</text>
+<rect x='40.0' y='110.0' width='190.0' height='584.0' rx='6' fill='#2B2F36'/>
+<rect x='58.0' y='114.0' width='154.0' height='576.0' rx='2' fill='#F2F4F7'/>
+<text x='49.0' y='688.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>1</text>
+<text x='49.0' y='640.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>5</text>
+<text x='49.0' y='592.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>9</text>
+<text x='49.0' y='544.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>13</text>
+<text x='49.0' y='496.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>17</text>
+<text x='49.0' y='448.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>21</text>
+<text x='49.0' y='400.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>25</text>
+<text x='49.0' y='352.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>29</text>
+<text x='49.0' y='304.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>33</text>
+<text x='49.0' y='256.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>37</text>
+<text x='49.0' y='208.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>41</text>
+<text x='49.0' y='160.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>45</text>
+<rect x='59.0' y='546.5' width='152.0' height='119.0' rx='2' fill='#5E9C00'/>
+<text x='135.0' y='610.2' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='600' fill='#FFFFFF' text-anchor='middle'>DGX B200 node 1</text>
+<rect x='59.0' y='426.5' width='152.0' height='119.0' rx='2' fill='#5E9C00'/>
+<text x='135.0' y='490.2' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='600' fill='#FFFFFF' text-anchor='middle'>DGX B200 node 2</text>
+<rect x='59.0' y='306.5' width='152.0' height='119.0' rx='2' fill='#5E9C00'/>
+<text x='135.0' y='370.2' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='600' fill='#FFFFFF' text-anchor='middle'>DGX B200 node 3</text>
+<rect x='59.0' y='186.5' width='152.0' height='119.0' rx='2' fill='#5E9C00'/>
+<text x='135.0' y='250.2' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='600' fill='#FFFFFF' text-anchor='middle'>DGX B200 node 4</text>
+<rect x='59.0' y='162.5' width='152.0' height='11.0' rx='2' fill='#7B8698'/>
+<text x='135.0' y='171.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>OOB switch 1GbE</text>
+<rect x='59.0' y='138.5' width='152.0' height='23.0' rx='2' fill='#6B7686'/>
+<text x='135.0' y='154.2' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='600' fill='#FFFFFF' text-anchor='middle'>Fibre patch panels</text>
+<text x='40.0' y='716.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>4 x 14.3 kW + OOB</text>
+<text x='40.0' y='732.2' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>= 57.35 kW, RDHx 60 kW</text>
+<text x='40.0' y='748.4' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>40U of 48U used</text>
+<text x='375.0' y='98.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15' font-weight='700' fill='#1B2A41' text-anchor='middle'>B01 IB network</text>
+<rect x='280.0' y='110.0' width='190.0' height='584.0' rx='6' fill='#2B2F36'/>
+<rect x='298.0' y='114.0' width='154.0' height='576.0' rx='2' fill='#F2F4F7'/>
+<text x='289.0' y='688.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>1</text>
+<text x='289.0' y='640.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>5</text>
+<text x='289.0' y='592.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>9</text>
+<text x='289.0' y='544.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>13</text>
+<text x='289.0' y='496.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>17</text>
+<text x='289.0' y='448.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>21</text>
+<text x='289.0' y='400.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>25</text>
+<text x='289.0' y='352.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>29</text>
+<text x='289.0' y='304.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>33</text>
+<text x='289.0' y='256.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>37</text>
+<text x='289.0' y='208.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>41</text>
+<text x='289.0' y='160.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>45</text>
+<rect x='299.0' y='654.5' width='152.0' height='11.0' rx='2' fill='#4A5A73'/>
+<text x='375.0' y='663.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>UFM appliance 1</text>
+<rect x='299.0' y='642.5' width='152.0' height='11.0' rx='2' fill='#4A5A73'/>
+<text x='375.0' y='651.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>UFM appliance 2</text>
+<rect x='299.0' y='570.5' width='152.0' height='11.0' rx='2' fill='#2F6DB5'/>
+<text x='375.0' y='579.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>IB leaf R1</text>
+<rect x='299.0' y='558.5' width='152.0' height='11.0' rx='2' fill='#1F8A84'/>
+<text x='375.0' y='567.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>IB leaf R2</text>
+<rect x='299.0' y='546.5' width='152.0' height='11.0' rx='2' fill='#5E9C00'/>
+<text x='375.0' y='555.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>IB leaf R3</text>
+<rect x='299.0' y='534.5' width='152.0' height='11.0' rx='2' fill='#D08A12'/>
+<text x='375.0' y='543.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>IB leaf R4</text>
+<rect x='299.0' y='522.5' width='152.0' height='11.0' rx='2' fill='#C0392B'/>
+<text x='375.0' y='531.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>IB leaf R5</text>
+<rect x='299.0' y='510.5' width='152.0' height='11.0' rx='2' fill='#7A5AA6'/>
+<text x='375.0' y='519.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>IB leaf R6</text>
+<rect x='299.0' y='498.5' width='152.0' height='11.0' rx='2' fill='#A8571C'/>
+<text x='375.0' y='507.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>IB leaf R7</text>
+<rect x='299.0' y='486.5' width='152.0' height='11.0' rx='2' fill='#3D4F7A'/>
+<text x='375.0' y='495.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>IB leaf R8</text>
+<rect x='299.0' y='378.5' width='152.0' height='11.0' rx='2' fill='#3D4F7A'/>
+<text x='375.0' y='387.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>IB spine 1</text>
+<rect x='299.0' y='366.5' width='152.0' height='11.0' rx='2' fill='#3D4F7A'/>
+<text x='375.0' y='375.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>IB spine 2</text>
+<rect x='299.0' y='354.5' width='152.0' height='11.0' rx='2' fill='#3D4F7A'/>
+<text x='375.0' y='363.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>IB spine 3</text>
+<rect x='299.0' y='342.5' width='152.0' height='11.0' rx='2' fill='#3D4F7A'/>
+<text x='375.0' y='351.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>IB spine 4</text>
+<rect x='299.0' y='330.5' width='152.0' height='11.0' rx='2' fill='#3D4F7A'/>
+<text x='375.0' y='339.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>IB spine 5</text>
+<rect x='299.0' y='318.5' width='152.0' height='11.0' rx='2' fill='#3D4F7A'/>
+<text x='375.0' y='327.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>IB spine 6</text>
+<rect x='299.0' y='306.5' width='152.0' height='11.0' rx='2' fill='#3D4F7A'/>
+<text x='375.0' y='315.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>IB spine 7</text>
+<rect x='299.0' y='294.5' width='152.0' height='11.0' rx='2' fill='#3D4F7A'/>
+<text x='375.0' y='303.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>IB spine 8</text>
+<rect x='299.0' y='198.5' width='152.0' height='71.0' rx='2' fill='#6B7686'/>
+<text x='375.0' y='238.2' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='600' fill='#FFFFFF' text-anchor='middle'>Fibre patch (node side)</text>
+<rect x='299.0' y='162.5' width='152.0' height='11.0' rx='2' fill='#7B8698'/>
+<text x='375.0' y='171.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>OOB switch 1GbE</text>
+<text x='280.0' y='716.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>16 x QM9700 at 1.7 kW</text>
+<text x='280.0' y='732.2' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>about 29 kW with UFM</text>
+<text x='280.0' y='748.4' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>spare U for SU2 leaves</text>
+<text x='615.0' y='98.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15' font-weight='700' fill='#1B2A41' text-anchor='middle'>B02 Ethernet and edge</text>
+<rect x='520.0' y='110.0' width='190.0' height='584.0' rx='6' fill='#2B2F36'/>
+<rect x='538.0' y='114.0' width='154.0' height='576.0' rx='2' fill='#F2F4F7'/>
+<text x='529.0' y='688.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>1</text>
+<text x='529.0' y='640.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>5</text>
+<text x='529.0' y='592.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>9</text>
+<text x='529.0' y='544.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>13</text>
+<text x='529.0' y='496.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>17</text>
+<text x='529.0' y='448.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>21</text>
+<text x='529.0' y='400.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>25</text>
+<text x='529.0' y='352.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>29</text>
+<text x='529.0' y='304.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>33</text>
+<text x='529.0' y='256.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>37</text>
+<text x='529.0' y='208.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>41</text>
+<text x='529.0' y='160.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>45</text>
+<rect x='539.0' y='570.5' width='152.0' height='11.0' rx='2' fill='#1F8A84'/>
+<text x='615.0' y='579.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>Ethernet leaf A SN5600</text>
+<rect x='539.0' y='558.5' width='152.0' height='11.0' rx='2' fill='#1F8A84'/>
+<text x='615.0' y='567.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>Ethernet leaf B SN5600</text>
+<rect x='539.0' y='438.5' width='152.0' height='23.0' rx='2' fill='#4A5A73'/>
+<text x='615.0' y='454.2' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='600' fill='#FFFFFF' text-anchor='middle'>Edge router A</text>
+<rect x='539.0' y='414.5' width='152.0' height='23.0' rx='2' fill='#4A5A73'/>
+<text x='615.0' y='430.2' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='600' fill='#FFFFFF' text-anchor='middle'>Edge router B</text>
+<rect x='539.0' y='366.5' width='152.0' height='23.0' rx='2' fill='#C0392B'/>
+<text x='615.0' y='382.2' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='600' fill='#FFFFFF' text-anchor='middle'>Firewall A</text>
+<rect x='539.0' y='342.5' width='152.0' height='23.0' rx='2' fill='#C0392B'/>
+<text x='615.0' y='358.2' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='600' fill='#FFFFFF' text-anchor='middle'>Firewall B</text>
+<rect x='539.0' y='306.5' width='152.0' height='11.0' rx='2' fill='#7B8698'/>
+<text x='615.0' y='315.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>OOB aggregation A</text>
+<rect x='539.0' y='294.5' width='152.0' height='11.0' rx='2' fill='#7B8698'/>
+<text x='615.0' y='303.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>OOB aggregation B</text>
+<rect x='539.0' y='222.5' width='152.0' height='47.0' rx='2' fill='#6B7686'/>
+<text x='615.0' y='250.2' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='600' fill='#FFFFFF' text-anchor='middle'>Fibre patch</text>
+<rect x='539.0' y='162.5' width='152.0' height='11.0' rx='2' fill='#7B8698'/>
+<text x='615.0' y='171.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>OOB switch 1GbE</text>
+<text x='520.0' y='716.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>Leaf pair, edge, firewalls</text>
+<text x='520.0' y='732.2' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>about 8 kW</text>
+<text x='520.0' y='748.4' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>DCI and carrier handoff here</text>
+<text x='855.0' y='98.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15' font-weight='700' fill='#1B2A41' text-anchor='middle'>B07 management</text>
+<rect x='760.0' y='110.0' width='190.0' height='584.0' rx='6' fill='#2B2F36'/>
+<rect x='778.0' y='114.0' width='154.0' height='576.0' rx='2' fill='#F2F4F7'/>
+<text x='769.0' y='688.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>1</text>
+<text x='769.0' y='640.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>5</text>
+<text x='769.0' y='592.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>9</text>
+<text x='769.0' y='544.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>13</text>
+<text x='769.0' y='496.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>17</text>
+<text x='769.0' y='448.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>21</text>
+<text x='769.0' y='400.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>25</text>
+<text x='769.0' y='352.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>29</text>
+<text x='769.0' y='304.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>33</text>
+<text x='769.0' y='256.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>37</text>
+<text x='769.0' y='208.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>41</text>
+<text x='769.0' y='160.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='8.5' font-weight='400' fill='#C9CED6' text-anchor='middle'>45</text>
+<rect x='779.0' y='642.5' width='152.0' height='23.0' rx='2' fill='#1F8A84'/>
+<text x='855.0' y='658.2' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='600' fill='#FFFFFF' text-anchor='middle'>Monitoring 1</text>
+<rect x='779.0' y='618.5' width='152.0' height='23.0' rx='2' fill='#1F8A84'/>
+<text x='855.0' y='634.2' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='600' fill='#FFFFFF' text-anchor='middle'>Monitoring 2</text>
+<rect x='779.0' y='594.5' width='152.0' height='23.0' rx='2' fill='#1F8A84'/>
+<text x='855.0' y='610.2' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='600' fill='#FFFFFF' text-anchor='middle'>Monitoring 3</text>
+<rect x='779.0' y='570.5' width='152.0' height='11.0' rx='2' fill='#3D4F7A'/>
+<text x='855.0' y='579.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>BCM head 1</text>
+<rect x='779.0' y='558.5' width='152.0' height='11.0' rx='2' fill='#3D4F7A'/>
+<text x='855.0' y='567.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>BCM head 2</text>
+<rect x='779.0' y='534.5' width='152.0' height='11.0' rx='2' fill='#5E9C00'/>
+<text x='855.0' y='543.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>slurmctld 1</text>
+<rect x='779.0' y='522.5' width='152.0' height='11.0' rx='2' fill='#5E9C00'/>
+<text x='855.0' y='531.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>slurmctld 2</text>
+<rect x='779.0' y='498.5' width='152.0' height='11.0' rx='2' fill='#5E9C00'/>
+<text x='855.0' y='507.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>slurmdbd + DB 1</text>
+<rect x='779.0' y='486.5' width='152.0' height='11.0' rx='2' fill='#5E9C00'/>
+<text x='855.0' y='495.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>slurmdbd + DB 2</text>
+<rect x='779.0' y='462.5' width='152.0' height='11.0' rx='2' fill='#3F6E00'/>
+<text x='855.0' y='471.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>Login 1</text>
+<rect x='779.0' y='450.5' width='152.0' height='11.0' rx='2' fill='#3F6E00'/>
+<text x='855.0' y='459.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>Login 2</text>
+<rect x='779.0' y='426.5' width='152.0' height='11.0' rx='2' fill='#7A5AA6'/>
+<text x='855.0' y='435.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>K8s control 1</text>
+<rect x='779.0' y='414.5' width='152.0' height='11.0' rx='2' fill='#7A5AA6'/>
+<text x='855.0' y='423.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>K8s control 2</text>
+<rect x='779.0' y='402.5' width='152.0' height='11.0' rx='2' fill='#7A5AA6'/>
+<text x='855.0' y='411.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>K8s control 3</text>
+<rect x='779.0' y='378.5' width='152.0' height='11.0' rx='2' fill='#C0392B'/>
+<text x='855.0' y='387.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>Jump host 1</text>
+<rect x='779.0' y='366.5' width='152.0' height='11.0' rx='2' fill='#C0392B'/>
+<text x='855.0' y='375.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>Jump host 2</text>
+<rect x='779.0' y='162.5' width='152.0' height='11.0' rx='2' fill='#7B8698'/>
+<text x='855.0' y='171.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#FFFFFF' text-anchor='middle'>OOB switch 1GbE</text>
+<text x='760.0' y='716.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>16 servers</text>
+<text x='760.0' y='732.2' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>about 25 kW</text>
+<text x='760.0' y='748.4' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>N+1 for every service</text>
+</svg>

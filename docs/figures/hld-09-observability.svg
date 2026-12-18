@@ -1,0 +1,71 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='560' viewBox='0 0 1000 560' role='img' aria-label='Observability and automated response'>
+<title>Observability and automated response</title>
+<defs><marker id='m5E9C00' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#5E9C00'/></marker><marker id='m3D4F7A' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#3D4F7A'/></marker><marker id='m2F6DB5' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#2F6DB5'/></marker><marker id='m1F8A84' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#1F8A84'/></marker><marker id='m7B8698' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#7B8698'/></marker><marker id='m3F6E00' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#3F6E00'/></marker><marker id='mC0392B' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#C0392B'/></marker></defs>
+<rect width='1000' height='560' fill='#FFFFFF'/>
+<text x='30.0' y='38.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='21' font-weight='700' fill='#1B2A41' text-anchor='start'>Observability and automated response</text>
+<text x='30.0' y='62.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='400' fill='#5B6B82' text-anchor='start'>Every GPU, NIC and switch port scraped every 15 seconds; every alert names a runbook</text>
+<rect x='30.0' y='84.0' width='280.0' height='64.0' rx='8' fill='#FFFFFF' stroke='#5E9C00' stroke-width='1.8'/>
+<rect x='30.0' y='84.0' width='8.0' height='64.0' rx='4' fill='#5E9C00'/>
+<text x='52.0' y='111.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='start'>DCGM exporter</text>
+<text x='52.0' y='132.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#5B6B82' text-anchor='start'>GPU health, XID, power, NVLink</text>
+<path d='M310.0,116.0 L400.0,290.0' fill='none' stroke='#5E9C00' stroke-width='1.5' marker-end='url(#m5E9C00)'/>
+<rect x='30.0' y='160.0' width='280.0' height='64.0' rx='8' fill='#FFFFFF' stroke='#3D4F7A' stroke-width='1.8'/>
+<rect x='30.0' y='160.0' width='8.0' height='64.0' rx='4' fill='#3D4F7A'/>
+<text x='52.0' y='187.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='start'>Node exporter</text>
+<text x='52.0' y='208.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#5B6B82' text-anchor='start'>CPU, memory, NVMe, kernel</text>
+<path d='M310.0,192.0 L400.0,290.0' fill='none' stroke='#3D4F7A' stroke-width='1.5' marker-end='url(#m3D4F7A)'/>
+<rect x='30.0' y='236.0' width='280.0' height='64.0' rx='8' fill='#FFFFFF' stroke='#2F6DB5' stroke-width='1.8'/>
+<rect x='30.0' y='236.0' width='8.0' height='64.0' rx='4' fill='#2F6DB5'/>
+<text x='52.0' y='263.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='start'>UFM telemetry</text>
+<text x='52.0' y='284.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#5B6B82' text-anchor='start'>IB ports, symbol errors, congestion</text>
+<path d='M310.0,268.0 L400.0,290.0' fill='none' stroke='#2F6DB5' stroke-width='1.5' marker-end='url(#m2F6DB5)'/>
+<rect x='30.0' y='312.0' width='280.0' height='64.0' rx='8' fill='#FFFFFF' stroke='#1F8A84' stroke-width='1.8'/>
+<rect x='30.0' y='312.0' width='8.0' height='64.0' rx='4' fill='#1F8A84'/>
+<text x='52.0' y='339.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='start'>Switch telemetry</text>
+<text x='52.0' y='360.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#5B6B82' text-anchor='start'>Spectrum-X ports, RoCE counters</text>
+<path d='M310.0,344.0 L400.0,290.0' fill='none' stroke='#1F8A84' stroke-width='1.5' marker-end='url(#m1F8A84)'/>
+<rect x='30.0' y='388.0' width='280.0' height='64.0' rx='8' fill='#FFFFFF' stroke='#7B8698' stroke-width='1.8'/>
+<rect x='30.0' y='388.0' width='8.0' height='64.0' rx='4' fill='#7B8698'/>
+<text x='52.0' y='415.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='start'>Redfish, PDU, RDHx</text>
+<text x='52.0' y='436.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#5B6B82' text-anchor='start'>BMC, power, coolant temps</text>
+<path d='M310.0,420.0 L400.0,290.0' fill='none' stroke='#7B8698' stroke-width='1.5' marker-end='url(#m7B8698)'/>
+<rect x='30.0' y='464.0' width='280.0' height='64.0' rx='8' fill='#FFFFFF' stroke='#3F6E00' stroke-width='1.8'/>
+<rect x='30.0' y='464.0' width='8.0' height='64.0' rx='4' fill='#3F6E00'/>
+<text x='52.0' y='491.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='start'>Slurm and Kueue</text>
+<text x='52.0' y='512.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#5B6B82' text-anchor='start'>queues, jobs, quota use</text>
+<path d='M310.0,496.0 L400.0,290.0' fill='none' stroke='#3F6E00' stroke-width='1.5' marker-end='url(#m3F6E00)'/>
+<rect x='400.0' y='236.0' width='200.0' height='108.0' rx='8' fill='#3D4F7A'/>
+<text x='500.0' y='270.4' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15.0' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Prometheus</text>
+<text x='500.0' y='291.4' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>HA pair per site</text>
+<text x='500.0' y='307.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>15 s scrape</text>
+<text x='500.0' y='323.9' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>30 days local</text>
+<rect x='400.0' y='96.0' width='200.0' height='70.0' rx='8' fill='#1F8A84'/>
+<text x='500.0' y='127.4' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Grafana</text>
+<text x='500.0' y='147.9' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>fleet, tenant, SLO views</text>
+<path d='M500.0,236.0 L500.0,166.0' fill='none' stroke='#1F8A84' stroke-width='2' marker-end='url(#m1F8A84)'/>
+<rect x='400.0' y='414.0' width='200.0' height='70.0' rx='8' fill='#C0392B'/>
+<text x='500.0' y='445.4' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Alertmanager</text>
+<text x='500.0' y='465.9' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>routes by severity</text>
+<path d='M500.0,344.0 L500.0,414.0' fill='none' stroke='#C0392B' stroke-width='2' marker-end='url(#mC0392B)'/>
+<rect x='690.0' y='96.0' width='280.0' height='84.0' rx='8' fill='#FFFFFF' stroke='#C0392B' stroke-width='1.0'/>
+<text x='830.0' y='134.4' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='middle'>On-call engineer</text>
+<text x='830.0' y='154.9' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='middle'>page with runbook link</text>
+<rect x='690.0' y='96.0' width='8.0' height='84.0' rx='4' fill='#C0392B'/>
+<rect x='690.0' y='196.0' width='280.0' height='84.0' rx='8' fill='#FFFFFF' stroke='#5E9C00' stroke-width='1.0'/>
+<text x='830.0' y='226.2' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='middle'>Automatic node actions</text>
+<text x='830.0' y='246.8' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='middle'>drain node, requeue job,</text>
+<text x='830.0' y='263.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='middle'>cordon Kubernetes node</text>
+<rect x='690.0' y='196.0' width='8.0' height='84.0' rx='4' fill='#5E9C00'/>
+<rect x='690.0' y='316.0' width='280.0' height='84.0' rx='8' fill='#FFFFFF' stroke='#7B8698' stroke-width='1.0'/>
+<text x='830.0' y='354.4' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='middle'>Ticket and RMA</text>
+<text x='830.0' y='374.9' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='middle'>vendor case with logs attached</text>
+<rect x='690.0' y='316.0' width='8.0' height='84.0' rx='4' fill='#7B8698'/>
+<rect x='690.0' y='416.0' width='280.0' height='84.0' rx='8' fill='#FFFFFF' stroke='#3D4F7A' stroke-width='1.0'/>
+<text x='830.0' y='454.4' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='middle'>Monthly capacity review</text>
+<text x='830.0' y='474.9' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='middle'>GPU use per tenant, quota changes</text>
+<rect x='690.0' y='416.0' width='8.0' height='84.0' rx='4' fill='#3D4F7A'/>
+<path d='M600.0,449.0 L690.0,138.0' fill='none' stroke='#C0392B' stroke-width='1.6' marker-end='url(#mC0392B)'/>
+<path d='M600.0,449.0 L690.0,238.0' fill='none' stroke='#C0392B' stroke-width='1.6' marker-end='url(#mC0392B)'/>
+<path d='M600.0,449.0 L690.0,358.0' fill='none' stroke='#C0392B' stroke-width='1.6' marker-end='url(#mC0392B)'/>
+<path d='M600.0,131.0 L690.0,458.0' fill='none' stroke='#1F8A84' stroke-width='1.6' stroke-dasharray='5 4' marker-end='url(#m1F8A84)'/>
+</svg>

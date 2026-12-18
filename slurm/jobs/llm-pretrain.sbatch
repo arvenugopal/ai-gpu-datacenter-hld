@@ -18,11 +18,11 @@ set -euo pipefail
 export NCCL_IB_HCA="=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_6,mlx5_7"
 export NCCL_IB_GID_INDEX=0
 export NCCL_SOCKET_IFNAME=bond0
-export NCCL_IB_PKEY="${TENANT_PKEY:-0x0001}"
+# NCCL_IB_PKEY is set per node by the TaskProlog (slurm/task.d/nccl-pkey.sh).
 export NCCL_DEBUG=WARN
 export UCX_TLS=rc,cuda_copy,cuda_ipc
 
-CKPT_DIR="/lustre/${SLURM_JOB_ACCOUNT:-tenant}/checkpoints/${SLURM_JOB_NAME}"
+CKPT_DIR="/pfs/tenants/${SLURM_JOB_ACCOUNT:-tenant}/checkpoints/${SLURM_JOB_NAME}"
 mkdir -p "${CKPT_DIR}"
 
 # On the warning signal, ask the trainer to checkpoint; Slurm requeues the job.
@@ -30,7 +30,7 @@ trap 'echo "checkpoint requested"; touch "${CKPT_DIR}/.save-now"' USR1
 
 srun --mpi=pmix \
   --container-image="${TRAIN_IMAGE:?set TRAIN_IMAGE}" \
-  --container-mounts="/lustre:/lustre" \
+  --container-mounts="/pfs/tenants/${SLURM_JOB_ACCOUNT:-tenant}:/pfs/tenants/${SLURM_JOB_ACCOUNT:-tenant},/pfs/models:/pfs/models:ro" \
   python -m train \
     --tensor-parallel 8 \
     --pipeline-parallel 1 \

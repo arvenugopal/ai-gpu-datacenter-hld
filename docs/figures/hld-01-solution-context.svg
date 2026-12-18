@@ -1,0 +1,64 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='640' viewBox='0 0 1000 640' role='img' aria-label='Solution context'>
+<title>Solution context</title>
+<defs><marker id='m1B2A41' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#1B2A41'/></marker><marker id='m2E8B57' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#2E8B57'/></marker></defs>
+<rect width='1000' height='640' fill='#FFFFFF'/>
+<text x='30.0' y='38.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='21' font-weight='700' fill='#1B2A41' text-anchor='start'>Solution context</text>
+<text x='30.0' y='62.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='400' fill='#5B6B82' text-anchor='start'>Kestrel Sovereign AI Cloud, phase 1: two sites, tenant data stays in country</text>
+<rect x='80.0' y='84.0' width='420.0' height='46.0' rx='8' fill='#E8EEF8'/>
+<text x='290.0' y='103.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='middle'>Singapore tenants</text>
+<text x='290.0' y='123.6' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#1B2A41' text-anchor='middle'>enterprises, agencies, research</text>
+<rect x='640.0' y='84.0' width='300.0' height='46.0' rx='8' fill='#E8EEF8'/>
+<text x='790.0' y='103.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='middle'>India tenants</text>
+<text x='790.0' y='123.6' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#1B2A41' text-anchor='middle'>enterprises, agencies</text>
+<rect x='30.0' y='160.0' width='560.0' height='400.0' rx='12' fill='#F4F6FA' stroke='#D5DBE5' stroke-width='1.2'/>
+<text x='46.0' y='184.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#5B6B82' text-anchor='start'>SIN1  Singapore colo  |  1,200 kW contract</text>
+<rect x='50.0' y='196.0' width='520.0' height='44.0' rx='8' fill='#3D4F7A'/>
+<text x='310.0' y='214.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Inference gateway</text>
+<text x='310.0' y='234.6' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#FFFFFF' text-anchor='middle'>auth, quotas, residency routing, OpenAI-compatible API</text>
+<rect x='50.0' y='254.0' width='250.0' height='124.0' rx='8' fill='#5E9C00'/>
+<text x='175.0' y='296.4' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15.0' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Training cluster train-a</text>
+<text x='175.0' y='317.4' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>31 x DGX B200, 248 GPUs</text>
+<text x='175.0' y='333.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>Slurm, topology aware</text>
+<text x='175.0' y='349.9' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>IB NDR rail-optimised fabric</text>
+<rect x='320.0' y='254.0' width='250.0' height='124.0' rx='8' fill='#3F6E00'/>
+<text x='445.0' y='296.4' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15.0' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Inference cluster infer-a</text>
+<text x='445.0' y='317.4' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>8 x HGX B200</text>
+<text x='445.0' y='333.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>6 full GPU + 2 MIG nodes</text>
+<text x='445.0' y='349.9' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>Kubernetes + GPU Operator</text>
+<rect x='50.0' y='392.0' width='250.0' height='62.0' rx='8' fill='#7A5AA6'/>
+<text x='175.0' y='419.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15.0' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Parallel FS 2 PB</text>
+<text x='175.0' y='440.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>100 GB/s read, 50 GB/s write</text>
+<rect x='320.0' y='392.0' width='250.0' height='62.0' rx='8' fill='#7A5AA6'/>
+<text x='445.0' y='419.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15.0' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Object store 10 PB</text>
+<text x='445.0' y='440.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>S3 API, archive, model registry</text>
+<rect x='50.0' y='468.0' width='520.0' height='72.0' rx='8' fill='#FFFFFF' stroke='#D5DBE5' stroke-width='1.0'/>
+<text x='310.0' y='492.2' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='middle'>Fabrics</text>
+<text x='310.0' y='512.8' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='middle'>IB NDR 400G compute  |  400GbE RoCE storage and in-band</text>
+<text x='310.0' y='529.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='middle'>1GbE out-of-band on its own VRF</text>
+<rect x='620.0' y='160.0' width='350.0' height='400.0' rx='12' fill='#F4F6FA' stroke='#D5DBE5' stroke-width='1.2'/>
+<text x='636.0' y='184.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#5B6B82' text-anchor='start'>MAA1  Chennai colo  |  400 kW contract</text>
+<rect x='640.0' y='196.0' width='310.0' height='44.0' rx='8' fill='#3D4F7A'/>
+<text x='795.0' y='214.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Inference gateway</text>
+<text x='795.0' y='234.6' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#FFFFFF' text-anchor='middle'>auth, quotas, residency routing</text>
+<rect x='640.0' y='254.0' width='310.0' height='124.0' rx='8' fill='#3F6E00'/>
+<text x='795.0' y='296.4' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15.0' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Inference cluster infer-b</text>
+<text x='795.0' y='317.4' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>4 x HGX B200</text>
+<text x='795.0' y='333.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>3 full GPU + 1 MIG node</text>
+<text x='795.0' y='349.9' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>Kubernetes + GPU Operator</text>
+<rect x='640.0' y='392.0' width='150.0' height='62.0' rx='8' fill='#7A5AA6'/>
+<text x='715.0' y='419.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15.0' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Object 4 PB</text>
+<text x='715.0' y='440.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>model registry</text>
+<rect x='800.0' y='392.0' width='150.0' height='62.0' rx='8' fill='#7A5AA6'/>
+<text x='875.0' y='419.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15.0' font-weight='700' fill='#FFFFFF' text-anchor='middle'>PFS 0.5 PB</text>
+<text x='875.0' y='440.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>40/20 GB/s</text>
+<rect x='640.0' y='468.0' width='310.0' height='72.0' rx='8' fill='#FFFFFF' stroke='#D5DBE5' stroke-width='1.0'/>
+<text x='795.0' y='492.2' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#1B2A41' text-anchor='middle'>Fabrics</text>
+<text x='795.0' y='512.8' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='middle'>400GbE RoCE storage and in-band</text>
+<text x='795.0' y='529.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='middle'>1GbE out-of-band</text>
+<path d='M470.0,130.0 L470.0,194.0' fill='none' stroke='#1B2A41' stroke-width='1.5' marker-end='url(#m1B2A41)'/>
+<path d='M925.0,130.0 L925.0,194.0' fill='none' stroke='#1B2A41' stroke-width='1.5' marker-end='url(#m1B2A41)'/>
+<path d='M572.0,423.0 L638.0,423.0' fill='none' stroke='#2E8B57' stroke-width='2.5' marker-end='url(#m2E8B57)' marker-start='url(#m2E8B57)'/>
+<path d='M605.0,423.0 L605.0,580.0' fill='none' stroke='#2E8B57' stroke-width='1.5' stroke-dasharray='4 3'/>
+<text x='605.0' y='598.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#2E8B57' text-anchor='middle'>Two diverse encrypted links: signed model weights only</text>
+<text x='605.0' y='618.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#5B6B82' text-anchor='middle'>Prompts, outputs, logs, indexes and checkpoints never cross</text>
+</svg>

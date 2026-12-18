@@ -1,0 +1,72 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='600' viewBox='0 0 1000 600' role='img' aria-label='Storage layout'>
+<title>Storage layout</title>
+
+<rect width='1000' height='600' fill='#FFFFFF'/>
+<text x='30.0' y='38.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='21' font-weight='700' fill='#1B2A41' text-anchor='start'>Storage layout</text>
+<text x='30.0' y='62.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='400' fill='#5B6B82' text-anchor='start'>Dual-homed clients on an MLAG leaf pair, one parallel file system, one object store per site</text>
+<rect x='30.0' y='90.0' width='200.0' height='80.0' rx='8' fill='#5E9C00'/>
+<text x='130.0' y='126.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15.0' font-weight='700' fill='#FFFFFF' text-anchor='middle'>31 DGX B200</text>
+<text x='130.0' y='147.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>2 x 400GbE each</text>
+<rect x='30.0' y='190.0' width='200.0' height='80.0' rx='8' fill='#3F6E00'/>
+<text x='130.0' y='226.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15.0' font-weight='700' fill='#FFFFFF' text-anchor='middle'>8 HGX B200</text>
+<text x='130.0' y='247.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>2 x 400GbE each</text>
+<rect x='30.0' y='290.0' width='200.0' height='80.0' rx='8' fill='#3D4F7A'/>
+<text x='130.0' y='326.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15.0' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Management</text>
+<text x='130.0' y='347.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>BCM, Slurm, K8s</text>
+<rect x='310.0' y='110.0' width='170.0' height='70.0' rx='8' fill='#1F8A84'/>
+<text x='395.0' y='141.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15.0' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Leaf A</text>
+<text x='395.0' y='162.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>MLAG peer 1</text>
+<rect x='310.0' y='270.0' width='170.0' height='70.0' rx='8' fill='#1F8A84'/>
+<text x='395.0' y='301.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15.0' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Leaf B</text>
+<text x='395.0' y='322.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>MLAG peer 2</text>
+<path d='M230.0,130.0 L310.0,145.0' fill='none' stroke='#1F8A84' stroke-width='1.4'/>
+<path d='M230.0,140.0 L310.0,305.0' fill='none' stroke='#1F8A84' stroke-width='1.4'/>
+<path d='M230.0,230.0 L310.0,145.0' fill='none' stroke='#1F8A84' stroke-width='1.4'/>
+<path d='M230.0,240.0 L310.0,305.0' fill='none' stroke='#1F8A84' stroke-width='1.4'/>
+<path d='M230.0,330.0 L310.0,145.0' fill='none' stroke='#1F8A84' stroke-width='1.4'/>
+<path d='M230.0,340.0 L310.0,305.0' fill='none' stroke='#1F8A84' stroke-width='1.4'/>
+<rect x='560.0' y='90.0' width='190.0' height='110.0' rx='8' fill='#7A5AA6'/>
+<text x='655.0' y='125.4' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15.0' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Parallel FS 2 PB</text>
+<text x='655.0' y='146.4' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>100 GB/s read</text>
+<text x='655.0' y='162.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>50 GB/s write</text>
+<text x='655.0' y='178.9' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>metadata HA pair</text>
+<rect x='560.0' y='240.0' width='190.0' height='110.0' rx='8' fill='#8C6FB5'/>
+<text x='655.0' y='275.4' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15.0' font-weight='700' fill='#FFFFFF' text-anchor='middle'>Object 10 PB</text>
+<text x='655.0' y='296.4' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>S3 API gateways</text>
+<text x='655.0' y='312.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>erasure coded</text>
+<text x='655.0' y='328.9' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#FFFFFF' text-anchor='middle'>versioned buckets</text>
+<path d='M480.0,145.0 L560.0,145.0' fill='none' stroke='#7A5AA6' stroke-width='2'/>
+<path d='M480.0,145.0 L560.0,295.0' fill='none' stroke='#7A5AA6' stroke-width='2'/>
+<path d='M480.0,305.0 L560.0,145.0' fill='none' stroke='#7A5AA6' stroke-width='2'/>
+<path d='M480.0,305.0 L560.0,295.0' fill='none' stroke='#7A5AA6' stroke-width='2'/>
+<rect x='780.0' y='84.0' width='190.0' height='286.0' rx='12' fill='#F4F6FA' stroke='#D5DBE5' stroke-width='1.2'/>
+<text x='796.0' y='108.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='700' fill='#5B6B82' text-anchor='start'>Namespace</text>
+<text x='796.0' y='130.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>/pfs/tenants/&lt;t&gt;/</text>
+<text x='796.0' y='148.1' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>  datasets</text>
+<text x='796.0' y='166.2' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>  checkpoints</text>
+<text x='796.0' y='184.4' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>  scratch (14 day purge)</text>
+<text x='796.0' y='202.5' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>/pfs/models (read only)</text>
+<text x='796.0' y='220.6' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'></text>
+<text x='796.0' y='238.8' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>s3://&lt;site&gt;-&lt;t&gt;-raw</text>
+<text x='796.0' y='256.9' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>s3://&lt;site&gt;-&lt;t&gt;-ckpt</text>
+<text x='796.0' y='275.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>s3://&lt;site&gt;-models</text>
+<text x='796.0' y='293.1' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>s3://&lt;site&gt;-logs</text>
+<rect x='30.0' y='404.0' width='220.0' height='104.0' rx='10' fill='#FFFFFF' stroke='#D5DBE5' stroke-width='1.2'/>
+<rect x='30.0' y='404.0' width='6.0' height='104.0' rx='3' fill='#5E9C00'/>
+<text x='52.0' y='458.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='24' font-weight='800' fill='#5E9C00' text-anchor='start'>0.98 TB</text>
+<text x='52.0' y='482.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#5B6B82' text-anchor='start'>checkpoint every 30 min</text>
+<rect x='270.0' y='404.0' width='220.0' height='104.0' rx='10' fill='#FFFFFF' stroke='#D5DBE5' stroke-width='1.2'/>
+<rect x='270.0' y='404.0' width='6.0' height='104.0' rx='3' fill='#7A5AA6'/>
+<text x='292.0' y='458.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='24' font-weight='800' fill='#7A5AA6' text-anchor='start'>20 s</text>
+<text x='292.0' y='482.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#5B6B82' text-anchor='start'>write at tier 1 speed</text>
+<rect x='510.0' y='404.0' width='220.0' height='104.0' rx='10' fill='#FFFFFF' stroke='#D5DBE5' stroke-width='1.2'/>
+<rect x='510.0' y='404.0' width='6.0' height='104.0' rx='3' fill='#2E8B57'/>
+<text x='532.0' y='458.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='24' font-weight='800' fill='#2E8B57' text-anchor='start'>10 s</text>
+<text x='532.0' y='482.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#5B6B82' text-anchor='start'>restore read after a failure</text>
+<rect x='750.0' y='404.0' width='220.0' height='104.0' rx='10' fill='#FFFFFF' stroke='#D5DBE5' stroke-width='1.2'/>
+<rect x='750.0' y='404.0' width='6.0' height='104.0' rx='3' fill='#3D4F7A'/>
+<text x='772.0' y='458.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='24' font-weight='800' fill='#3D4F7A' text-anchor='start'>Every 6th</text>
+<text x='772.0' y='482.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#5B6B82' text-anchor='start'>copied to object, kept 30 days</text>
+<text x='30.0' y='540.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#5B6B82' text-anchor='start'>Each node bonds its two ports (LACP with RoCE LAG). Storage VLAN 300: PFC on one priority, ECN marking;</text>
+<text x='30.0' y='560.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#5B6B82' text-anchor='start'>flows hash over both links, so losing one leaf halves bandwidth and keeps the mount and in-band access.</text>
+</svg>
