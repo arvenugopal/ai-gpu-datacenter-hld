@@ -1,0 +1,37 @@
+# Object store (LLD section 10.4). IBM Storage Ceph, RADOS Gateway for S3.
+# 4 nodes, about 500 TB raw each. Erasure coding 2+2 with host failure domain: any one node,
+# or any two drives, can fail with no data loss. 2 PB raw gives 1 PB usable. Ceph is kept
+# below 80% full, so 800 TB can be planned against 500 TB of content.
+cluster:
+  nodes: [obj01, obj02, obj03, obj04]
+  data_pool: {type: erasure, k: 2, m: 2, crush_failure_domain: host}
+  index_pool: {type: replicated, size: 3}
+  rgw: 1 per node behind VIP s3.ai.internal, TLS with the internal CA
+  alerts: {nearfull: 0.75, full: 0.85}
+buckets:
+  - {name: raw, versioning: true, writers: [data-intake], readers: [data-prep]}
+  - {name: curated, versioning: true, writers: [data-prep], readers: [train]}
+  - name: ckpt-archive
+    versioning: false
+    lifecycle: keep the latest 50 checkpoints per run prefix
+    writers: [train]
+    readers: [train, eval]
+  - name: mlflow-artifacts
+    versioning: true
+    object_lock: governance, 365 days
+    writers: [mlflow]
+    readers: [mlflow]
+  - name: models
+    versioning: true
+    object_lock: governance, 365 days
+    writers: [eval-gate]
+    readers: [serving]
+  - name: gateway-logs
+    versioning: false
+    lifecycle: delete after the period agreed with the data protection officer
+    writers: [litellm]
+    readers: [security]
+  - {name: pg-backup, versioning: false, writers: [pgbackrest], readers: [pgbackrest]}
+policy: >-
+  One S3 user per service account, no shared keys. Bucket policies deny every other user.
+  No public or anonymous access. Every request is written to the RGW ops log.

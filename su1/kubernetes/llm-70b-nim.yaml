@@ -1,0 +1,79 @@
+# One copy of a 70B instruct model on NIM, B200 profile NVFP4 with tensor parallel 2
+# (NIM support matrix, HLD 11.4). Model weights come from the registry alias "serving",
+# copied to the node cache by the init container. Replicas scale up to the team quota.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llm-70b
+  namespace: team-example
+  labels:
+    kueue.x-k8s.io/queue-name: serving
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: llm-70b
+  template:
+    metadata:
+      labels:
+        app: llm-70b
+    spec:
+      nodeSelector:
+        nvidia.com/gpu.product: NVIDIA-B200
+      tolerations:
+        - key: ai.internal/inference
+          operator: Exists
+          effect: NoSchedule
+      imagePullSecrets:
+        - name: ngc-registry
+      containers:
+        - name: nim
+          image: nvcr.io/nim/meta/llama-3.1-70b-instruct@sha256:PINNED_AT_DEPLOY
+          env:
+            - name: NIM_TENSOR_PARALLEL_SIZE
+              value: "2"
+            # Profile ID printed by list-model-profiles for B200, NVFP4, TP2 on the pinned image.
+            - name: NIM_MODEL_PROFILE
+              value: "SET_FROM_LIST_MODEL_PROFILES"
+            - name: NGC_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: ngc-api
+                  key: key
+          ports:
+            - containerPort: 8000
+              name: http
+          resources:
+            limits:
+              nvidia.com/gpu: 2
+              memory: 256Gi
+            requests:
+              cpu: "24"
+              memory: 256Gi
+          readinessProbe:
+            httpGet:
+              path: /v1/health/ready
+              port: http
+            periodSeconds: 10
+            failureThreshold: 60
+          volumeMounts:
+            - name: model-cache
+              mountPath: /opt/nim/.cache
+      volumes:
+        - name: model-cache
+          hostPath:
+            path: /raid/nim-cache
+            type: DirectoryOrCreate
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: llm-70b
+  namespace: team-example
+spec:
+  selector:
+    app: llm-70b
+  ports:
+    - port: 8000
+      targetPort: http
+      name: http

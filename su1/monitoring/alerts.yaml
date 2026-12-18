@@ -1,0 +1,78 @@
+# Prometheus alert rules for the unit (LLD section 11). GPU metrics from the DCGM exporter.
+# Thresholds marked "baseline" are recording rules filled with G1 pilot values (HLD 15).
+# PDU and benchmark metric names follow the SNMP exporter and test-job mappings in this repo.
+groups:
+  - name: gpu
+    rules:
+      - alert: GpuXidError
+        expr: increase(DCGM_FI_DEV_XID_ERRORS[5m]) > 0
+        labels: {severity: page}
+        annotations: {summary: "XID {{ $value }} on {{ $labels.Hostname }} GPU {{ $labels.gpu }}. Drain the node."}
+      - alert: GpuDoubleBitEcc
+        expr: increase(DCGM_FI_DEV_ECC_DBE_VOL_TOTAL[10m]) > 0
+        labels: {severity: page}
+        annotations: {summary: "Uncorrectable ECC on {{ $labels.Hostname }}. Drain and open a support case."}
+      - alert: GpuRowRemapFailure
+        expr: DCGM_FI_DEV_ROW_REMAP_FAILURE > 0
+        labels: {severity: page}
+        annotations: {summary: "Row remap failed on {{ $labels.Hostname }}. GPU needs replacement."}
+      - alert: GpuHot
+        expr: DCGM_FI_DEV_GPU_TEMP > 85
+        for: 10m
+        labels: {severity: warn}
+        annotations: {summary: "GPU above 85 C for 10 minutes on {{ $labels.Hostname }}. Check rack inlet."}
+      - alert: GpuMissing
+        expr: count by (Hostname) (DCGM_FI_DEV_GPU_TEMP) < 8
+        for: 5m
+        labels: {severity: page}
+        annotations: {summary: "{{ $labels.Hostname }} reports fewer than 8 GPUs."}
+  - name: facility
+    rules:
+      - alert: RackOverBudget
+        expr: sum by (rack) (pdu_active_power_watts) > 28600
+        for: 5m
+        labels: {severity: warn}
+        annotations: {summary: "Rack {{ $labels.rack }} above 28.6 kW."}
+      - alert: PduFeedHigh
+        expr: pdu_active_power_watts / pdu_rated_power_watts > 0.5
+        for: 15m
+        labels: {severity: warn}
+        annotations: {summary: "{{ $labels.pdu }} above 50%. The rack would not survive losing the other feed."}
+      - alert: InletOutOfRange
+        expr: pdu_inlet_temperature_celsius > 27
+        for: 10m
+        labels: {severity: warn}
+        annotations: {summary: "Rack inlet above 27 C. Raise with the colocation provider under the SLA."}
+  - name: fabric
+    rules:
+      - alert: NcclBelowBaseline
+        expr: nccl_allreduce_busbw_gbps < 0.9 * on() group_left() nccl_allreduce_busbw_baseline_gbps
+        labels: {severity: warn}
+        annotations: {summary: "Nightly NCCL test below 90% of the G1 baseline."}
+      - alert: StorageWriteBelowContract
+        expr: ior_write_gbps < 62
+        labels: {severity: warn}
+        annotations: {summary: "Weekly IOR write below 62 GB/s (R5). Raise with the storage vendor."}
+  - name: platform
+    rules:
+      - alert: GatewayErrors
+        expr: sum(rate(litellm_request_failures_total[5m])) / sum(rate(litellm_requests_total[5m])) > 0.01
+        for: 5m
+        labels: {severity: page}
+        annotations: {summary: "Gateway error rate above 1%."}
+      - alert: GatewaySlow
+        expr: >-
+          histogram_quantile(0.95, sum by (le) (rate(litellm_request_total_latency_metric_bucket[5m])))
+          > 1.5 * on() group_left() gateway_p95_baseline_seconds
+        for: 10m
+        labels: {severity: warn}
+        annotations: {summary: "Gateway p95 latency 50% above the G1 baseline."}
+      - alert: ObjectStoreFilling
+        expr: ceph_cluster_total_used_bytes / ceph_cluster_total_bytes > 0.75
+        labels: {severity: warn}
+        annotations: {summary: "Object store above 75% raw. Plan expansion before 80%."}
+      - alert: PostgresNoSyncStandby
+        expr: sum(patroni_sync_standby) == 0
+        for: 5m
+        labels: {severity: page}
+        annotations: {summary: "PostgreSQL has no synchronous standby."}

@@ -1,0 +1,28 @@
+# NeMo Guardrails, config_id "default" (LLD section 10.2). Server runs on svc02 and svc03.
+# Safety models run as NIM on the platform GPUs of the inference partition.
+models:
+  - type: main
+    engine: nim
+    model: llm-70b
+    parameters:
+      base_url: http://llm-70b.team-example.svc:8000/v1
+  - type: content_safety
+    engine: nim
+    model: nvidia/llama-3.1-nemoguard-8b-content-safety
+    parameters:
+      base_url: http://content-safety.platform.svc:8000/v1
+rails:
+  config:
+    jailbreak_detection:
+      nim_base_url: http://jailbreak-detect.platform.svc:8000/v1
+    sensitive_data_detection:
+      input:
+        entities: [EMAIL_ADDRESS, PHONE_NUMBER, CREDIT_CARD, SG_NRIC_FIN]
+  input:
+    flows:
+      - jailbreak detection model
+      - content safety check input $model=content_safety
+      - mask sensitive data on input
+  output:
+    flows:
+      - content safety check output $model=content_safety

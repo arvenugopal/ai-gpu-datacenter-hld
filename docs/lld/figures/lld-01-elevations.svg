@@ -1,0 +1,141 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1240' height='676' font-family='Inter, DejaVu Sans, sans-serif' xmlns:c2pa="http://c2pa.org/manifest">
+<rect width='100%' height='100%' fill='#FFFFFF'/>
+<text x='20' y='30' font-size='18' font-weight='700' fill='#1B2A41'>Front elevations, 42U</text>
+<text x='20' y='52' font-size='12' fill='#66748A'>Compute rack A01 (all 16 compute racks are the same), network racks N1 and N2, management rack M1</text>
+<rect x='60' y='70' width='220' height='546' fill='#F4F6F9' stroke='#66748A'/>
+<text x='170.0' y='638' font-size='14' font-weight='700' text-anchor='middle' fill='#1B2A41'>A01 &#183; 28.6 kW</text>
+<text x='54' y='613.5' font-size='9' text-anchor='end' fill='#66748A'>U1</text>
+<text x='54' y='496.5' font-size='9' text-anchor='end' fill='#66748A'>U10</text>
+<text x='54' y='366.5' font-size='9' text-anchor='end' fill='#66748A'>U20</text>
+<text x='54' y='236.5' font-size='9' text-anchor='end' fill='#66748A'>U30</text>
+<text x='54' y='106.5' font-size='9' text-anchor='end' fill='#66748A'>U40</text>
+<rect x='63' y='461' width='214' height='128' fill='#76B900' rx='2'/>
+<text x='170.0' y='529.3333333333334' font-size='13' text-anchor='middle' fill='#FFFFFF'>dgx001 DGX B200</text>
+<rect x='63' y='292' width='214' height='128' fill='#76B900' rx='2'/>
+<text x='170.0' y='360.3333333333333' font-size='13' text-anchor='middle' fill='#FFFFFF'>dgx002 DGX B200</text>
+<rect x='63' y='71' width='214' height='11' fill='#D5DCE6' rx='2'/>
+<text x='170.0' y='79.83333333333333' font-size='10' text-anchor='middle' fill='#1B2A41'>pp-a01</text>
+<rect x='340' y='70' width='220' height='546' fill='#F4F6F9' stroke='#66748A'/>
+<text x='450.0' y='638' font-size='14' font-weight='700' text-anchor='middle' fill='#1B2A41'>N1 &#183; 14.0 kW</text>
+<text x='334' y='613.5' font-size='9' text-anchor='end' fill='#66748A'>U1</text>
+<text x='334' y='496.5' font-size='9' text-anchor='end' fill='#66748A'>U10</text>
+<text x='334' y='366.5' font-size='9' text-anchor='end' fill='#66748A'>U20</text>
+<text x='334' y='236.5' font-size='9' text-anchor='end' fill='#66748A'>U30</text>
+<text x='334' y='106.5' font-size='9' text-anchor='end' fill='#66748A'>U40</text>
+<rect x='343' y='487' width='214' height='11' fill='#2F6DB5' rx='2'/>
+<text x='450.0' y='495.8333333333333' font-size='10' text-anchor='middle' fill='#FFFFFF'>cl-leaf01</text>
+<rect x='343' y='474' width='214' height='11' fill='#D5DCE6' rx='2'/>
+<text x='450.0' y='482.8333333333333' font-size='10' text-anchor='middle' fill='#1B2A41'>pp-rail1</text>
+<rect x='343' y='461' width='214' height='11' fill='#2F6DB5' rx='2'/>
+<text x='450.0' y='469.8333333333333' font-size='10' text-anchor='middle' fill='#FFFFFF'>cl-leaf02</text>
+<rect x='343' y='448' width='214' height='11' fill='#D5DCE6' rx='2'/>
+<text x='450.0' y='456.8333333333333' font-size='10' text-anchor='middle' fill='#1B2A41'>pp-rail2</text>
+<rect x='343' y='435' width='214' height='11' fill='#2F6DB5' rx='2'/>
+<text x='450.0' y='443.8333333333333' font-size='10' text-anchor='middle' fill='#FFFFFF'>cl-leaf03</text>
+<rect x='343' y='422' width='214' height='11' fill='#D5DCE6' rx='2'/>
+<text x='450.0' y='430.8333333333333' font-size='10' text-anchor='middle' fill='#1B2A41'>pp-rail3</text>
+<rect x='343' y='409' width='214' height='11' fill='#2F6DB5' rx='2'/>
+<text x='450.0' y='417.8333333333333' font-size='10' text-anchor='middle' fill='#FFFFFF'>cl-leaf04</text>
+<rect x='343' y='396' width='214' height='11' fill='#D5DCE6' rx='2'/>
+<text x='450.0' y='404.8333333333333' font-size='10' text-anchor='middle' fill='#1B2A41'>pp-rail4</text>
+<rect x='343' y='383' width='214' height='11' fill='#2F6DB5' rx='2'/>
+<text x='450.0' y='391.8333333333333' font-size='10' text-anchor='middle' fill='#FFFFFF'>cl-leaf05</text>
+<rect x='343' y='370' width='214' height='11' fill='#D5DCE6' rx='2'/>
+<text x='450.0' y='378.8333333333333' font-size='10' text-anchor='middle' fill='#1B2A41'>pp-rail5</text>
+<rect x='343' y='357' width='214' height='11' fill='#2F6DB5' rx='2'/>
+<text x='450.0' y='365.8333333333333' font-size='10' text-anchor='middle' fill='#FFFFFF'>cl-leaf06</text>
+<rect x='343' y='344' width='214' height='11' fill='#D5DCE6' rx='2'/>
+<text x='450.0' y='352.8333333333333' font-size='10' text-anchor='middle' fill='#1B2A41'>pp-rail6</text>
+<rect x='343' y='331' width='214' height='11' fill='#2F6DB5' rx='2'/>
+<text x='450.0' y='339.8333333333333' font-size='10' text-anchor='middle' fill='#FFFFFF'>cl-leaf07</text>
+<rect x='343' y='318' width='214' height='11' fill='#D5DCE6' rx='2'/>
+<text x='450.0' y='326.8333333333333' font-size='10' text-anchor='middle' fill='#1B2A41'>pp-rail7</text>
+<rect x='343' y='305' width='214' height='11' fill='#2F6DB5' rx='2'/>
+<text x='450.0' y='313.8333333333333' font-size='10' text-anchor='middle' fill='#FFFFFF'>cl-leaf08</text>
+<rect x='343' y='292' width='214' height='11' fill='#D5DCE6' rx='2'/>
+<text x='450.0' y='300.8333333333333' font-size='10' text-anchor='middle' fill='#1B2A41'>pp-rail8</text>
+<rect x='343' y='227' width='214' height='11' fill='#9FB3CC' rx='2'/>
+<text x='450.0' y='235.83333333333334' font-size='10' text-anchor='middle' fill='#1B2A41'>oob-sw01</text>
+<rect x='343' y='214' width='214' height='11' fill='#9FB3CC' rx='2'/>
+<text x='450.0' y='222.83333333333334' font-size='10' text-anchor='middle' fill='#1B2A41'>oob-sw02</text>
+<rect x='620' y='70' width='220' height='546' fill='#F4F6F9' stroke='#66748A'/>
+<text x='730.0' y='638' font-size='14' font-weight='700' text-anchor='middle' fill='#1B2A41'>N2 &#183; 20.0 kW</text>
+<text x='614' y='613.5' font-size='9' text-anchor='end' fill='#66748A'>U1</text>
+<text x='614' y='496.5' font-size='9' text-anchor='end' fill='#66748A'>U10</text>
+<text x='614' y='366.5' font-size='9' text-anchor='end' fill='#66748A'>U20</text>
+<text x='614' y='236.5' font-size='9' text-anchor='end' fill='#66748A'>U30</text>
+<text x='614' y='106.5' font-size='9' text-anchor='end' fill='#66748A'>U40</text>
+<rect x='623' y='487' width='214' height='11' fill='#2F6DB5' rx='2'/>
+<text x='730.0' y='495.8333333333333' font-size='10' text-anchor='middle' fill='#FFFFFF'>cl-spine01</text>
+<rect x='623' y='474' width='214' height='11' fill='#2F6DB5' rx='2'/>
+<text x='730.0' y='482.8333333333333' font-size='10' text-anchor='middle' fill='#FFFFFF'>cl-spine02</text>
+<rect x='623' y='461' width='214' height='11' fill='#2F6DB5' rx='2'/>
+<text x='730.0' y='469.8333333333333' font-size='10' text-anchor='middle' fill='#FFFFFF'>cl-spine03</text>
+<rect x='623' y='448' width='214' height='11' fill='#2F6DB5' rx='2'/>
+<text x='730.0' y='456.8333333333333' font-size='10' text-anchor='middle' fill='#FFFFFF'>cl-spine04</text>
+<rect x='623' y='409' width='214' height='11' fill='#2F6DB5' rx='2'/>
+<text x='730.0' y='417.8333333333333' font-size='10' text-anchor='middle' fill='#FFFFFF'>st-leaf01</text>
+<rect x='623' y='396' width='214' height='11' fill='#2F6DB5' rx='2'/>
+<text x='730.0' y='404.8333333333333' font-size='10' text-anchor='middle' fill='#FFFFFF'>st-leaf02</text>
+<rect x='623' y='370' width='214' height='11' fill='#2F6DB5' rx='2'/>
+<text x='730.0' y='378.8333333333333' font-size='10' text-anchor='middle' fill='#FFFFFF'>st-spine01</text>
+<rect x='623' y='357' width='214' height='11' fill='#2F6DB5' rx='2'/>
+<text x='730.0' y='365.8333333333333' font-size='10' text-anchor='middle' fill='#FFFFFF'>st-spine02</text>
+<rect x='623' y='305' width='214' height='24' fill='#8E5CC4' rx='2'/>
+<text x='730.0' y='321.3333333333333' font-size='13' text-anchor='middle' fill='#FFFFFF'>ib-sw01</text>
+<rect x='623' y='266' width='214' height='24' fill='#8E5CC4' rx='2'/>
+<text x='730.0' y='282.3333333333333' font-size='13' text-anchor='middle' fill='#FFFFFF'>ib-sw02</text>
+<rect x='623' y='227' width='214' height='11' fill='#E08A00' rx='2'/>
+<text x='730.0' y='235.83333333333334' font-size='10' text-anchor='middle' fill='#FFFFFF'>ufm01</text>
+<rect x='623' y='214' width='214' height='11' fill='#E08A00' rx='2'/>
+<text x='730.0' y='222.83333333333334' font-size='10' text-anchor='middle' fill='#FFFFFF'>ufm02</text>
+<rect x='623' y='175' width='214' height='11' fill='#9FB3CC' rx='2'/>
+<text x='730.0' y='183.83333333333334' font-size='10' text-anchor='middle' fill='#1B2A41'>oob-sw03</text>
+<rect x='623' y='123' width='214' height='11' fill='#D5DCE6' rx='2'/>
+<text x='730.0' y='131.83333333333334' font-size='10' text-anchor='middle' fill='#1B2A41'>pp-n2-1</text>
+<rect x='623' y='110' width='214' height='11' fill='#D5DCE6' rx='2'/>
+<text x='730.0' y='118.83333333333333' font-size='10' text-anchor='middle' fill='#1B2A41'>pp-n2-2</text>
+<rect x='623' y='97' width='214' height='11' fill='#D5DCE6' rx='2'/>
+<text x='730.0' y='105.83333333333333' font-size='10' text-anchor='middle' fill='#1B2A41'>pp-n2-3</text>
+<rect x='900' y='70' width='220' height='546' fill='#F4F6F9' stroke='#66748A'/>
+<text x='1010.0' y='638' font-size='14' font-weight='700' text-anchor='middle' fill='#1B2A41'>M1 &#183; 19.1 kW</text>
+<text x='894' y='613.5' font-size='9' text-anchor='end' fill='#66748A'>U1</text>
+<text x='894' y='496.5' font-size='9' text-anchor='end' fill='#66748A'>U10</text>
+<text x='894' y='366.5' font-size='9' text-anchor='end' fill='#66748A'>U20</text>
+<text x='894' y='236.5' font-size='9' text-anchor='end' fill='#66748A'>U30</text>
+<text x='894' y='106.5' font-size='9' text-anchor='end' fill='#66748A'>U40</text>
+<rect x='903' y='565' width='214' height='24' fill='#D35400' rx='2'/>
+<text x='1010.0' y='581.3333333333334' font-size='13' text-anchor='middle' fill='#FFFFFF'>obj01</text>
+<rect x='903' y='539' width='214' height='24' fill='#D35400' rx='2'/>
+<text x='1010.0' y='555.3333333333334' font-size='13' text-anchor='middle' fill='#FFFFFF'>obj02</text>
+<rect x='903' y='513' width='214' height='24' fill='#D35400' rx='2'/>
+<text x='1010.0' y='529.3333333333334' font-size='13' text-anchor='middle' fill='#FFFFFF'>obj03</text>
+<rect x='903' y='487' width='214' height='24' fill='#D35400' rx='2'/>
+<text x='1010.0' y='503.3333333333333' font-size='13' text-anchor='middle' fill='#FFFFFF'>obj04</text>
+<rect x='903' y='448' width='214' height='24' fill='#C0392B' rx='2'/>
+<text x='1010.0' y='464.3333333333333' font-size='13' text-anchor='middle' fill='#FFFFFF'>pfs01</text>
+<rect x='903' y='422' width='214' height='24' fill='#C0392B' rx='2'/>
+<text x='1010.0' y='438.3333333333333' font-size='13' text-anchor='middle' fill='#FFFFFF'>pfs02</text>
+<rect x='903' y='383' width='214' height='11' fill='#1B2A41' rx='2'/>
+<text x='1010.0' y='391.8333333333333' font-size='10' text-anchor='middle' fill='#FFFFFF'>head01</text>
+<rect x='903' y='370' width='214' height='11' fill='#1B2A41' rx='2'/>
+<text x='1010.0' y='378.8333333333333' font-size='10' text-anchor='middle' fill='#FFFFFF'>head02</text>
+<rect x='903' y='344' width='214' height='11' fill='#1B2A41' rx='2'/>
+<text x='1010.0' y='352.8333333333333' font-size='10' text-anchor='middle' fill='#FFFFFF'>k8s-cp01</text>
+<rect x='903' y='331' width='214' height='11' fill='#1B2A41' rx='2'/>
+<text x='1010.0' y='339.8333333333333' font-size='10' text-anchor='middle' fill='#FFFFFF'>k8s-cp02</text>
+<rect x='903' y='318' width='214' height='11' fill='#1B2A41' rx='2'/>
+<text x='1010.0' y='326.8333333333333' font-size='10' text-anchor='middle' fill='#FFFFFF'>k8s-cp03</text>
+<rect x='903' y='279' width='214' height='11' fill='#3C5A80' rx='2'/>
+<text x='1010.0' y='287.8333333333333' font-size='10' text-anchor='middle' fill='#FFFFFF'>svc01</text>
+<rect x='903' y='266' width='214' height='11' fill='#3C5A80' rx='2'/>
+<text x='1010.0' y='274.8333333333333' font-size='10' text-anchor='middle' fill='#FFFFFF'>svc02</text>
+<rect x='903' y='253' width='214' height='11' fill='#3C5A80' rx='2'/>
+<text x='1010.0' y='261.8333333333333' font-size='10' text-anchor='middle' fill='#FFFFFF'>svc03</text>
+<rect x='903' y='175' width='214' height='11' fill='#9FB3CC' rx='2'/>
+<text x='1010.0' y='183.83333333333334' font-size='10' text-anchor='middle' fill='#1B2A41'>oob-sw04</text>
+<rect x='903' y='97' width='214' height='11' fill='#D5DCE6' rx='2'/>
+<text x='1010.0' y='105.83333333333333' font-size='10' text-anchor='middle' fill='#1B2A41'>pp-m1-1</text>
+<rect x='903' y='84' width='214' height='11' fill='#D5DCE6' rx='2'/>
+<text x='1010.0' y='92.83333333333333' font-size='10' text-anchor='middle' fill='#1B2A41'>pp-m1-2</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToxZWY5NTE5MS1kYTZlLTRkYTUtOWNlYy03YTQ5MDNmMWZhYjIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaH2zwBMrQbYuojlPB6vDSmwAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo4NWM1ZWQzNS00YjJiLTRmNGUtOTc2Ni0xMThhOTViZjNiMDhscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoFQTLPxChn3/f8vPCp1GxNAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg8h9eTeHqfuJGBWsvN81Jx8JTX7ryvBD6nrI/EZ1TG1GkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaEyHgrs5KFrrNU1JJYEJ3yIAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIOurVWjqfA4nu03tyyZQvrKMhV76dE7B0guHge5Pjl4SZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTBLZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjFlZjk1MTkxLWRhNmUtNGRhNS05Y2VjLTdhNDkwM2YxZmFiMi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmFlOTFkYjBhLTdlYTctNGJlOC1iNTQ0LTdmOWFjZjg3ZGQxZXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDyH15N4ep+4kYFay83zUnHwlNfuvK8EPqesj8RnVMbUaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggrd+/KBCBfgQd1SAWJ0ZeojhPhotioS/clK7voQYQgWCiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggGzIEJPXlRMLMrQwEtuTePm7HJYYyLhVmL00ihpulDx90Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQJn4Nt0Lrjcmz42x6kWSYpeV++K6eyJwYKaBvwUccsnn2E0xticS8k5c/n/BNcuIxUI6CwqXaBY9yknjq3bpMkk=</c2pa:manifest></metadata></svg>

@@ -1,0 +1,99 @@
+rack,u_low,u_high,device,role,kw
+A01,3,12,dgx001,train,14.3
+A01,16,25,dgx002,train,14.3
+A01,42,42,pp-a01,fibre patch panel,0.0
+A02,3,12,dgx003,train,14.3
+A02,16,25,dgx004,train,14.3
+A02,42,42,pp-a02,fibre patch panel,0.0
+A03,3,12,dgx005,train,14.3
+A03,16,25,dgx006,train,14.3
+A03,42,42,pp-a03,fibre patch panel,0.0
+A04,3,12,dgx007,train,14.3
+A04,16,25,dgx008,train,14.3
+A04,42,42,pp-a04,fibre patch panel,0.0
+N1,10,10,cl-leaf01,"compute leaf, rail 1",1.72
+N1,11,11,pp-rail1,rail 1 patch panel,0.0
+N1,12,12,cl-leaf02,"compute leaf, rail 2",1.72
+N1,13,13,pp-rail2,rail 2 patch panel,0.0
+N1,14,14,cl-leaf03,"compute leaf, rail 3",1.72
+N1,15,15,pp-rail3,rail 3 patch panel,0.0
+N1,16,16,cl-leaf04,"compute leaf, rail 4",1.72
+N1,17,17,pp-rail4,rail 4 patch panel,0.0
+N1,18,18,cl-leaf05,"compute leaf, rail 5",1.72
+N1,19,19,pp-rail5,rail 5 patch panel,0.0
+N1,20,20,cl-leaf06,"compute leaf, rail 6",1.72
+N1,21,21,pp-rail6,rail 6 patch panel,0.0
+N1,22,22,cl-leaf07,"compute leaf, rail 7",1.72
+N1,23,23,pp-rail7,rail 7 patch panel,0.0
+N1,24,24,cl-leaf08,"compute leaf, rail 8",1.72
+N1,25,25,pp-rail8,rail 8 patch panel,0.0
+N1,30,30,oob-sw01,"OOB, row A",0.098
+N1,31,31,oob-sw02,"OOB, row B compute",0.098
+A05,3,12,dgx009,train,14.3
+A05,16,25,dgx010,train,14.3
+A05,42,42,pp-a05,fibre patch panel,0.0
+A06,3,12,dgx011,train,14.3
+A06,16,25,dgx012,train,14.3
+A06,42,42,pp-a06,fibre patch panel,0.0
+A07,3,12,dgx013,train,14.3
+A07,16,25,dgx014,train,14.3
+A07,42,42,pp-a07,fibre patch panel,0.0
+A08,3,12,dgx015,train,14.3
+A08,16,25,dgx016,train,14.3
+A08,42,42,pp-a08,fibre patch panel,0.0
+B01,3,12,dgx017,train,14.3
+B01,16,25,dgx018,train,14.3
+B01,42,42,pp-b01,fibre patch panel,0.0
+B02,3,12,dgx019,train,14.3
+B02,16,25,dgx020,train,14.3
+B02,42,42,pp-b02,fibre patch panel,0.0
+B03,3,12,dgx021,train,14.3
+B03,16,25,dgx022,train,14.3
+B03,42,42,pp-b03,fibre patch panel,0.0
+B04,3,12,dgx023,train,14.3
+B04,16,25,dgx024,train,14.3
+B04,42,42,pp-b04,fibre patch panel,0.0
+N2,10,10,cl-spine01,compute spine,1.72
+N2,11,11,cl-spine02,compute spine,1.72
+N2,12,12,cl-spine03,compute spine,1.72
+N2,13,13,cl-spine04,compute spine,1.72
+N2,16,16,st-leaf01,storage leaf,1.72
+N2,17,17,st-leaf02,storage leaf,1.72
+N2,19,19,st-spine01,storage spine,1.72
+N2,20,20,st-spine02,storage spine,1.72
+N2,23,24,ib-sw01,"in-band, MLAG A",2.08
+N2,26,27,ib-sw02,"in-band, MLAG B",2.08
+N2,30,30,ufm01,UFM active,1.0
+N2,31,31,ufm02,UFM standby,1.0
+N2,34,34,oob-sw03,"OOB, rack N2",0.098
+N2,38,38,pp-n2-1,patch panel,0.0
+N2,39,39,pp-n2-2,patch panel,0.0
+N2,40,40,pp-n2-3,patch panel,0.0
+B05,3,12,dgx025,train,14.3
+B05,16,25,dgx026,train,14.3
+B05,42,42,pp-b05,fibre patch panel,0.0
+B06,3,12,dgx027,train,14.3
+B06,16,25,dgx028,infer,14.3
+B06,42,42,pp-b06,fibre patch panel,0.0
+B07,3,12,dgx029,infer,14.3
+B07,16,25,dgx030,infer,14.3
+B07,42,42,pp-b07,fibre patch panel,0.0
+B08,3,12,dgx031,infer,14.3
+B08,42,42,pp-b08,fibre patch panel,0.0
+M1,3,4,obj01,object store node,1.25
+M1,5,6,obj02,object store node,1.25
+M1,7,8,obj03,object store node,1.25
+M1,9,10,obj04,object store node,1.25
+M1,12,13,pfs01,parallel file system appliance,3.0
+M1,14,15,pfs02,parallel file system appliance,3.0
+M1,18,18,head01,BCM head node,1.0
+M1,19,19,head02,BCM head node,1.0
+M1,21,21,k8s-cp01,Kubernetes control plane,1.0
+M1,22,22,k8s-cp02,Kubernetes control plane,1.0
+M1,23,23,k8s-cp03,Kubernetes control plane,1.0
+M1,26,26,svc01,service node,1.0
+M1,27,27,svc02,service node,1.0
+M1,28,28,svc03,service node,1.0
+M1,34,34,oob-sw04,"OOB, rack M1",0.098
+M1,40,40,pp-m1-1,patch panel,0.0
+M1,41,41,pp-m1-2,patch panel,0.0

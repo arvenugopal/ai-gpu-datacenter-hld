@@ -1,0 +1,25 @@
+# BCM node categories (LLD section 8.1). Run in cmsh on the active head node.
+# Moving a DGX between training and inference is a change of category plus a reboot (D7).
+category
+clone default dgx-b200-train
+set softwareimage dgxos7-b200
+roles; assign slurmclient; set queues train short; commit; exit
+commit
+clone dgx-b200-train dgx-b200-infer
+roles; unassign slurmclient; commit; exit
+# The Kubernetes worker role is added by cm-kubernetes-setup, run against dgx-b200-infer.
+commit
+clone default k8s-control
+set softwareimage k8s-control-image
+commit
+clone default service-node
+set softwareimage service-image
+commit
+exit
+
+device
+foreach -n dgx001..dgx027 (set category dgx-b200-train)
+foreach -n dgx028..dgx031 (set category dgx-b200-infer)
+foreach -n k8s-cp01..k8s-cp03 (set category k8s-control)
+foreach -n svc01..svc03 (set category service-node)
+commit

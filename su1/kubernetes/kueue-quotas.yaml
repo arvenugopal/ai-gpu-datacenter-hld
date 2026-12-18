@@ -1,0 +1,57 @@
+# Kueue 0.21.2 quotas for the inference partition (LLD section 9.2).
+# 4 DGX = 32 GPUs. 4 GPUs stay with the platform (eval gate and the guardrail safety models).
+# 28 GPUs are shared by teams in one cohort. Each team gets a nominal quota and may borrow
+# idle GPUs from the cohort up to its borrowing limit. Copy the team block once per team;
+# the sum of nominal quotas must stay at or below 28.
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: ResourceFlavor
+metadata:
+  name: b200
+spec:
+  nodeLabels:
+    nvidia.com/gpu.product: NVIDIA-B200
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: ClusterQueue
+metadata:
+  name: platform
+spec:
+  namespaceSelector:
+    matchLabels:
+      ai.internal/queue: platform
+  resourceGroups:
+    - coveredResources: ["nvidia.com/gpu"]
+      flavors:
+        - name: b200
+          resources:
+            - name: nvidia.com/gpu
+              nominalQuota: 4
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: ClusterQueue
+metadata:
+  name: team-example
+spec:
+  cohort: serving
+  namespaceSelector:
+    matchLabels:
+      ai.internal/team: example
+  preemption:
+    reclaimWithinCohort: Any
+    withinClusterQueue: LowerPriority
+  resourceGroups:
+    - coveredResources: ["nvidia.com/gpu"]
+      flavors:
+        - name: b200
+          resources:
+            - name: nvidia.com/gpu
+              nominalQuota: 8
+              borrowingLimit: 8
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: LocalQueue
+metadata:
+  name: serving
+  namespace: team-example
+spec:
+  clusterQueue: team-example
