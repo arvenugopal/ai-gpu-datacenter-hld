@@ -1,0 +1,53 @@
+# GPU and fabric alerts on DCGM exporter metrics. Each alert names its runbook.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: gpu-health
+  namespace: monitoring
+  labels:
+    release: kube-prometheus-stack
+spec:
+  groups:
+    - name: gpu.health
+      rules:
+        - alert: GpuXidError
+          expr: increase(DCGM_FI_DEV_XID_ERRORS[5m]) > 0
+          labels:
+            severity: critical
+          annotations:
+            summary: "XID error on {{ $labels.Hostname }} GPU {{ $labels.gpu }}"
+            runbook: docs/runbooks/gpu-xid-errors.md
+        - alert: GpuRowRemapFailure
+          expr: DCGM_FI_DEV_ROW_REMAP_FAILURE > 0
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Row remap failure on {{ $labels.Hostname }} GPU {{ $labels.gpu }}, plan RMA"
+            runbook: docs/runbooks/node-drain-and-rma.md
+        - alert: GpuTemperatureHigh
+          expr: DCGM_FI_DEV_GPU_TEMP > 85
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: "GPU {{ $labels.gpu }} on {{ $labels.Hostname }} above 85 C for 10 minutes"
+            runbook: docs/runbooks/gpu-xid-errors.md
+        - alert: GpuMissing
+          expr: count by (Hostname) (DCGM_FI_DEV_GPU_TEMP) < 8
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: "{{ $labels.Hostname }} reports fewer than 8 GPUs"
+            runbook: docs/runbooks/node-drain-and-rma.md
+    - name: gpu.capacity
+      rules:
+        - record: cluster:gpu_utilisation:avg
+          expr: avg(DCGM_FI_DEV_GPU_UTIL)
+        - alert: GpuFleetIdle
+          expr: avg_over_time(cluster:gpu_utilisation:avg[6h]) < 30
+          labels:
+            severity: info
+          annotations:
+            summary: "Average GPU utilisation under 30% for 6 hours; review quotas"

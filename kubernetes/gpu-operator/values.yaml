@@ -1,0 +1,44 @@
+# NVIDIA GPU Operator values for the inference clusters (infer-a SIN1, infer-b MAA1).
+# Chart version is pinned in terraform/modules/k8s-gpu-platform.
+operator:
+  defaultRuntime: containerd
+
+driver:
+  # Operator-managed driver. B200 MIG needs driver branch R570 at 570.133.20 or later;
+  # the chart's default driver for the pinned release meets this.
+  enabled: true
+  upgradePolicy:
+    autoUpgrade: true
+    maxParallelUpgrades: 1
+    drain:
+      enable: true
+      deleteEmptyDir: true
+      timeoutSeconds: 900
+
+toolkit:
+  enabled: true
+
+devicePlugin:
+  enabled: true
+
+mig:
+  # mixed: each MIG profile is its own resource, e.g. nvidia.com/mig-3g.90gb.
+  strategy: mixed
+
+migManager:
+  enabled: true
+  config:
+    name: kestrel-mig-parted-config
+    default: all-disabled
+
+dcgmExporter:
+  enabled: true
+  serviceMonitor:
+    enabled: true
+    interval: 15s
+
+nodeStatusExporter:
+  enabled: true
+
+gfd:
+  enabled: true

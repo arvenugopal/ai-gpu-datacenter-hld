@@ -1,0 +1,125 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1100' height='520' viewBox='0 0 1100 520' role='img' aria-label='Compute fabric'>
+<title>Compute fabric</title>
+<rect width='1100' height='520' fill='white'/>
+<text x='20' y='30' font-family='Helvetica, Arial, sans-serif' font-size='18' fill='#1f2933' text-anchor='start'>train-a: rail-optimised InfiniBand NDR fabric</text>
+<text x='20' y='52' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#1f2933' text-anchor='start'>31 nodes, 8 leaves, 8 spines (sized for 2 SU), 256 leaf-spine cables</text>
+<line x1='1009' y1='230' x2='1009' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='1009' y1='230' x2='876' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='1009' y1='230' x2='744' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='1009' y1='230' x2='611' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='1009' y1='230' x2='479' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='1009' y1='230' x2='346' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='1009' y1='230' x2='214' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='1009' y1='230' x2='81' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='876' y1='230' x2='1009' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='876' y1='230' x2='876' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='876' y1='230' x2='744' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='876' y1='230' x2='611' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='876' y1='230' x2='479' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='876' y1='230' x2='346' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='876' y1='230' x2='214' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='876' y1='230' x2='81' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='744' y1='230' x2='1009' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='744' y1='230' x2='876' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='744' y1='230' x2='744' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='744' y1='230' x2='611' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='744' y1='230' x2='479' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='744' y1='230' x2='346' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='744' y1='230' x2='214' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='744' y1='230' x2='81' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='611' y1='230' x2='1009' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='611' y1='230' x2='876' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='611' y1='230' x2='744' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='611' y1='230' x2='611' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='611' y1='230' x2='479' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='611' y1='230' x2='346' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='611' y1='230' x2='214' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='611' y1='230' x2='81' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='479' y1='230' x2='1009' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='479' y1='230' x2='876' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='479' y1='230' x2='744' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='479' y1='230' x2='611' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='479' y1='230' x2='479' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='479' y1='230' x2='346' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='479' y1='230' x2='214' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='479' y1='230' x2='81' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='346' y1='230' x2='1009' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='346' y1='230' x2='876' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='346' y1='230' x2='744' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='346' y1='230' x2='611' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='346' y1='230' x2='479' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='346' y1='230' x2='346' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='346' y1='230' x2='214' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='346' y1='230' x2='81' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='214' y1='230' x2='1009' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='214' y1='230' x2='876' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='214' y1='230' x2='744' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='214' y1='230' x2='611' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='214' y1='230' x2='479' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='214' y1='230' x2='346' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='214' y1='230' x2='214' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='214' y1='230' x2='81' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='81' y1='230' x2='1009' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='81' y1='230' x2='876' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='81' y1='230' x2='744' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='81' y1='230' x2='611' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='81' y1='230' x2='479' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='81' y1='230' x2='346' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='81' y1='230' x2='214' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<line x1='81' y1='230' x2='81' y2='110' stroke='#9aa5b1' stroke-width='0.8'/>
+<rect x='20' y='80' width='122' height='30' rx='4' fill='#3b5b92'/><text x='81' y='99' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='white' text-anchor='middle'>Spine 1</text>
+<rect x='152' y='80' width='122' height='30' rx='4' fill='#3b5b92'/><text x='214' y='99' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='white' text-anchor='middle'>Spine 2</text>
+<rect x='285' y='80' width='122' height='30' rx='4' fill='#3b5b92'/><text x='346' y='99' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='white' text-anchor='middle'>Spine 3</text>
+<rect x='418' y='80' width='122' height='30' rx='4' fill='#3b5b92'/><text x='479' y='99' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='white' text-anchor='middle'>Spine 4</text>
+<rect x='550' y='80' width='122' height='30' rx='4' fill='#3b5b92'/><text x='611' y='99' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='white' text-anchor='middle'>Spine 5</text>
+<rect x='682' y='80' width='122' height='30' rx='4' fill='#3b5b92'/><text x='744' y='99' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='white' text-anchor='middle'>Spine 6</text>
+<rect x='815' y='80' width='122' height='30' rx='4' fill='#3b5b92'/><text x='876' y='99' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='white' text-anchor='middle'>Spine 7</text>
+<rect x='948' y='80' width='122' height='30' rx='4' fill='#3b5b92'/><text x='1009' y='99' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='white' text-anchor='middle'>Spine 8</text>
+<rect x='20' y='230' width='122' height='30' rx='4' fill='#5a87c6'/><text x='81' y='249' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='white' text-anchor='middle'>Leaf rail 1</text>
+<rect x='152' y='230' width='122' height='30' rx='4' fill='#5a87c6'/><text x='214' y='249' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='white' text-anchor='middle'>Leaf rail 2</text>
+<rect x='285' y='230' width='122' height='30' rx='4' fill='#5a87c6'/><text x='346' y='249' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='white' text-anchor='middle'>Leaf rail 3</text>
+<rect x='418' y='230' width='122' height='30' rx='4' fill='#5a87c6'/><text x='479' y='249' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='white' text-anchor='middle'>Leaf rail 4</text>
+<rect x='550' y='230' width='122' height='30' rx='4' fill='#5a87c6'/><text x='611' y='249' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='white' text-anchor='middle'>Leaf rail 5</text>
+<rect x='682' y='230' width='122' height='30' rx='4' fill='#5a87c6'/><text x='744' y='249' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='white' text-anchor='middle'>Leaf rail 6</text>
+<rect x='815' y='230' width='122' height='30' rx='4' fill='#5a87c6'/><text x='876' y='249' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='white' text-anchor='middle'>Leaf rail 7</text>
+<rect x='948' y='230' width='122' height='30' rx='4' fill='#5a87c6'/><text x='1009' y='249' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='white' text-anchor='middle'>Leaf rail 8</text>
+<rect x='20' y='380' width='192' height='60' rx='4' fill='#76b900'/><text x='116' y='414' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='white' text-anchor='middle'>sin1-dgx001</text>
+<line x1='28' y1='380' x2='81' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<line x1='53' y1='380' x2='214' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<line x1='78' y1='380' x2='346' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<line x1='103' y1='380' x2='479' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<line x1='129' y1='380' x2='611' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<line x1='154' y1='380' x2='744' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<line x1='179' y1='380' x2='876' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<line x1='204' y1='380' x2='1009' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<rect x='232' y='380' width='192' height='60' rx='4' fill='#76b900'/><text x='328' y='414' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='white' text-anchor='middle'>sin1-dgx002</text>
+<line x1='240' y1='380' x2='81' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<line x1='265' y1='380' x2='214' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<line x1='290' y1='380' x2='346' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<line x1='315' y1='380' x2='479' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<line x1='341' y1='380' x2='611' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<line x1='366' y1='380' x2='744' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<line x1='391' y1='380' x2='876' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<line x1='416' y1='380' x2='1009' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<rect x='444' y='380' width='192' height='60' rx='4' fill='#76b900'/><text x='540' y='414' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='white' text-anchor='middle'>sin1-dgx003</text>
+<line x1='452' y1='380' x2='81' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<line x1='477' y1='380' x2='214' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<line x1='502' y1='380' x2='346' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<line x1='527' y1='380' x2='479' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<line x1='553' y1='380' x2='611' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<line x1='578' y1='380' x2='744' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<line x1='603' y1='380' x2='876' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<line x1='628' y1='380' x2='1009' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<text x='752' y='420' font-family='Helvetica, Arial, sans-serif' font-size='24' fill='#1f2933' text-anchor='middle'>...</text>
+<rect x='868' y='380' width='192' height='60' rx='4' fill='#76b900'/><text x='964' y='414' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='white' text-anchor='middle'>sin1-dgx031</text>
+<line x1='876' y1='380' x2='81' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<line x1='901' y1='380' x2='214' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<line x1='926' y1='380' x2='346' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<line x1='951' y1='380' x2='479' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<line x1='977' y1='380' x2='611' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<line x1='1002' y1='380' x2='744' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<line x1='1027' y1='380' x2='876' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<line x1='1052' y1='380' x2='1009' y2='260' stroke='#9aa5b1' stroke-width='0.5'/>
+<text x='20' y='480' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#1f2933' text-anchor='start'>Each node: 8 x B200 on NVLink/NVSwitch; GPU n uses NIC n, cabled to leaf n.</text>
+<text x='20' y='500' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#1f2933' text-anchor='start'>Generated by aidc from config/sites.yaml.</text>
+</svg>

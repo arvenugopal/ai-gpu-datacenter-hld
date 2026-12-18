@@ -1,0 +1,60 @@
+# One namespace per tenant: restricted pod security, default-deny traffic,
+# and a GPU quota that matches the tenant's Kueue ClusterQueue.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tenant-acme
+  labels:
+    kestrel.ai/tenant: acme
+    kestrel.ai/data-residency: sg
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/audit: restricted
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: tenant-acme
+spec:
+  podSelector: {}
+  policyTypes: ["Ingress", "Egress"]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-gateway-and-dns
+  namespace: tenant-acme
+spec:
+  podSelector: {}
+  policyTypes: ["Ingress", "Egress"]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: inference-gateway
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: model-registry
+      ports:
+        - protocol: TCP
+          port: 443
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: gpu-quota
+  namespace: tenant-acme
+spec:
+  hard:
+    requests.nvidia.com/gpu: "32"
+    requests.nvidia.com/mig-3g.90gb: "8"
+    requests.nvidia.com/mig-1g.23gb: "28"

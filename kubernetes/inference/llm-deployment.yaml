@@ -1,0 +1,116 @@
+# Example tenant inference service: a 70B FP8 model on one full node (8 GPUs,
+# tensor parallel 8). The image is a placeholder for the tenant's serving stack.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llm-70b
+  namespace: tenant-acme
+  labels:
+    app: llm-70b
+    kueue.x-k8s.io/queue-name: default
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: llm-70b
+  template:
+    metadata:
+      labels:
+        app: llm-70b
+        kueue.x-k8s.io/queue-name: default
+    spec:
+      nodeSelector:
+        kestrel.ai/gpu-pool: full
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app: llm-70b
+              topologyKey: kubernetes.io/hostname
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: server
+          image: registry.kestrel.internal/inference/llm-server:1.0.0
+          args: ["--model", "/models/llm-70b-fp8", "--tensor-parallel-size", "8"]
+          ports:
+            - containerPort: 8000
+              name: http
+          resources:
+            requests:
+              nvidia.com/gpu: 8
+              cpu: "48"
+              memory: 400Gi
+            limits:
+              nvidia.com/gpu: 8
+              memory: 400Gi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 120
+            periodSeconds: 10
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: models
+              mountPath: /models
+              readOnly: true
+            - name: shm
+              mountPath: /dev/shm
+      volumes:
+        - name: models
+          persistentVolumeClaim:
+            claimName: model-cache
+            readOnly: true
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 64Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: embeddings
+  namespace: tenant-acme
+  labels:
+    app: embeddings
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: embeddings
+  template:
+    metadata:
+      labels:
+        app: embeddings
+        kueue.x-k8s.io/queue-name: default
+    spec:
+      nodeSelector:
+        kestrel.ai/gpu-pool: mig
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: server
+          image: registry.kestrel.internal/inference/embeddings:1.0.0
+          resources:
+            requests:
+              nvidia.com/mig-1g.23gb: 1
+              cpu: "4"
+              memory: 32Gi
+            limits:
+              nvidia.com/mig-1g.23gb: 1
+              memory: 32Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]

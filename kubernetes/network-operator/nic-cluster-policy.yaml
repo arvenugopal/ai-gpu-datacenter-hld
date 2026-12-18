@@ -1,0 +1,44 @@
+# Component image versions come from the Network Operator 26.10.1 release notes
+# (component matrix) and are set at deployment; see docs/HLD.md open items.
+apiVersion: mellanox.com/v1alpha1
+kind: NicClusterPolicy
+metadata:
+  name: nic-cluster-policy
+spec:
+  ofedDriver:
+    image: doca-driver
+    repository: nvcr.io/nvidia/mellanox
+    version: doca-driver-version-pinned-by-release   # set from the Network Operator release notes
+    upgradePolicy:
+      autoUpgrade: true
+      maxParallelUpgrades: 1
+      drain:
+        enable: true
+        deleteEmptyDir: true
+  rdmaSharedDevicePlugin:
+    image: k8s-rdma-shared-dev-plugin
+    repository: nvcr.io/nvidia/mellanox
+    version: rdma-plugin-version-pinned-by-release
+    config: |
+      {
+        "configList": [
+          {
+            "resourceName": "rdma_roce",
+            "rdmaHcaMax": 63,
+            "selectors": { "ifNames": ["ens1f0np0", "ens1f1np1"] }
+          }
+        ]
+      }
+  secondaryNetwork:
+    cniPlugins:
+      image: plugins
+      repository: nvcr.io/nvidia/mellanox
+      version: cni-plugins-version-pinned-by-release
+    multus:
+      image: multus-cni
+      repository: nvcr.io/nvidia/mellanox
+      version: multus-version-pinned-by-release
+    ipamPlugin:
+      image: whereabouts
+      repository: nvcr.io/nvidia/mellanox
+      version: whereabouts-version-pinned-by-release

@@ -1,0 +1,158 @@
+# Single source of truth for the reference design.
+# Every number in docs/generated/sizing-report.md, slurm/topology.conf and the
+# Slurm node lines is computed from this file by `aidc`. Change it here, then run
+#   aidc report && aidc gen slurm
+# CI fails if the generated files drift from this file.
+#
+# Values marked `basis: datasheet` were read from vendor documentation (see docs/sources.md).
+# Values marked `basis: assumption` are planning assumptions to replace with vendor
+# quotes, benchmarks or facility surveys before a build.
+
+program:
+  name: Kestrel Sovereign AI Cloud   # fictional operator used for this case study
+  phase: 1
+
+platforms:
+  dgx-b200:
+    gpus_per_node: 8
+    gpu_model: B200
+    gpu_memory_gb: 180              # basis: datasheet (1,440 GB per system)
+    bf16_dense_tflops_per_gpu: 2250 # basis: datasheet (HGX B200 36 PF sparse BF16 per 8 GPUs, dense = half)
+    fp8_dense_tflops_per_gpu: 4500  # basis: datasheet (72 PF sparse FP8 per 8 GPUs, dense = half)
+    nvlink_tbps_per_gpu: 1.8        # basis: datasheet (NVLink 5, bidirectional)
+    compute_nics: 8                 # basis: datasheet (8x ConnectX-7 single port, 400 Gb/s)
+    compute_nic_gbps: 400
+    storage_inband_ports: 2         # basis: datasheet (2x BlueField-3 dual-port; one port each used)
+    max_power_kw: 14.3              # basis: datasheet
+    rack_units: 10                  # basis: datasheet
+    cpu_sockets: 2                  # basis: datasheet (2x Xeon Platinum 8570, 56 cores each)
+    cores_per_socket: 56
+    threads_per_core: 2
+    memory_gb: 2048                 # basis: datasheet (2 TB)
+  hgx-b200-oem:
+    gpus_per_node: 8
+    gpu_model: B200
+    gpu_memory_gb: 180
+    bf16_dense_tflops_per_gpu: 2250
+    fp8_dense_tflops_per_gpu: 4500
+    nvlink_tbps_per_gpu: 1.8
+    compute_nics: 0                 # inference pool: no scale-out compute fabric, see ADR-0004
+    compute_nic_gbps: 0
+    storage_inband_ports: 2         # 2x 400GbE RoCE (BlueField-3 or ConnectX-7), basis: assumption
+    max_power_kw: 14.3              # basis: assumption (planned equal to DGX B200 until OEM quote)
+    rack_units: 10                  # basis: assumption
+    cpu_sockets: 2                  # basis: assumption
+    cores_per_socket: 56
+    threads_per_core: 2
+    memory_gb: 2048
+
+fabric_defaults:
+  ib_switch_radix: 64               # QM9700: 64x NDR 400 Gb/s ports, basis: datasheet
+  nodes_per_su: 32                  # basis: NVIDIA SuperPOD RA
+  ufm_slots_per_su: 1               # RA removes one node per SU to connect UFM
+  switch_power_kw: 1.7              # basis: assumption (per 1U NDR/800G switch, typical load)
+  ufm_cables_per_su: 4              # RA 1 SU table: 252 compute+UFM cables = 31 x 8 + 4
+  eth_leaf_downlinks: 48            # 400GbE ports per converged storage/in-band leaf, basis: assumption
+  oob_switch_power_kw: 0.15         # 1GbE OOB switch, one per rack, basis: assumption
+
+sites:
+  sin1:
+    country: SG
+    city: Singapore
+    power_budget_kw: 1200           # contracted IT + cooling, basis: assumption
+    pue: 1.35                       # basis: assumption (tropical climate colo with RDHx)
+    rack_max_kw: 60                 # rear-door heat exchanger rating, basis: assumption
+    clusters:
+      train-a:
+        role: training
+        scheduler: slurm
+        platform: dgx-b200
+        scalable_units_installed: 1
+        scalable_units_planned: 2   # spine layer is built for 2 SU on day 1, see ADR-0003
+        nodes_per_rack: 4
+        node_prefix: sin1-dgx
+      infer-a:
+        role: inference
+        scheduler: kubernetes
+        platform: hgx-b200-oem
+        nodes: 8                    # 6 full-GPU (sizing + N+1) and 2 MIG
+        mig_nodes: 2                # MIG pool for small models and dev, see ADR-0005
+        nodes_per_rack: 4
+        node_prefix: sin1-inf
+    storage:
+      tier1_usable_pb: 2.0          # parallel file system, basis: assumption
+      tier1_read_gbps: 100          # GB/s aggregate target
+      tier1_write_gbps: 50          # GB/s aggregate target
+      tier1_power_kw: 45            # basis: assumption
+      object_usable_pb: 10.0
+      object_power_kw: 30           # basis: assumption
+    management_power_kw: 25         # head nodes, UFM, BCM, K8s control plane, basis: assumption
+
+  maa1:
+    country: IN
+    city: Chennai
+    power_budget_kw: 400
+    pue: 1.45
+    rack_max_kw: 45
+    clusters:
+      infer-b:
+        role: inference
+        scheduler: kubernetes
+        platform: hgx-b200-oem
+        nodes: 4                    # 3 full-GPU (sizing + N+1) and 1 MIG
+        mig_nodes: 1
+        nodes_per_rack: 2
+        node_prefix: maa1-inf
+    storage:
+      tier1_usable_pb: 0.5
+      tier1_read_gbps: 40
+      tier1_write_gbps: 20
+      tier1_power_kw: 15
+      object_usable_pb: 4.0
+      object_power_kw: 15
+    management_power_kw: 12
+
+workloads:
+  training:
+    reference_run:
+      name: 70B dense continued pre-training
+      params_billion: 70
+      tokens_billion: 1000
+      precision: bf16
+      mfu: 0.40                     # model FLOPs utilisation, basis: assumption (validate with NeMo benchmark)
+      deadline_days: 30
+    checkpoint:
+      bytes_per_param: 14           # bf16 weights + fp32 master + Adam m and v, basis: standard mixed-precision layout
+      target_write_seconds: 90
+      interval_minutes: 30
+  inference:
+    sin1:
+      model: 70B dense, FP8
+      model_params_billion: 70
+      bytes_per_param: 1            # FP8 weights
+      peak_output_tokens_per_s: 40000
+      tokens_per_s_per_gpu: 1500    # basis: assumption at the latency SLO; replace with load-test result
+      headroom: 0.30
+      redundancy_nodes: 1           # N+1
+    maa1:
+      model: 70B dense, FP8
+      model_params_billion: 70
+      bytes_per_param: 1
+      peak_output_tokens_per_s: 15000
+      tokens_per_s_per_gpu: 1500
+      headroom: 0.30
+      redundancy_nodes: 1
+
+cost:
+  currency: USD
+  # All prices are placeholders (basis: assumption). Replace with quotes before use.
+  node_price:
+    dgx-b200: 500000
+    hgx-b200-oem: 420000
+  network_share_of_compute: 0.15
+  storage_price_per_pb_tier1: 900000
+  storage_price_per_pb_object: 120000
+  electricity_per_kwh: 0.22
+  amortisation_years: 4
+  support_share_per_year: 0.10
+  target_utilisation: 0.70

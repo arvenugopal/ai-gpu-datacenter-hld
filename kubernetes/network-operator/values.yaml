@@ -1,0 +1,7 @@
+# NVIDIA Network Operator values. Chart version is pinned in Terraform.
+# Inference nodes use 2x 400GbE RoCE (Spectrum-X) for storage and model loading.
+nfd:
+  enabled: true
+sriovNetworkOperator:
+  enabled: false
+deployCR: false

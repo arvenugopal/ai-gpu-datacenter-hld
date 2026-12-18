@@ -1,0 +1,64 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: yamllint -s .
+      - run: aidc check
+      - run: aidc verify
+      - run: pytest -q
+
+  terraform:
+    runs-on: ubuntu-latest
+    env:
+      TF_VERSION: 1.11.4
+    strategy:
+      matrix:
+        env: [sin1, maa1]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install Terraform
+        run: |
+          curl -fsSLo tf.zip "https://releases.hashicorp.com/terraform/${TF_VERSION}/terraform_${TF_VERSION}_linux_amd64.zip"
+          unzip -q tf.zip -d "$HOME/bin" && echo "$HOME/bin" >> "$GITHUB_PATH"
+      - run: terraform fmt -check -recursive terraform
+      - run: terraform -chdir=terraform/envs/${{ matrix.env }} init -backend=false -input=false
+      - run: terraform -chdir=terraform/envs/${{ matrix.env }} validate
+
+  manifests:
+    runs-on: ubuntu-latest
+    env:
+      KUBECONFORM_VERSION: v0.6.7
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install kubeconform
+        run: |
+          curl -fsSL "https://github.com/yannh/kubeconform/releases/download/${KUBECONFORM_VERSION}/kubeconform-linux-amd64.tar.gz" | tar xz
+          sudo mv kubeconform /usr/local/bin/
+      - name: Validate Kubernetes manifests
+        run: |
+          kubeconform -strict -summary -ignore-missing-schemas \
+            -schema-location default \
+            -schema-location 'https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json' \
+            kubernetes/gpu-operator/mig-parted-config.yaml \
+            kubernetes/kueue kubernetes/monitoring/dcgm-alerts.yaml \
+            kubernetes/network-operator/nic-cluster-policy.yaml \
+            kubernetes/security kubernetes/inference
+      - name: Shellcheck Slurm scripts
+        run: shellcheck slurm/prolog.d/*.sh slurm/epilog.d/*.sh slurm/jobs/*.sbatch
