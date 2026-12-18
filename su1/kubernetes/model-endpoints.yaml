@@ -1,0 +1,160 @@
+# Model endpoints for the guardrails servers (App LLD KSA-DES-004, section 4.3).
+# The guardrails servers run on svc02 and svc03, outside Kubernetes, so they cannot resolve
+# *.svc.cluster.local names. Each model gets a fixed MetalLB address on the k8s VLAN (30)
+# and a DNS record in ai.internal:
+#   llm-70b.models.ai.internal          10.40.12.20  team-example/llm-70b
+#   content-safety.models.ai.internal   10.40.12.21  platform/content-safety
+#   jailbreak.models.ai.internal        10.40.12.22  platform/jailbreak-detect
+#   team-example-ft.models.ai.internal  10.40.12.23  team-example/team-example-ft (vLLM)
+# externalTrafficPolicy Local keeps the client address, so the NetworkPolicies below can
+# allow only the guardrails servers. Their traffic leaves from the in-band address
+# (10.40.8.122 and .123) because the node default route is 10.40.8.1; check with
+# `ip route get 10.40.12.20` on svc02 (expect "src 10.40.8.122").
+# The CNI must enforce NetworkPolicy (acceptance test AT-07).
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  name: models
+  namespace: metallb-system
+spec:
+  addresses:
+    - 10.40.12.20-10.40.12.29
+  autoAssign: false
+---
+apiVersion: metallb.io/v1beta1
+kind: L2Advertisement
+metadata:
+  name: models
+  namespace: metallb-system
+spec:
+  ipAddressPools:
+    - models
+  # Answer ARP only from the inference DGX, on their k8s VLAN interface.
+  interfaces:
+    - bond0.30
+  nodeSelectors:
+    - matchLabels:
+        nvidia.com/gpu.product: NVIDIA-B200
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: llm-70b-lb
+  namespace: team-example
+  annotations:
+    metallb.io/loadBalancerIPs: 10.40.12.20
+spec:
+  type: LoadBalancer
+  externalTrafficPolicy: Local
+  selector:
+    app: llm-70b
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: content-safety-lb
+  namespace: platform
+  annotations:
+    metallb.io/loadBalancerIPs: 10.40.12.21
+spec:
+  type: LoadBalancer
+  externalTrafficPolicy: Local
+  selector:
+    app: content-safety
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: jailbreak-detect-lb
+  namespace: platform
+  annotations:
+    metallb.io/loadBalancerIPs: 10.40.12.22
+spec:
+  type: LoadBalancer
+  externalTrafficPolicy: Local
+  selector:
+    app: jailbreak-detect
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: team-example-ft-lb
+  namespace: team-example
+  annotations:
+    metallb.io/loadBalancerIPs: 10.40.12.23
+spec:
+  type: LoadBalancer
+  externalTrafficPolicy: Local
+  selector:
+    app: team-example-ft
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
+---
+# Model pods take traffic on 8000 only from the guardrails servers, the eval gate jobs in
+# the platform namespace, and Prometheus in the monitoring namespace.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: models-ingress
+  namespace: team-example
+spec:
+  podSelector:
+    matchExpressions:
+      - key: app
+        operator: In
+        values: [llm-70b, team-example-ft]
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - ipBlock:
+            cidr: 10.40.8.122/32
+        - ipBlock:
+            cidr: 10.40.8.123/32
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: platform
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring
+      ports:
+        - protocol: TCP
+          port: 8000
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: safety-ingress
+  namespace: platform
+spec:
+  podSelector:
+    matchExpressions:
+      - key: app
+        operator: In
+        values: [content-safety, jailbreak-detect]
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - ipBlock:
+            cidr: 10.40.8.122/32
+        - ipBlock:
+            cidr: 10.40.8.123/32
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring
+      ports:
+        - protocol: TCP
+          port: 8000

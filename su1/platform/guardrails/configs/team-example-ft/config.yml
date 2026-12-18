@@ -1,0 +1,39 @@
+# NeMo Guardrails, config_id "team-example-ft" (App LLD KSA-DES-004, section 5.3).
+# Same rails as "default"; only the main model and its address differ.
+# The server runs on svc02 and svc03 in multi-config mode:
+#   nemoguardrails server --config /etc/guardrails/configs --port 8000 \
+#     --default-config-id default --disable-chat-ui
+# The folder name is the config_id, which is why this file sits in configs/default/.
+#
+# The guardrails servers are not Kubernetes nodes, so they cannot resolve cluster DNS names
+# (*.svc). They reach the model pods through MetalLB LoadBalancer addresses on the Kubernetes
+# VLAN (su1/kubernetes/model-endpoints.yaml). Only svc02 and svc03 may connect.
+models:
+  - type: main
+    engine: nim
+    model: team-example-ft
+    parameters:
+      base_url: http://team-example-ft.models.ai.internal:8000/v1  # 10.40.12.23
+  - type: content_safety
+    engine: nim
+    # Must equal NIM_SERVED_MODEL_NAME in su1/kubernetes/safety-nims.yaml.
+    # Check at build: curl http://content-safety.models.ai.internal:8000/v1/models
+    model: llama-nemotron-safety-guard-v2
+    parameters:
+      base_url: http://content-safety.models.ai.internal:8000/v1  # 10.40.12.21
+rails:
+  config:
+    jailbreak_detection:
+      # The NIM answers POST /v1/classify with {"jailbreak": bool, "score": float}.
+      nim_base_url: http://jailbreak.models.ai.internal:8000/v1  # 10.40.12.22
+    sensitive_data_detection:
+      input:
+        entities: [EMAIL_ADDRESS, PHONE_NUMBER, CREDIT_CARD, SG_NRIC_FIN]
+  input:
+    flows:
+      - jailbreak detection model
+      - content safety check input $model=content_safety
+      - mask sensitive data on input
+  output:
+    flows:
+      - content safety check output $model=content_safety

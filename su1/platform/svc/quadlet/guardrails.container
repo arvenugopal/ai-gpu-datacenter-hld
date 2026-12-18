@@ -1,0 +1,18 @@
+# Podman Quadlet unit, svc02 and svc03: /etc/containers/systemd/guardrails.container
+# (App LLD KSA-DES-004, section 5.3). Image built from su1/platform/guardrails/Containerfile.
+# Listens on all addresses of the node; nftables allows port 8000 only from the three
+# service nodes, where HAProxy runs.
+[Unit]
+Description=NeMo Guardrails server
+After=network-online.target
+
+[Container]
+Image=registry.ai.internal/platform/guardrails:PINNED
+Network=host
+HealthCmd=python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/v1/health')"
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

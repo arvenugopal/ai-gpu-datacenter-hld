@@ -1,0 +1,12 @@
+# Guardrails server image for svc02 and svc03 (App LLD section 4).
+# Build: podman build --build-arg GUARDRAILS_VERSION=<pinned> -t registry.ai.internal/platform/guardrails:<pinned> .
+FROM python:3.12-slim
+ARG GUARDRAILS_VERSION
+RUN pip install --no-cache-dir "nemoguardrails==${GUARDRAILS_VERSION}" \
+        presidio-analyzer presidio-anonymizer \
+ && python -m spacy download en_core_web_lg
+COPY configs /etc/guardrails/configs
+USER 10001
+EXPOSE 8000
+ENTRYPOINT ["nemoguardrails", "server", "--config", "/etc/guardrails/configs", "--port", "8000", \
+            "--default-config-id", "default", "--disable-chat-ui"]

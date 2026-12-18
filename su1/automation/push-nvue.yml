@@ -1,0 +1,45 @@
+# Push the generated NVUE files to the Cumulus switches (LLD section 18).
+#
+# Dry run, shows the diff on every switch and changes nothing:
+#   ansible-playbook -i su1/configs/ansible/inventory.yml su1/automation/push-nvue.yml --ask-vault-pass
+# Apply, one switch at a time, ib-sw01 first:
+#   ansible-playbook -i su1/configs/ansible/inventory.yml su1/automation/push-nvue.yml -e apply=true --limit ib-sw01
+#
+# The script adds to the applied config with nv set. It does not remove settings that are no
+# longer in the file; a removal is an explicit nv unset in a reviewed change.
+# Commands: NVUE CLI, Cumulus Linux 5.19 (nv config diff, detach, apply; auto save is on).
+- name: Push NVUE config to SN5600 and SN2201
+  hosts: cumulus
+  gather_facts: false
+  serial: 1
+  vars:
+    apply: false
+  tasks:
+    - name: Copy the generated file
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/../configs/{{ nvue_file }}"
+        dest: /tmp/su1.nvue.sh
+        mode: "0700"
+
+    - name: Stage the nv set lines in the pending revision
+      ansible.builtin.command: sh /tmp/su1.nvue.sh
+      changed_when: false
+
+    - name: Diff pending against applied
+      ansible.builtin.command: nv config diff
+      register: nvue_diff
+      changed_when: false
+
+    - name: Show the diff
+      ansible.builtin.debug:
+        var: nvue_diff.stdout_lines
+
+    - name: Apply (auto save writes the startup config)
+      ansible.builtin.command: nv config apply --assume-yes
+      when: apply | bool and nvue_diff.stdout | length > 0
+      changed_when: true
+
+    - name: Dry run, park the pending revision so nothing is applied by accident
+      ansible.builtin.command: nv config detach
+      when: not apply | bool
+      changed_when: false

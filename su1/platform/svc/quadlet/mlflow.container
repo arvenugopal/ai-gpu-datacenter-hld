@@ -1,0 +1,23 @@
+# Podman Quadlet unit, svc01 and svc02: /etc/containers/systemd/mlflow.container
+# (App LLD KSA-DES-004, section 5.4). Artifacts are proxied, so clients never hold S3 keys.
+[Unit]
+Description=MLflow tracking server and model registry
+After=network-online.target
+
+[Container]
+Image=registry.ai.internal/platform/mlflow:PINNED
+Network=host
+Volume=/etc/mlflow/basic_auth.ini:/etc/mlflow/basic_auth.ini:ro
+EnvironmentFile=/etc/mlflow/env
+Environment=MLFLOW_AUTH_CONFIG_PATH=/etc/mlflow/basic_auth.ini
+Environment=MLFLOW_S3_ENDPOINT_URL=https://s3.ai.internal
+Exec=mlflow server --host ${NODE_IP} --port 5000 --workers 8 --backend-store-uri ${BACKEND_STORE_URI} --artifacts-destination s3://mlflow-artifacts --serve-artifacts --app-name basic-auth
+
+[Service]
+# /etc/mlflow/env: BACKEND_STORE_URI, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY (S3 user
+# "mlflow"), NODE_IP. basic_auth.ini points database_uri at the mlflow_auth database.
+EnvironmentFile=/etc/mlflow/env
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

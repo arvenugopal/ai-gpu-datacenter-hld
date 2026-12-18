@@ -1,0 +1,15 @@
+# /etc/systemd/system/vip-policy-routing.service on svc01 to svc03.
+# On obj01 to obj04 use: ExecStart=/usr/local/sbin/vip-policy-routing.sh 50 10.40.17.0/24 10.40.17.1
+[Unit]
+Description=Return VIP traffic on the VLAN it arrived on
+After=network-online.target
+Wants=network-online.target
+Before=keepalived.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/vip-policy-routing.sh 40 10.40.16.0/24 10.40.16.1
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

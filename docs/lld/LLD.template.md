@@ -3,12 +3,13 @@
 | Item | Value |
 |---|---|
 | Document | KSA-DES-003, low-level design |
-| Version | 1.0, December 2026 |
+| Version | 1.1, December 2026. Section 2.1 lists what changed from 1.0 |
 | Built on | HLD KSA-DES-002 v3.1. Every HLD decision (D1 to D17) stands unless section 2 says otherwise |
 | Status | Draft for design review |
 | Author | Venugopal A.R. |
 | Purpose | What the build team racks, powers, cables, addresses and configures, and what operations watches |
-| Machine-readable copies | Cable schedules, PDU map, IP plan and elevations as CSV in `su1/network/`. Configs in `su1/`. All generated or checked by `tools/build_lld.py` and `tests/test_su.py` |
+| Machine-readable copies | Cable schedules, PDU map, IP plan and elevations as CSV in `su1/network/`. Device configs in `su1/configs/`. Automation in `su1/automation/`. All generated from `src/aidc/su.py` and checked by `tests/test_suconfig.py` and `tests/test_validate.py` |
+| Companion | App LLD KSA-DES-004: AI platform services, ports, API contracts and configs |
 | Status of build | Reference design. Nothing is bought or deployed |
 
 ## Contents
@@ -29,12 +30,18 @@
 14. [Software release pinning](#14-software-release-pinning)
 15. [New assumptions and open items](#15-new-assumptions-and-open-items)
 16. [HLD open items closed by this LLD](#16-hld-open-items-closed-by-this-lld)
-17. [Sources](#17-sources)
+17. [Interfaces and device configuration](#17-interfaces-and-device-configuration)
+18. [Automation, build order and acceptance](#18-automation-build-order-and-acceptance)
+19. [Sources](#19-sources)
 
 ## 1. Scope and how to use this document
 
 This LLD closes the 13 open items in HLD section 18 (map in section 16) and gives the build
 team one source for every rack position, PDU outlet, port, cable, address and setting.
+An engineer builds from sections 4 to 9 (where things go and how they connect) and section 17
+(the configuration for every switch, the fabric managers and the cluster manager). Section 18
+gives the order, the tools that push the configs and the checks that close each step. The AI
+platform services are in the App LLD (KSA-DES-004).
 
 Tables that hold counts, ports or addresses are generated from one model of the unit
 (`src/aidc/su.py`). The same model writes the CSV schedules and is checked by tests, so a count
@@ -50,6 +57,8 @@ quote changes an input, the input is changed in the model and the document is re
 | `su1/network/cable-inband.csv` | In-band links | Ethernet cabling, SN5600 breakouts |
 | `su1/network/cable-oob.csv` | 105 links | Out-of-band copper |
 | `su1/network/ip-plan.csv` | Every host and switch | IPAM import, BCM node records |
+| `su1/configs/` | 25 config files and the Ansible inventory | Switch, UFM and BCM configuration (section 17) |
+| `su1/automation/` | Playbook and scripts | Push and back up configuration (section 18) |
 
 Cabling acceptance: UFM and LLDP neighbour tables are exported after cabling and compared
 with these CSVs by `aidc validate-cabling`. Any mismatch is fixed before burn-in.
@@ -67,6 +76,20 @@ more than rounding. They go into HLD v3.2 at the next review.
 | C4 | In-band DGX links bonded at 200 Gb/s per node | The RA lists 400G QSFP112 optics on the DGX in-band ports and 2x400G twin-port optics on the SN5600 | Each link at 400GbE, 800 Gb/s per node bonded |
 | C5 | Three supplies on each PDU, so one feed can fail | Five of the six 3.3 kW supplies are needed for 14.3 kW. One feed leaves three (9.9 kW) | Confirm with NVIDIA how a DGX behaves on three supplies (A20). Test at G1 under load (section 5) |
 
+### 2.1 Changes from LLD v1.0
+
+Checking v1.0 against the vendor documents found these errors. All are fixed in this version,
+and the tests now check each one so it cannot come back.
+
+| # | v1.0 said | Correct | Source |
+|---|---|---|---|
+| L1 | DGX compute ports named OSFPc/p in cage order, Linux names to be read at Phase 0 | Port, interface and RDMA device per rail as in the DGX B200 user guide (section 6.2). Rail 1 is OSFP4P2, ibp24s0, mlx5_4 | [DGX B200 user guide, network ports](https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html) |
+| L2 | 8x100G breakouts on SN5600 cages 22 to 24 side by side | An 8x breakout disables the cage next to it. Moved to cages 25, 27 and 29; 26, 28 and 30 stay empty | [Cumulus Linux 5.19, switch port attributes](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/Layer-1-and-Switch-Ports/Interface-Configuration-and-Management/Switch-Port-Attributes/) |
+| L3 | Nodes are limited members of the default partition | NCCL uses partition key index 0, so nodes must be full members of 0x7fff. Isolation uses a separate key from the reserved range | [UFM 6.27 partitioning](https://networking-docs.nvidia.com/ufmenterpriseum/6.27.10/partitioning) |
+| L4 | One storage IPoIB subnet 10.42.0.0/24 for both BF3 ports | One /24 per BF3 port (10.42.1.0/24, 10.42.2.0/24), so each port answers ARP only for its own address | [BCM 11 admin manual, networks and interfaces](https://docs.nvidia.com/base-command-manager/product-manuals/11/admin/configuring) |
+| L5 | Switches use the BCM heads for NTP and syslog, heads had no address on the switch network | Heads get eno1 on VLAN 11 (10.40.2.101, .102) | Section 9 and 17.2 |
+| L6 | Service nodes had no address on the services VLAN, and BCM set interfaces for DGX only | svc01 to svc03 get 10.40.16.121 to .123 on bond0.40 (IP plan column `services`). BCM also sets bond0 and the VLAN interface on svc, obj and k8s-cp nodes | Section 9; App LLD section 4 |
+
 ## 3. Naming
 
 | Item | Pattern | Example |
@@ -80,8 +103,8 @@ more than rounding. They go into HLD v3.2 at the next review.
 | Storage | pfs01-02 (parallel file system), obj01-04 (object store) | |
 | PDU | pdu-rack-feed | pdu-a01-a, pdu-a01-b |
 | QM9700 port | cage/port, as the switch CLI shows it | 16/2 is port 32 |
-| SN5600 port | swpN, breakouts swpNsM (Cumulus) | swp22s3 |
-| DGX compute port | OSFPc/p with its rail | OSFP2/1 (rail 3) |
+| SN5600 port | swpN, breakouts swpNsM (Cumulus) | swp25s3 |
+| DGX compute port | OSFP cage and port as printed on the DGX, then Linux interface and RDMA device | OSFP3P1, ibp79s0, mlx5_8 (rail 3) |
 
 ## 4. Racks and elevations
 
@@ -142,8 +165,18 @@ Example from `su1/network/pdu-map.csv`:
 
 ## 6. Compute fabric
 
-Rail k of every DGX goes to leaf k (HLD D3). Each DGX has four twin-port OSFP cages; each cage
-carries two rails, and its two fibres go to two different leaves.
+Rail k of every DGX goes to leaf k (HLD D3). Rail k is GPU k-1. Each DGX has four twin-port
+OSFP cages; each cage carries two rails, and its two fibres go to two different leaves. Port,
+Linux interface and RDMA device names are from the DGX B200 user guide.
+
+{{rail_table}}
+
+Jobs pin the rails in this order:
+
+```sh
+export NCCL_IB_HCA={{nccl_hca}}
+export NCCL_SOCKET_IFNAME=bond0
+```
 
 ### 6.1 Leaf port plan (same on all 8 leaves)
 
@@ -157,9 +190,9 @@ non-blocking (R4).
 
 {{compute_sample}}
 
-The full list is `su1/network/cable-compute.csv`. The Linux device name of each rail (mlx5_N)
-is read with `ibdev2netdev` on the first DGX at Phase 0 and pinned in the NCCL settings
-(`NCCL_IB_HCA`) of the job templates.
+The full list is `su1/network/cable-compute.csv`. On the first DGX at Phase 0, `ibdev2netdev`
+must print the pairs in the table above; any difference stops the build and is raised with
+NVIDIA before more nodes are cabled.
 
 ### 6.3 Transceivers
 
@@ -179,8 +212,11 @@ bend radius in the rack managers. Fibre part 980-9I570-00N0xx, where xx is the l
 
 ## 7. Storage fabric
 
-Each DGX connects BF3-1 to st-leaf01 and BF3-2 to st-leaf02, on leaf port n for dgxNNN. Each
-storage leaf has 31 down and 24 up (12 to each spine), about 4:3 as in the RA.
+Each DGX connects BF3-1 port 1 to st-leaf01 and BF3-2 port 1 to st-leaf02, on leaf port n for
+dgxNNN. Port 2 of each card is Ethernet and forms the in-band bond. Each storage leaf has 31 down
+and 24 up (12 to each spine), about 4:3 as in the RA.
+
+{{bf3_table}}
 
 {{storage_spine_table}}
 
@@ -205,9 +241,14 @@ to the same host.
 | MLAG | Peer link swp63 and swp64 as one bond, 1.6 Tb/s. Backup peer over the OOB management address |
 | Bonds | LACP, layer3+4 hashing, fast rate |
 | MTU | 9216 on switches, 9000 on hosts |
-| Site uplink | swp61s0 and swp61s1 on each switch, 4 x 400G in total, routed /31 links to the site core with BGP. Optic type is set by the site team (A9) |
-| Gateway | VRR (virtual router) on both switches for every in-band VLAN |
-| OOB uplinks | Each SN2201 has one 100G uplink to each SN5600 (swp49 to ib-sw01, swp50 to ib-sw02), in the oob VRF only, as the RA separates the two at the spine |
+| Site uplink | Cage 61 split 2x400G on each switch. swp61s0: default VRF, routed /31, eBGP to the site core, advertises VLANs 20, 30, 40 and 50. swp61s1: vrf oob, routed /31, static default route. Optic type is set by the site team (A9) |
+| Gateway | VRR (virtual router) on both switches for every VLAN: .1 shared, .2 on ib-sw01, .3 on ib-sw02 |
+| OOB uplinks | Each SN2201 has one 100G uplink to each SN5600 (swp49 to ib-sw01, swp50 to ib-sw02), landing on swp29s0 to swp29s3 (cage 29, 8x100G). They carry VLANs 10 and 11 only, which are routed in vrf oob, apart from the in-band VLANs as in the RA |
+
+Host bonds and their VLANs. Every host bond is untagged on VLAN 20 so a node can PXE boot from
+BCM before its bond is up (lacp-bypass on the switch):
+
+{{bond_table}}
 
 ### 8.2 Out-of-band (SN2201)
 
@@ -228,7 +269,8 @@ the cluster.
 Host addresses use the same last octet on every network, so a host's addresses can be read
 from its name: DGX 11 to 41, BCM heads 101 to 102, Kubernetes control plane 111 to 113,
 service nodes 121 to 123, object store 131 to 134, UFM 141 to 142. IPoIB uses one /24 per rail
-(10.41.k.0/24) and 10.42.0.0/24 for storage.
+(10.41.k.0/24) and one /24 per BF3 storage port (10.42.1.0/24 and 10.42.2.0/24). Switch
+management addresses are in section 17.2.
 
 {{ip_sample}}
 
@@ -240,9 +282,11 @@ service nodes 121 to 123, object store 131 to 134, UFM 141 to 142. IPoIB uses on
 
 {{pkey_table}}
 
-UFM holds the partition config. Nodes are limited members of the default partition, so they
-cannot talk to each other on it. A team that needs isolation (HLD K7) gets its own key from the
-reserved range on the nodes it owns; this is a UFM change, not a recable.
+UFM holds the compute partition config. Every port is a full member of the default partition
+0x7fff, because NCCL uses partition key index 0 unless told otherwise. A team that needs
+isolation (HLD K7) gets its own key from the reserved range on the nodes it owns, and its jobs
+set `NCCL_IB_PKEY` to that key's index. This is a UFM change, not a recable. The storage fabric
+is a separate subnet that UFM does not manage; its subnet manager runs on the storage spines.
 
 ## 10. Cluster manager, Slurm and Kubernetes
 
@@ -292,6 +336,10 @@ Kueue or Run:ai, are set at G1 (HLD section 14).
 
 ## 11. AI platform
 
+This section records the platform decisions. The App LLD (KSA-DES-004, `docs/APP-LLD.md`)
+holds what the engineer builds from: every service's ports, addresses, API calls, config files,
+request flow, deployment order and acceptance tests.
+
 ### 11.1 Gateway
 
 | Item | Decision |
@@ -330,7 +378,7 @@ gateway-logs bucket in Singapore.
 | PostgreSQL | Version 17, Patroni with 3 members on svc01 to svc03, etcd on the same nodes, synchronous replication to one standby |
 | Access | HAProxy on each service node, primary on pg.ai.internal |
 | MLflow | 2 servers on svc01 and svc02 behind mlflow.ai.internal. Artefacts proxied by MLflow to s3://mlflow-artifacts, so clients never hold object store keys |
-| Promotion | Only the eval-gate service account may set the alias "serving" (D17) |
+| Promotion | Only the eval-gate service account may set the alias "serving" (D17). MLflow permissions are per registered model and EDIT covers aliases, so teams get READ on registered models and the gate registers versions itself (App LLD A9) |
 | Backup | pgBackRest: full weekly, differential daily, WAL continuous. Copy 1 on the local object store, copy 2 at a second Singapore site (R3) |
 | Targets | Recovery point 5 minutes, recovery time 1 hour. Restore tested monthly |
 
@@ -338,9 +386,9 @@ gateway-logs bucket in Singapore.
 
 | Node | Runs | Fails over to |
 |---|---|---|
-| svc01 | Gateway, MLflow, PostgreSQL member, etcd | svc02 |
-| svc02 | Gateway, MLflow, guardrails server, PostgreSQL member, etcd | svc01, svc03 |
-| svc03 | Guardrails server, PostgreSQL member, etcd | svc02 |
+| svc01 | Gateway, admin sign-in proxy, MLflow, PostgreSQL member, etcd, HAProxy, keepalived | svc02 |
+| svc02 | Gateway, admin sign-in proxy, MLflow, guardrails server, PostgreSQL member, etcd, HAProxy, keepalived | svc01, svc03 |
+| svc03 | Guardrails server, PostgreSQL member, etcd, HAProxy, keepalived | svc02 |
 
 Each service runs on two nodes and PostgreSQL and etcd on three, so one service node can be
 down for maintenance with nothing lost. The model calls are on the GPUs; the service nodes only
@@ -379,8 +427,10 @@ Pass rule (refines HLD 11.2 step 5, "every metric at or above the version that s
 3. Domain and safety metrics do not fall at all.
 4. The first version of a model is compared with the base model it was tuned from.
 
-On a pass the gate moves alias "serving" to the candidate and alias "previous" to the old
-version, so rollback is one alias move (R12). The rule is code in `src/aidc/evalgate.py`
+On a pass the gate registers the candidate run as a new model version, moves alias "serving"
+to it and alias "previous" to the old version, then opens a Git change that pins the new
+version in `su1/kubernetes/llm-ft-vllm.yaml`. Rollback is one alias move plus a revert of that
+change (R12; App LLD section 8). The rule is code in `src/aidc/evalgate.py`
 with tests, and the suite list is `su1/platform/eval-gate.yaml`.
 
 ## 12. Monitoring and alerts
@@ -465,19 +515,197 @@ passes the G1 test set, then rolls through by node category.
 | 12. Evaluation suite and pass rule | Section 11.6 |
 | 13. Guardrail policies and log retention | Section 11.2 (retention proposed, DPO decides) |
 
-## 17. Sources
+## 17. Interfaces and device configuration
+
+Every file below is generated by `src/aidc/suconfig.py` from the same model as the cable
+schedules, so a port in a config is always a port with a cable on it. A test rebuilds the files
+and fails CI if the committed copy differs. To change a setting, change the model and run
+`python tools/build_lld.py`; never edit a generated file by hand.
+
+{{config_files}}
+
+### 17.1 Software levels the configs are written for
+
+| Device | Software | Reference |
+|---|---|---|
+| SN5600, SN2201 | Cumulus Linux 5.19, NVUE | [Cumulus Linux user guide](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/Quick-Start-Guide/) |
+| QM9700 | MLNX-OS 3.11.1014 | [MLNX-OS 3.11.1014 user manual](https://docs.nvidia.com/networking/display/mlnxosv3111014) |
+| UFM | UFM Enterprise 6.27 | [UFM 6.27 user manual, partitioning](https://networking-docs.nvidia.com/ufmenterpriseum/6.27.10/partitioning) |
+| BCM | Base Command Manager 11 | [BCM 11 admin manual](https://docs.nvidia.com/base-command-manager/manuals/11/admin-manual.pdf) |
+| DGX | DGX OS 7 | [DGX B200 user guide](https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html) |
+
+If the release pinned at Phase 0 (section 14) is newer, the build lead runs the configs on one
+switch of each model in the lab first and records any syntax change in the model.
+
+### 17.2 Management addresses
+
+Switch management ports sit on VLAN 11 (10.40.2.0/24), gateway 10.40.2.1 (VRR on the SN5600
+pair, vrf oob). Cumulus switches keep eth0 in the management VRF. The BCM heads have a port on
+the same VLAN and are the NTP and syslog servers for every switch.
+
+{{mgmt_table}}
+
+### 17.3 SN5600 in-band pair, ib-sw01
+
+System, breakouts and MLAG. DGX cages 2 to 15 are left out of this excerpt; the file has all 16.
+
+{{cfg_sn5600_system}}
+
+Host bonds: one training DGX, one inference DGX and one OOB uplink. Every other bond follows
+the table in section 8.1.
+
+{{cfg_sn5600_bonds}}
+
+Gateways and site uplinks:
+
+{{cfg_sn5600_l3}}
+
+ib-sw02 differs only in these lines:
+
+| Setting | ib-sw01 | ib-sw02 |
+|---|---|---|
+| eth0 address | 10.40.2.29 | 10.40.2.30 |
+| MLAG backup (peer eth0) | 10.40.2.30 | 10.40.2.29 |
+| MLAG priority (lower is primary) | 1000 | 2000 |
+| SVI address on each VLAN | .2 | .3 |
+| BGP AS and router ID | 65101, 10.40.2.29 | 65102, 10.40.2.30 |
+| swp61s0 / swp61s1 | 10.40.255.1/31, 10.40.255.3/31 | 10.40.255.5/31, 10.40.255.7/31 |
+| Core side (next hop) | .0 and .2 | .4 and .6 |
+
+| Block | Reference |
+|---|---|
+| Breakouts, MTU, link state | [Switch port attributes](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/Layer-1-and-Switch-Ports/Interface-Configuration-and-Management/Switch-Port-Attributes/) |
+| MLAG | [MLAG](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/Layer-2/Multi-Chassis-Link-Aggregation-MLAG/), [NVUE MLAG commands](https://docs.nvidia.com/networking-ethernet-software/nvue-reference/Set-and-Unset-Commands/MLAG/) |
+| Bonds, LACP bypass | [Bonding](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/Layer-2/Bonding-Link-Aggregation/) |
+| Bridge, VLANs, access and trunk ports | [VLAN-aware bridge mode](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/Layer-2/Ethernet-Bridging-VLANs/VLAN-aware-Bridge-Mode/) |
+| VRR gateways | [VRR](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/Layer-2/Virtual-Router-Redundancy-VRR/) |
+| vrf oob, management VRF | [VRF](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/Layer-3/VRFs/Virtual-Routing-and-Forwarding-VRF/), [Management VRF](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/Layer-3/VRFs/Management-VRF/) |
+| BGP to the core | [Basic BGP configuration](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/Layer-3/Border-Gateway-Protocol-BGP/Basic-BGP-Configuration/) |
+| Static default in vrf oob | [Static routing](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/Layer-3/Routing/Static-Routing/) |
+| NTP, syslog | [NTP](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/System-Configuration/Date-and-Time/Network-Time-Protocol-NTP/), [Syslog](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/Monitoring-and-Troubleshooting/Syslog/) |
+
+### 17.4 SN2201 out-of-band, oob-sw04
+
+{{cfg_sn2201}}
+
+Switch ports and the PDU, BMC and switch management ports on them follow
+`su1/network/cable-oob.csv`. Switch and BCM-head management ports are on VLAN 11, everything
+else on VLAN 10. References as for the SN5600 above.
+
+### 17.5 QM9700 InfiniBand switches
+
+Compute leaf and spine switches carry no subnet manager: UFM is the subnet manager for the
+compute fabric. The 16 files differ only in hostname, address and the subnet manager lines.
+
+{{cfg_qm_leaf}}
+
+The storage fabric is a separate subnet. Its subnet manager runs on the two storage spines:
+
+{{cfg_qm_spine}}
+
+st-spine02 has `ib sm sm-priority 14`, so st-spine01 is master and st-spine02 takes over if it
+fails. References: [QM9700 hardware manual](https://networking-docs.nvidia.com/qm97x0hw/),
+[MLNX-OS getting started](https://networking-docs.nvidia.com/mlnxosum/3111014/getting-started),
+[MLNX-OS subnet manager commands](https://networking-docs.nvidia.com/mlnxosum/3111014/sm-commands).
+
+### 17.6 UFM partitions
+
+{{cfg_ufm}}
+
+Reference: [UFM 6.27 partitioning](https://networking-docs.nvidia.com/ufmenterpriseum/6.27.10/partitioning),
+[UFM REST API](https://docs.nvidia.com/networking/display/ufmenterpriserestapi).
+
+### 17.7 BCM networks and DGX interfaces
+
+The file creates the networks once, then every DGX's interfaces: BMC, the in-band bond over
+the two BF3 Ethernet ports, the 8 rail IPoIB interfaces and the 2 storage IPoIB interfaces.
+Inference nodes (dgx028 to dgx031) also get `bond0.30` on the Kubernetes network. Excerpt for
+dgx001:
+
+{{cfg_bcm}}
+
+References: [BCM 11, configuring networks and interfaces](https://docs.nvidia.com/base-command-manager/product-manuals/11/admin/configuring),
+[BCM 11 admin manual (PDF)](https://docs.nvidia.com/base-command-manager/manuals/11/admin-manual.pdf).
+
+### 17.8 DGX host settings that are not in BCM
+
+| Setting | Value | Where | Reference |
+|---|---|---|---|
+| NCCL rail order | `NCCL_IB_HCA` as in section 6 | Slurm job templates, NIM pod env | [DGX B200 user guide, network ports](https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html) |
+| NCCL bootstrap interface | `NCCL_SOCKET_IFNAME=bond0` | Same | [nccl-tests](https://github.com/NVIDIA/nccl-tests) |
+| GPU and IB health before a job | DCGM diag level 1, IB link check | `slurm/prolog.d/` | [DCGM diagnostics](https://docs.nvidia.com/datacenter/dcgm/latest/user-guide/dcgm-diagnostics.html) |
+| GPU resources | `gres.conf` per node, 8 x b200 | `su1/slurm/gres.conf` | [gres.conf](https://slurm.schedmd.com/gres.conf.html) |
+
+### 17.9 DGX BMC
+
+BCM sets each BMC address from the `ipmi0` interface in section 17.7. NTP, syslog, users and
+SNMP are set once on the first BMC, then backed up for each node through Redfish with
+`su1/automation/bmc-backup.sh`. The manager ID on DGX B200 is `BMC`:
+
+```sh
+curl -sS -k -u "$BMC_USER:$BMC_PASS" --request POST \
+  https://10.40.0.11/redfish/v1/Managers/BMC/Actions/Oem/NvidiaManager.UploadAESKey \
+  --form "AESKey=@aes_key.bin"
+curl -sS -k -u "$BMC_USER:$BMC_PASS" --request POST \
+  https://10.40.0.11/redfish/v1/Managers/BMC/Actions/Oem/NvidiaManager.BackupConfig \
+  -H 'Content-Type: application/json' \
+  --data-raw '{"BackupFeatures":["NTP","Syslog","Authentication","SNMP","IPMI","KVM"]}' \
+  -o dgx001-bmc-config.bak
+```
+
+The backup leaves out "Network and Services" so a restore never copies one BMC's address onto
+another. A restore (`NvidiaManager.RestoreConfig`, form field `conf_file`) needs a factory
+reset first and reboots the BMC. Reference: [DGX B200 user guide, Redfish](https://docs.nvidia.com/dgx/dgxb200-user-guide/redfish-api-supp.html),
+[DMTF Redfish](https://www.dmtf.org/standards/redfish).
+
+## 18. Automation, build order and acceptance
+
+What exists in this repository today, and what each step uses:
+
+| Step | Tool | In repo | Runs | Done when |
+|---|---|---|---|---|
+| 1. Generate configs | `python tools/build_lld.py` (aidc.suconfig) | Yes | On every change to the model | CI green: `tests/test_suconfig.py` finds no drift and no config on an uncabled port |
+| 2. Rack and cable | CSV schedules in `su1/network/` | Yes | Build team | Every cable labelled with its CSV row ID |
+| 3. Out-of-band switches | `ansible-playbook su1/automation/push-nvue.yml --limit oob-sw*` | Yes | First, from a laptop on VLAN 11 | Every BMC and PDU reachable from a head |
+| 4. In-band pair | Same playbook, `--limit ib-sw01`, then `ib-sw02` | Yes | One switch at a time | `nv show mlag` up, every host bond up |
+| 5. InfiniBand switches | First-boot wizard, then paste the `su1/configs/qm9700/` file | Files yes, push by hand | 16 switches, about 15 lines each | `ib sm` state matches section 17.5 on every switch |
+| 6. UFM | Install, copy partitions file, run `sync_partitions_conf.sh` | File yes | After step 5 | UFM sees 31 DGX x 8 ports + UFM ports, no errors |
+| 7. Cabling check | `aidc validate-cabling` against `ibnetdiscover` and LLDP | Yes | After cabling, before burn-in | Zero miswired, zero missing. Catches a swapped rail on one node (test in repo) |
+| 8. BCM | `cmsh -f su1/configs/bcm/networks-interfaces.cmsh`, then `su1/bcm/categories.cmsh` | Yes | On the active head | Every node provisions with its interfaces up |
+| 9. BMC backup | `su1/automation/bmc-backup.sh` | Yes | After BMC settings are made, then monthly | One backup file per DGX in the vault |
+| 10. Burn-in | `slurm/jobs/nccl-tests.sbatch`, DCGM diag in the prolog | Yes | Whole unit | All-reduce bandwidth meets the G1 figure on every rail |
+| 11. Kubernetes and platform | Terraform and manifests (App LLD KSA-DES-004) | Yes | After burn-in | App LLD acceptance tests pass |
+
+Two limits, stated plainly. The NVUE playbook adds settings with `nv set`; it does not remove
+settings that have gone from the file, so a removal is an explicit `nv unset` in a reviewed
+change. The QM9700 files are applied by hand because there are 16 short, static files and no
+maintained Ansible module for MLNX-OS in the collections the team uses; UFM then watches them.
+
+References: [Ansible builtin modules](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/index.html),
+[NVUE CLI, config diff, detach, apply](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/System-Configuration/NVIDIA-User-Experience-NVUE/NVUE-CLI/),
+[ibnetdiscover](https://linux.die.net/man/8/ibnetdiscover),
+[nccl-tests](https://github.com/NVIDIA/nccl-tests).
+
+## 19. Sources
+
+Every reference was opened on 18 December 2026.
 
 | Topic | Source | Used for |
 |---|---|---|
-| Cluster layout and parts | NVIDIA DGX SuperPOD B200 reference architecture, docs.nvidia.com (updated Sep 2026): network fabrics, Table 4; major components, Tables 7 and 8 | Link counts, rail layout, storage ratio, part numbers for optics, fibre, PDUs, OOB and in-band design |
-| DGX B200 | DGX B200 user guide | Ports, supplies, power, size |
-| Switches | QM9700, SN5600, SN2201 specifications, networking-docs.nvidia.com | Ports, power |
-| Slurm | slurm.conf and topology.conf manuals, slurm.schedmd.com | Partitions, topology/tree, QoS |
-| Kueue | kueue.sigs.k8s.io, ClusterQueue and cohorts | Quotas and borrowing |
-| NIM | NIM for LLMs support matrix | B200 NVFP4 TP2 profile for 70B |
-| Gateway | LiteLLM documentation, docs.litellm.ai: virtual keys, budgets and rate limits; enterprise features page | Gateway functions, what needs the paid edition |
-| Guardrails | NeMo Guardrails documentation: NIM safety models, jailbreak detection, sensitive data detection | Rail set |
-| Registry | MLflow Model Registry documentation | Aliases |
-| PostgreSQL HA | Patroni and pgBackRest documentation | Cluster and backup design |
-| Object store | Ceph documentation, erasure code profiles and CRUSH failure domains | 2+2 layout on 4 hosts |
-| Evaluation | EleutherAI lm-evaluation-harness | Tasks, standard errors, vLLM backend |
+| Cluster layout and parts | [SuperPOD B200 RA, network fabrics](https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-b200/latest/network-fabrics.html), [major components](https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-b200/latest/components.html) | Link counts, rail layout, storage ratio, part numbers, OOB and in-band design |
+| DGX B200 | [User guide, ports](https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html), [Redfish](https://docs.nvidia.com/dgx/dgxb200-user-guide/redfish-api-supp.html) | Port and interface names, supplies, power, BMC backup |
+| Cumulus Linux 5.19 | [User guide](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/Quick-Start-Guide/) and the pages in section 17.3 | Every SN5600 and SN2201 line |
+| QM9700, MLNX-OS | [QM9700 manual](https://networking-docs.nvidia.com/qm97x0hw/), [MLNX-OS 3.11.1014](https://docs.nvidia.com/networking/display/mlnxosv3111014), [SM commands](https://networking-docs.nvidia.com/mlnxosum/3111014/sm-commands), [Onyx Ethernet manual, mgmt0](https://network.nvidia.com/files/doc-2020/onyx-eth-um.pdf) | Ports, power, management, subnet manager |
+| UFM | [Partitioning](https://networking-docs.nvidia.com/ufmenterpriseum/6.27.10/partitioning), [REST API](https://docs.nvidia.com/networking/display/ufmenterpriserestapi) | Partition keys |
+| BCM | [Documentation](https://docs.nvidia.com/base-command-manager/), [configuring](https://docs.nvidia.com/base-command-manager/product-manuals/11/admin/configuring), [Redfish in BCM](https://docs.nvidia.com/base-command-manager/product-manuals/11/admin/redfish) | Networks, interfaces, categories |
+| Slurm | [slurm.conf](https://slurm.schedmd.com/slurm.conf.html), [topology.conf](https://slurm.schedmd.com/topology.conf.html), [gres.conf](https://slurm.schedmd.com/gres.conf.html), [sacctmgr](https://slurm.schedmd.com/sacctmgr.html) | Partitions, topology, GPUs, QoS |
+| Kueue | [ClusterQueue and cohorts](https://kueue.sigs.k8s.io/docs/concepts/cluster_queue/) | Quotas and borrowing |
+| NIM | [Support matrix](https://docs.nvidia.com/nim/large-language-models/latest/support-matrix.html) | B200 NVFP4 TP2 profile for 70B |
+| Gateway | [LiteLLM virtual keys](https://docs.litellm.ai/docs/proxy/virtual_keys), [config](https://docs.litellm.ai/docs/proxy/configs) | Keys, limits, routes |
+| Guardrails | [NeMo Guardrails](https://docs.nvidia.com/nemo/guardrails/latest/index.html), [content safety NIM](https://docs.nvidia.com/nim/llama-3-1-nemoguard-8b-contentsafety/latest/index.html), [jailbreak NIM](https://docs.nvidia.com/nim/nemoguard-jailbreakdetect/latest/index.html), [Presidio](https://microsoft.github.io/presidio/) | Rail set |
+| Registry | [MLflow Model Registry](https://mlflow.org/docs/latest/ml/model-registry/) | Aliases |
+| PostgreSQL HA | [Patroni](https://patroni.readthedocs.io/en/latest/), [pgBackRest](https://pgbackrest.org/user-guide.html) | Cluster and backup |
+| Object store | [Ceph erasure code](https://docs.ceph.com/en/latest/rados/operations/erasure-code/), [RADOS Gateway](https://docs.ceph.com/en/latest/radosgw/), [IBM Storage Ceph](https://www.ibm.com/docs/en/storage-ceph) | 2+2 on 4 hosts, S3 |
+| Evaluation | [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) | Tasks, standard errors |
+| Health and tests | [DCGM diagnostics](https://docs.nvidia.com/datacenter/dcgm/latest/user-guide/dcgm-diagnostics.html), [nccl-tests](https://github.com/NVIDIA/nccl-tests), [ibnetdiscover](https://linux.die.net/man/8/ibnetdiscover) | Burn-in, cabling check |
+| Power | [Raritan PX3 series](https://www.raritan.com/products/power/power-distribution/px3-series) | PDU family (rating confirmed on the quote) |

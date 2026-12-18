@@ -1,0 +1,125 @@
+# A team's fine-tuned model, served by vLLM from the MLflow registry (App LLD KSA-DES-004,
+# section 8). The eval gate opens a Git change that sets both MODEL_VERSION values below to
+# the version it just tagged with the alias "serving"; Argo CD applies the merged change. The init
+# container downloads that exact version, so a rollback is a revert of the Git change.
+# The gate refuses a version whose artifact folder "model/" is not in Hugging Face format
+# (config.json, tokenizer files, safetensors).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: team-example-ft
+  namespace: team-example
+  labels:
+    kueue.x-k8s.io/queue-name: serving
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: team-example-ft
+  template:
+    metadata:
+      labels:
+        app: team-example-ft
+    spec:
+      nodeSelector:
+        nvidia.com/gpu.product: NVIDIA-B200
+      tolerations:
+        - key: ai.internal/inference
+          operator: Exists
+          effect: NoSchedule
+      initContainers:
+        - name: fetch-model
+          image: registry.ai.internal/platform/mlflow:PINNED
+          command:
+            - sh
+            - -c
+            - >-
+              mlflow artifacts download
+              -u "models:/team-example-ft/${MODEL_VERSION}"
+              -d /models/team-example-ft-v${MODEL_VERSION}
+          env:
+            - name: MODEL_VERSION
+              value: "7"
+            - name: MLFLOW_TRACKING_URI
+              value: https://mlflow.ai.internal
+            - name: MLFLOW_TRACKING_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: mlflow-reader
+                  key: username
+            - name: MLFLOW_TRACKING_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mlflow-reader
+                  key: password
+            - name: REQUESTS_CA_BUNDLE
+              value: /etc/ai-ca/ca.crt
+          volumeMounts:
+            - name: models
+              mountPath: /models
+            - name: ai-ca
+              mountPath: /etc/ai-ca
+              readOnly: true
+      containers:
+        - name: vllm
+          image: registry.ai.internal/platform/vllm-openai:PINNED
+          env:
+            - name: MODEL_VERSION
+              value: "7"
+          command: ["vllm", "serve"]
+          args:
+            - /models/team-example-ft-v$(MODEL_VERSION)/model
+            - --served-model-name
+            - team-example-ft
+            - --tensor-parallel-size
+            - "2"
+            - --host
+            - 0.0.0.0
+            - --port
+            - "8000"
+          ports:
+            - containerPort: 8000
+              name: http
+          resources:
+            limits:
+              nvidia.com/gpu: 2
+              memory: 256Gi
+            requests:
+              cpu: "24"
+              memory: 256Gi
+          # /health_generate checks every engine rank can run the model (readiness);
+          # /health only checks the processes are alive (liveness).
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 90
+          readinessProbe:
+            httpGet:
+              path: /health_generate
+              port: http
+            periodSeconds: 15
+            timeoutSeconds: 25
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 20
+          volumeMounts:
+            - name: models
+              mountPath: /models
+            - name: shm
+              mountPath: /dev/shm
+      volumes:
+        - name: models
+          hostPath:
+            path: /raid/models
+            type: DirectoryOrCreate
+        - name: ai-ca
+          configMap:
+            name: ai-internal-ca
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 16Gi

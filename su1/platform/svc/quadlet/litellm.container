@@ -1,0 +1,25 @@
+# Podman Quadlet unit, svc01 and svc02: /etc/containers/systemd/litellm.container
+# (App LLD KSA-DES-004, section 5.1). Image tag pinned at Phase 0 and copied to the internal
+# registry; never pull :latest. NODE_IP is the node's VLAN 40 address (10.40.16.121 or .122).
+[Unit]
+Description=LiteLLM gateway
+After=network-online.target
+
+[Container]
+Image=registry.ai.internal/platform/litellm:PINNED
+Network=host
+Volume=/etc/litellm/config.yaml:/app/config.yaml:ro
+Volume=/var/lib/litellm/prom:/prometheus_multiproc:Z
+EnvironmentFile=/etc/litellm/env
+Environment=PROMETHEUS_MULTIPROC_DIR=/prometheus_multiproc
+Exec=--config /app/config.yaml --host ${NODE_IP} --port 4000 --num_workers 8
+HealthCmd=curl -fsS http://${NODE_IP}:4000/health/liveliness
+
+[Service]
+# /etc/litellm/env holds LITELLM_MASTER_KEY, DATABASE_URL, RAILS_TOKEN and NODE_IP,
+# written from the secrets vault at deploy time, mode 0600.
+EnvironmentFile=/etc/litellm/env
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

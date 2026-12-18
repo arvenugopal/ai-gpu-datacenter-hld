@@ -298,17 +298,35 @@ MMF = "MMF MPO-12/APC"
 
 UFM_LEAF_PORTS = [("ufm01", "p1", 1), ("ufm01", "p2", 2), ("ufm02", "p1", 3), ("ufm02", "p2", 4)]
 
+# DGX B200 user guide, Network Ports and Network Modules tables. Rail k is GPU k-1.
+# (rail, gpu, OSFP port, Linux interface, RDMA device)
+DGX_RAIL_PORTS = [
+    (1, 0, "OSFP4P2", "ibp24s0", "mlx5_4"),
+    (2, 1, "OSFP3P2", "ibp64s0", "mlx5_7"),
+    (3, 2, "OSFP3P1", "ibp79s0", "mlx5_8"),
+    (4, 3, "OSFP4P1", "ibp94s0", "mlx5_9"),
+    (5, 4, "OSFP1P2", "ibp154s0", "mlx5_10"),
+    (6, 5, "OSFP2P2", "ibp192s0", "mlx5_13"),
+    (7, 6, "OSFP2P1", "ibp206s0", "mlx5_14"),
+    (8, 7, "OSFP1P1", "ibp220s0", "mlx5_15"),
+]
+
+# BlueField-3 cards. Port 1 is InfiniBand (storage), port 2 Ethernet (in-band bond).
+# card: (slot, PCI, port-1 IB name, port-1 RDMA, port-2 Ethernet name, port-2 RDMA)
+DGX_BF3 = {
+    1: ("Slot1", "aa:00.0", "ibp170s0f0", "mlx5_11", "enp170s0f1np1", "mlx5_12"),
+    2: ("Slot2", "29:00.0", "ibp41s0f0", "mlx5_5", "enp41s0f1np1", "mlx5_6"),
+}
+
 
 def compute_links() -> list[dict[str, str]]:
     rows = []
     for n in range(1, DGX_COUNT + 1):
-        for rail in range(1, RAILS + 1):
-            cage = (rail - 1) // 2 + 1
-            half = (rail - 1) % 2 + 1
+        for rail, _gpu, osfp, ifname, rdma in DGX_RAIL_PORTS:
             rows.append(
                 _link(
                     dgx_name(n),
-                    f"OSFP{cage}/{half} (rail {rail})",
+                    f"{osfp} {ifname} {rdma} (rail {rail})",
                     f"cl-leaf{rail:02d}",
                     qm_port(n),
                     "compute",
@@ -353,7 +371,7 @@ def storage_links() -> list[dict[str, str]]:
             rows.append(
                 _link(
                     dgx_name(n),
-                    f"BF3-{bf} port 1 (IB)",
+                    f"{DGX_BF3[bf][0]} P1 {DGX_BF3[bf][2]}",
                     f"st-leaf{bf:02d}",
                     qm_port(n),
                     "storage",
@@ -416,9 +434,12 @@ SN5600_PLAN = [
     ((1, 16), "DGX BF3 in-band ports, 2 DGX per cage", "2x400G", SR8),
     ((17, 19), "BCM heads and Kubernetes control plane, 1 port each", "2x400G", SR8),
     ((20, 21), "Service nodes, 1 port each", "2x400G", SR8),
-    ((22, 22), "Object store nodes, 1 x 100G each. 4 x 100G spare", "8x100G", DR4),
-    ((23, 23), "UFM servers, 1 x 100G each. 6 x 100G spare", "8x100G", DR4),
-    ((24, 24), "OOB switches, 1 x 100G uplink each. 4 x 100G spare", "8x100G", DR4),
+    ((25, 25), "Object store nodes, 1 x 100G each. 4 x 100G spare", "8x100G", DR4),
+    ((26, 26), "Disabled: neighbour of an 8x breakout", "disabled", "None"),
+    ((27, 27), "UFM servers, 1 x 100G each. 6 x 100G spare", "8x100G", DR4),
+    ((28, 28), "Disabled: neighbour of an 8x breakout", "disabled", "None"),
+    ((29, 29), "OOB switches, 1 x 100G uplink each. 4 x 100G spare", "8x100G", DR4),
+    ((30, 30), "Disabled: neighbour of an 8x breakout", "disabled", "None"),
     ((61, 61), "Site uplinks to the core (A9)", "2x400G", "Per site team (SMF)"),
     ((63, 64), "MLAG peer link", "800G", "980-9IA0Q passive copper, 0.5 to 1.5 m"),
 ]
@@ -432,7 +453,7 @@ def inband_links() -> list[dict[str, str]]:
             rows.append(
                 _link(
                     dgx_name(n),
-                    f"BF3-{sw_i} port 2 (bond0)",
+                    f"{DGX_BF3[sw_i][0]} P2 {DGX_BF3[sw_i][4]}",
                     sw,
                     f"swp{cage}s{(n - 1) % 2}",
                     "in-band",
@@ -468,18 +489,18 @@ def inband_links() -> list[dict[str, str]]:
         for i in range(4):
             rows.append(
                 _link(
-                    f"obj{i + 1:02d}", f"eth{sw_i}", sw, f"swp22s{i}", "in-band", "SMF DR1", "100G QSFP28 DR1"
+                    f"obj{i + 1:02d}", f"eth{sw_i}", sw, f"swp25s{i}", "in-band", "SMF DR1", "100G QSFP28 DR1"
                 )
             )
         for i, s in enumerate(["ufm01", "ufm02"]):
-            rows.append(_link(s, f"eth{sw_i}", sw, f"swp23s{i}", "in-band", "SMF DR1", "100G QSFP28 DR1"))
+            rows.append(_link(s, f"eth{sw_i}", sw, f"swp27s{i}", "in-band", "SMF DR1", "100G QSFP28 DR1"))
         for i in range(4):
             rows.append(
                 _link(
                     f"oob-sw{i + 1:02d}",
                     f"swp{48 + sw_i}",
                     sw,
-                    f"swp24s{i}",
+                    f"swp29s{i}",
                     "oob-uplink",
                     "SMF DR1",
                     "100G QSFP28 DR1",
@@ -496,7 +517,7 @@ def sn5600_transceivers() -> dict[str, int]:
     """Switch-side optics per type, both switches."""
     count: dict[str, int] = {}
     for (lo, hi), _use, _bo, part in SN5600_PLAN:
-        if "copper" in part:
+        if "copper" in part or part == "None":
             continue
         count[part] = count.get(part, 0) + 2 * (hi - lo + 1)
     return count
@@ -525,6 +546,10 @@ def oob_links() -> list[dict[str, str]]:
         assign[sw].append((d.name, port))
         if d.kind == "pfs":
             assign[sw].append((d.name, "mgmt1"))
+        if d.name.startswith("head"):
+            # OS port on the switch management VLAN 11: heads serve NTP, syslog and
+            # Cumulus/MLNX-OS provisioning to switch mgmt ports without a routed hop.
+            assign[sw].append((d.name, "eno1 (VLAN 11)"))
     for r in ROW_A + ROW_B:
         for feed in ("a", "b"):
             pdu = f"pdu-{r.lower()}-{feed}"
@@ -582,13 +607,25 @@ K8S_SERVICE_CIDR = "172.21.0.0/16"
 
 # IPoIB: one /24 per rail on the compute fabric, one for storage.
 IPOIB_COMPUTE = "10.41.{rail}.0/24"
-IPOIB_STORAGE = "10.42.0.0/24"
+# Storage: one /24 per BF3 port so each port has its own subnet and no ARP flux.
+IPOIB_STORAGE = {1: "10.42.1.0/24", 2: "10.42.2.0/24"}
 
 PKEYS = [
-    ("0x7fff", "Default partition", "UFM and switches full members; nodes limited members only"),
-    ("0x8001", "Compute", "All 31 DGX compute ports, full members. UFM full"),
-    ("0x8002", "Storage", "DGX BF3 IB ports and BCM heads limited, appliances full"),
-    ("0x8100-0x81ff", "Reserved for an isolated team partition (HLD K7)", "Unused at build"),
+    (
+        "0x7fff",
+        "Compute fabric default partition, IPoIB, MTU 4096",
+        "Every port full member. NCCL uses pkey index 0, so nodes must be full members here",
+    ),
+    (
+        "0x7fff",
+        "Storage fabric default partition (separate subnet, SM on st-spine01/02)",
+        "Every port full member. The fabric is physically separate from compute",
+    ),
+    (
+        "0x0100-0x01ff",
+        "Reserved for an isolated team partition on compute (HLD K7)",
+        "Unused at build. Adding one needs NCCL_IB_PKEY on that team's jobs",
+    ),
 ]
 
 
@@ -616,13 +653,21 @@ def ip_plan() -> list[dict[str, str]]:
             "bmc": str(nets["oob-bmc"].network_address + idx),
             "inband": str(nets["inband"].network_address + idx),
             "k8s": "",
+            "services": "",
             "objstore": "",
             "ipoib_compute": "",
             "ipoib_storage": "",
+            "switch_mgmt": "",
         }
+        if d.name.startswith("svc"):
+            row["services"] = str(nets["services"].network_address + idx)
+        if d.name.startswith("head"):
+            row["switch_mgmt"] = str(nets["oob-switch"].network_address + idx)
         if d.kind == "dgx":
             row["ipoib_compute"] = f"10.41.1-8.{idx}"
-            row["ipoib_storage"] = str(ipaddress.ip_network(IPOIB_STORAGE).network_address + idx)
+            row["ipoib_storage"] = " / ".join(
+                str(ipaddress.ip_network(IPOIB_STORAGE[c]).network_address + idx) for c in (1, 2)
+            )
             if d.role == "infer":
                 row["k8s"] = str(nets["k8s-nodes"].network_address + idx)
         if d.name.startswith("k8s-cp"):
@@ -639,9 +684,11 @@ def ip_plan() -> list[dict[str, str]]:
                 "bmc": str(sw_net.network_address + i),
                 "inband": "",
                 "k8s": "",
+                "services": "",
                 "objstore": "",
                 "ipoib_compute": "",
                 "ipoib_storage": "",
+                "switch_mgmt": "",
             }
         )
     return rows

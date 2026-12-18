@@ -89,7 +89,7 @@ def test_optics_counts():
 
 def test_ip_plan_unique_and_inside_site_block():
     rows = su.ip_plan()
-    for col in ("bmc", "inband", "k8s", "objstore"):
+    for col in ("bmc", "inband", "k8s", "services", "objstore"):
         vals = [r[col] for r in rows if r[col]]
         assert len(vals) == len(set(vals)), col
     import ipaddress
@@ -116,3 +116,13 @@ def test_eval_gate():
     assert not evalgate.decide(serving, big_drop, ["mmlu", "gsm8k"], ["domain"]).passed
     missing = {k: v for k, v in ok.items() if k != "gsm8k"}
     assert not evalgate.decide(serving, missing, ["mmlu", "gsm8k"], ["domain"]).passed
+
+
+def test_service_nodes_have_vip_vlan_addresses():
+    rows = {r["host"]: r for r in su.ip_plan()}
+    assert [rows[f"svc0{i}"]["services"] for i in (1, 2, 3)] == [
+        "10.40.16.121",
+        "10.40.16.122",
+        "10.40.16.123",
+    ]
+    assert rows["obj01"]["objstore"] == "10.40.17.131"

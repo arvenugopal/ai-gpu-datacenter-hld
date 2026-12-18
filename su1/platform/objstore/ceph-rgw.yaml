@@ -1,0 +1,32 @@
+# cephadm service specs for S3 (App LLD KSA-DES-004, section 5.5). Apply on the Ceph admin
+# node with: ceph orch apply -i ceph-rgw.yaml
+# The RADOS gateways listen on 8080 on the objstore VLAN; the ingress service (HAProxy and
+# keepalived, run by cephadm) holds the VIP s3.ai.internal = 10.40.17.10 and terminates TLS.
+# Certificate and key come from the secrets vault at deploy time; never commit them.
+service_type: rgw
+service_id: s3
+placement:
+  hosts: [obj01, obj02, obj03, obj04]
+networks:
+  - 10.40.17.0/24
+spec:
+  rgw_frontend_port: 8080
+---
+service_type: ingress
+service_id: rgw.s3
+placement:
+  hosts: [obj01, obj02, obj03, obj04]
+spec:
+  backend_service: rgw.s3
+  virtual_ip: 10.40.17.10/24
+  frontend_port: 443
+  monitor_port: 1967
+  ssl: true
+  ssl_cert: |
+    -----BEGIN CERTIFICATE-----
+    FROM_VAULT_AT_DEPLOY
+    -----END CERTIFICATE-----
+  ssl_key: |
+    -----BEGIN PRIVATE KEY-----
+    FROM_VAULT_AT_DEPLOY
+    -----END PRIVATE KEY-----

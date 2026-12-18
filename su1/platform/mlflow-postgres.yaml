@@ -1,4 +1,4 @@
-# MLflow and PostgreSQL high availability and backup (LLD section 10.3).
+# MLflow and PostgreSQL high availability and backup (App LLD KSA-DES-004, section 5.4).
 postgresql:
   version: "17"
   cluster: Patroni, 3 members (svc01, svc02, svc03), etcd on the same 3 nodes
@@ -22,6 +22,11 @@ mlflow:
   artifacts_destination: s3://mlflow-artifacts
   serve_artifacts: true  # clients never hold object store keys
   auth: >-
-    basic auth app with team service accounts; admin sign-in through the company IdP with
-    oauth2-proxy in front of the UI
-  registry_rule: only the eval-gate service account may set the alias "serving" (D17)
+    MLflow basic auth app (--app-name basic-auth), user store in the mlflow_auth database.
+    One account per team service account plus the eval-gate account; admins are named
+    people. HAProxy terminates TLS on mlflow.ai.internal.
+  registry_rule: >-
+    Only the eval-gate account may set the alias "serving" (D17). MLflow permissions are per
+    registered model (READ, EDIT, MANAGE) and EDIT covers aliases, so teams get READ only on
+    registered models; training jobs log the model to a run, and the eval gate creates the
+    registered model version from that run and sets the alias.

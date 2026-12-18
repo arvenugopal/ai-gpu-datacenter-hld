@@ -1,4 +1,4 @@
-# Object store (LLD section 10.4). IBM Storage Ceph, RADOS Gateway for S3.
+# Object store (App LLD KSA-DES-004, section 5.5). IBM Storage Ceph, RADOS Gateway for S3.
 # 4 nodes, about 500 TB raw each. Erasure coding 2+2 with host failure domain: any one node,
 # or any two drives, can fail with no data loss. 2 PB raw gives 1 PB usable. Ceph is kept
 # below 80% full, so 800 TB can be planned against 500 TB of content.

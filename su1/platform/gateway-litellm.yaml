@@ -1,4 +1,4 @@
-# API gateway: LiteLLM proxy, open-source edition (LLD section 10.1).
+# API gateway: LiteLLM proxy, open-source edition (App LLD KSA-DES-004, section 5.1).
 # Runs on svc01 and svc02 behind the VIP api.ai.internal. Keys, teams, budgets and request
 # logs live in PostgreSQL (pg.ai.internal). Every model route goes through the NeMo
 # Guardrails server, which calls NIM or vLLM. Applications only see /v1/chat/completions.
@@ -6,14 +6,28 @@ model_list:
   - model_name: llm-70b
     litellm_params:
       model: openai/llm-70b
-      api_base: http://rails.ai.internal:8000/v1
-      api_key: os.environ/RAILS_TOKEN
+      api_base: https://rails.ai.internal/v1  # HAProxy on the VIP, TLS, then svc02/svc03:8000
+      api_key: os.environ/RAILS_TOKEN  # checked by HAProxy on rails.ai.internal, not by guardrails
       extra_body:
         guardrails:
           config_id: default
     model_info:
-      description: 70B instruct, registry alias "serving", NIM B200 NVFP4 TP2
+      description: 70B instruct base model, NIM image from NGC, B200 NVFP4 TP2
+  # A team's fine-tuned model, promoted by the eval gate and served by vLLM. Each served model
+  # has its own guardrails config_id, because the guardrails server keeps the base_url of the
+  # config's main model even when a request names another model.
+  - model_name: team-example-ft
+    litellm_params:
+      model: openai/team-example-ft
+      api_base: https://rails.ai.internal/v1
+      api_key: os.environ/RAILS_TOKEN
+      extra_body:
+        guardrails:
+          config_id: team-example-ft
+    model_info:
+      description: team-example fine-tune, MLflow model version pinned in llm-ft-vllm.yaml
 litellm_settings:
+  callbacks: [prometheus]  # /metrics on port 4000, needs a Bearer key
   drop_params: true
   request_timeout: 300
   num_retries: 1

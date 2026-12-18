@@ -1,6 +1,9 @@
 # One copy of a 70B instruct model on NIM, B200 profile NVFP4 with tensor parallel 2
-# (NIM support matrix, HLD 11.4). Model weights come from the registry alias "serving",
-# copied to the node cache by the init container. Replicas scale up to the team quota.
+# (NIM support matrix, HLD 11.4; App LLD KSA-DES-004 section 5.6). This is the base model:
+# NIM downloads the weights from NGC into the node cache on first start (/raid/nim-cache).
+# Fine-tuned models from the MLflow registry are served by vLLM instead (llm-ft-vllm.yaml).
+# Clients reach it through the MetalLB address in model-endpoints.yaml, not this Service.
+# Replicas scale up to the team quota.
 apiVersion: apps/v1
 kind: Deployment
 metadata:

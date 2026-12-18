@@ -1,0 +1,142 @@
+# Guardrail safety models on NIM (App LLD KSA-DES-004, section 5.7). One B200 GPU each,
+# charged to the platform ClusterQueue (4 GPUs, kueue-quotas.yaml). Images pinned by digest
+# at deploy time; the tags below are the versions this design was checked against.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: platform
+  labels:
+    ai.internal/queue: platform
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: LocalQueue
+metadata:
+  name: platform
+  namespace: platform
+spec:
+  clusterQueue: platform
+---
+# Content safety: POST /v1/chat/completions with model "llama-nemotron-safety-guard-v2".
+# The served name must match content_safety.model in the guardrails config.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: content-safety
+  namespace: platform
+  labels:
+    kueue.x-k8s.io/queue-name: platform
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: content-safety
+  template:
+    metadata:
+      labels:
+        app: content-safety
+    spec:
+      nodeSelector:
+        nvidia.com/gpu.product: NVIDIA-B200
+      tolerations:
+        - key: ai.internal/inference
+          operator: Exists
+          effect: NoSchedule
+      imagePullSecrets:
+        - name: ngc-registry
+      containers:
+        - name: nim
+          image: nvcr.io/nim/nvidia/llama-3.1-nemoguard-8b-content-safety:1.10.1
+          env:
+            - name: NIM_SERVED_MODEL_NAME
+              value: llama-nemotron-safety-guard-v2
+            - name: NIM_CUSTOM_MODEL_NAME
+              value: llama-nemotron-safety-guard-v2
+            - name: NGC_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: ngc-api
+                  key: key
+          ports:
+            - containerPort: 8000
+              name: http
+          resources:
+            limits:
+              nvidia.com/gpu: 1
+              memory: 64Gi
+            requests:
+              cpu: "8"
+              memory: 64Gi
+          readinessProbe:
+            httpGet:
+              path: /v1/health/ready
+              port: http
+            periodSeconds: 10
+            failureThreshold: 60
+          volumeMounts:
+            - name: nim-cache
+              mountPath: /opt/nim/.cache
+      volumes:
+        - name: nim-cache
+          hostPath:
+            path: /raid/nim-cache
+            type: DirectoryOrCreate
+---
+# Jailbreak detection: POST /v1/classify {"input": "..."} returns {"jailbreak": bool, "score": float}.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jailbreak-detect
+  namespace: platform
+  labels:
+    kueue.x-k8s.io/queue-name: platform
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: jailbreak-detect
+  template:
+    metadata:
+      labels:
+        app: jailbreak-detect
+    spec:
+      nodeSelector:
+        nvidia.com/gpu.product: NVIDIA-B200
+      tolerations:
+        - key: ai.internal/inference
+          operator: Exists
+          effect: NoSchedule
+      imagePullSecrets:
+        - name: ngc-registry
+      containers:
+        - name: nim
+          image: nvcr.io/nim/nvidia/nemoguard-jailbreak-detect:1.10.1
+          env:
+            - name: NGC_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: ngc-api
+                  key: key
+          ports:
+            - containerPort: 8000
+              name: http
+          resources:
+            limits:
+              nvidia.com/gpu: 1
+              memory: 32Gi
+            requests:
+              cpu: "4"
+              memory: 32Gi
+          readinessProbe:
+            httpGet:
+              path: /v1/health/ready
+              port: http
+            periodSeconds: 10
+            failureThreshold: 60
+          volumeMounts:
+            - name: nim-cache
+              mountPath: /opt/nim/.cache
+      volumes:
+        - name: nim-cache
+          hostPath:
+            path: /raid/nim-cache
+            type: DirectoryOrCreate

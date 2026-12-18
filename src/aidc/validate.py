@@ -6,6 +6,10 @@ Two inputs are supported:
   Switch node descriptions must carry the switch host name, either alone or in the
   managed-switch form "MF0;<hostname>:<model>/U1". Host ends are matched on host
   name only, because the HCA name for each rail differs by server model.
+  For the SU1 plans (su1/network/cable-*.csv) a QM9700 port written "cage/port" is
+  checked as its InfiniBand port number, and a DGX rail end that names its RDMA device
+  (mlx5_4 and so on) is checked on that device too, so two rails swapped on the same
+  node show up as miswired.
 * Ethernet: a CSV of LLDP neighbours with the columns
   `device,port,peer_device,peer_port`, collected from each leaf with
   `nv show interface lldp` and flattened by the build script.
@@ -21,7 +25,9 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-SWITCH = re.compile(r"-(ibl|ibs|ethl)\d+$")
+SWITCH = re.compile(r"-(ibl|ibs|ethl)\d+$|^(cl-leaf|cl-spine|st-leaf|st-spine|ib-sw|oob-sw)\d+$")
+QM_CAGE = re.compile(r"^(\d+)/([12])$")
+RDMA = re.compile(r"\bmlx5_\d+\b")
 
 # SW  2  19 0x0002c90200401234 4x NDR - CA  4  1 0x0002c9030001abcd ( 'sin1-ibl01' - 'sin1-dgx001 mlx5_0' )
 IBNET_LINE = re.compile(
@@ -33,6 +39,19 @@ IBNET_LINE = re.compile(
 
 def is_switch(device: str) -> bool:
     return bool(SWITCH.search(device))
+
+
+def ib_port(device: str, port: str) -> str:
+    """QM9700 "cage/port" as the InfiniBand port number ibnetdiscover reports (1/1 = 1, 1/2 = 2)."""
+    m = QM_CAGE.match(port)
+    if m and device.startswith(("cl-", "st-")):
+        return str(2 * (int(m[1]) - 1) + int(m[2]))
+    return port
+
+
+def _rdma(text: str) -> str | None:
+    m = RDMA.search(text)
+    return m[0] if m else None
 
 
 def _host(name: str) -> str:
@@ -49,7 +68,14 @@ def _host(name: str) -> str:
 @dataclass(frozen=True)
 class End:
     device: str
-    port: str | None  # None for a host end: matched on device only
+    port: str | None  # host end: None, or its RDMA device (mlx5_N) when the plan names one
+
+    def matches(self, observed: End) -> bool:
+        if self.device != observed.device:
+            return False
+        if is_switch(self.device) or self.port is not None:
+            return self.port == observed.port
+        return True
 
 
 @dataclass
@@ -83,16 +109,17 @@ class Result:
 
 
 def load_plan(path: Path) -> dict[tuple[str, str], tuple[End, str]]:
-    """Map each switch port in a cable plan to its planned peer and cable id."""
+    """Map each switch port in a cable plan to its planned peer and cable id (or a label)."""
     rows = [line for line in path.read_text(encoding="utf-8").splitlines() if not line.startswith("#")]
     expected: dict[tuple[str, str], tuple[End, str]] = {}
     for row in csv.DictReader(rows):
-        a = (row["a_device"], row["a_port"])
-        b = (row["b_device"], row["b_port"])
+        a = (row["a_device"], ib_port(row["a_device"], row["a_port"]))
+        b = (row["b_device"], ib_port(row["b_device"], row["b_port"]))
+        label = row.get("cable_id") or f"{row['a_device']} {row['a_port']}"
         for (dev, port), (peer, peer_port) in ((a, b), (b, a)):
             if is_switch(dev):
-                end = End(peer, peer_port if is_switch(peer) else None)
-                expected[(dev, port)] = (end, row["cable_id"])
+                end = End(peer, peer_port if is_switch(peer) else _rdma(peer_port))
+                expected[(dev, port)] = (end, label)
     return expected
 
 
@@ -105,9 +132,11 @@ def parse_ibnetdiscover(text: str) -> dict[tuple[str, str], tuple[End, str]]:
             continue
         a_dev, b_dev = _host(m["name"]), _host(m["peer_name"])
         a_port, b_port = m["port"], m["peer_port"]
-        for dev, port, peer, peer_port in ((a_dev, a_port, b_dev, b_port), (b_dev, b_port, a_dev, a_port)):
+        a_rdma, b_rdma = _rdma(m["name"]), _rdma(m["peer_name"])
+        ends = ((a_dev, a_port, b_dev, b_port, b_rdma), (b_dev, b_port, a_dev, a_port, a_rdma))
+        for dev, port, peer, peer_port, peer_rdma in ends:
             if is_switch(dev):
-                seen[(dev, port)] = (End(peer, peer_port if is_switch(peer) else None), m["speed"])
+                seen[(dev, port)] = (End(peer, peer_port if is_switch(peer) else peer_rdma), m["speed"])
     return seen
 
 
@@ -137,7 +166,7 @@ def compare(
             result.missing.append(f"{where}: expected {_fmt(planned)}, nothing seen")
             continue
         observed, observed_speed = seen[key]
-        if observed != planned:
+        if not planned.matches(observed):
             result.miswired.append(f"{where}: expected {_fmt(planned)}, saw {_fmt(observed)}")
             continue
         if speed and observed_speed and observed_speed.split() != speed.split():

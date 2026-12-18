@@ -76,3 +76,51 @@ def test_lldp_csv_and_cli(root, tmp_path, capsys):
     args = ["validate-cabling", str(root / ETH_PLAN), "--lldp", str(tmp_path / "lldp.csv")]
     assert cli.main(args) == 0
     assert "PASS" in capsys.readouterr().out
+
+
+# --- SU1 (DGX B200) plans: cage/port numbering and rail RDMA devices ---------------------------
+
+
+def _su1_dump(swap_rails_on=None):
+    """`ibnetdiscover -p` lines for the SU1 compute plan, optionally with rails 1 and 2 swapped."""
+    from aidc import su
+
+    out = []
+    for i, r in enumerate(su.compute_links()):
+        a, b = r["a_device"], r["b_device"]
+        b_port = validate.ib_port(b, r["b_port"])
+        if a.startswith("dgx"):
+            rdma = validate.RDMA.search(r["a_port"])[0]
+            if a == swap_rails_on and rdma in ("mlx5_4", "mlx5_7"):
+                rdma = "mlx5_7" if rdma == "mlx5_4" else "mlx5_4"
+            a_name, a_port, kind = f"{a} {rdma}", "1", "CA"
+        elif a.startswith("ufm"):
+            a_name, a_port, kind = f"{a} mlx5_0", "1", "CA"
+        else:
+            a_name, a_port, kind = f"MF0;{a}:MQM9700/U1", validate.ib_port(a, r["a_port"]), "SW"
+        out.append(
+            f"{kind}  {i + 1}  {a_port} 0x{i:016x} 4x NDR - SW  {i + 900}  {b_port} "
+            f"0x{i + 5000:016x} ( '{a_name}' - 'MF0;{b}:MQM9700/U1' )"
+        )
+    return "\n".join(out)
+
+
+def test_su1_compute_plan_passes_when_cabled_as_planned(tmp_path):
+    from aidc import su
+
+    plan = tmp_path / "cable-compute.csv"
+    su._write(plan, su.compute_links(), su.LINK_FIELDS)
+    result = validate.compare(validate.load_plan(plan), validate.parse_ibnetdiscover(_su1_dump()), "4x NDR")
+    assert result.passed, result.report()
+    assert result.checked == 2 * 252 + 2 * 256 - 252  # node ends once, leaf-spine both ends
+
+
+def test_su1_rail_swap_on_one_node_is_caught(tmp_path):
+    from aidc import su
+
+    plan = tmp_path / "cable-compute.csv"
+    su._write(plan, su.compute_links(), su.LINK_FIELDS)
+    seen = validate.parse_ibnetdiscover(_su1_dump(swap_rails_on="dgx007"))
+    result = validate.compare(validate.load_plan(plan), seen)
+    assert len(result.miswired) == 2
+    assert all("dgx007" in m for m in result.miswired)

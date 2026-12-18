@@ -1,4 +1,4 @@
-# Evaluation gate (LLD section 10.5). Run by the eval-gate service account on the platform
+# Evaluation gate (App LLD KSA-DES-004, section 8). Run by the eval-gate service account on the platform
 # GPUs. The gate is the only thing that moves the registry alias "serving" (D17).
 harness: EleutherAI lm-evaluation-harness, vLLM backend, pinned commit
 suites:
@@ -19,5 +19,8 @@ pass_rule:
     For every metric, candidate >= serving - noise x stderr(serving). The mean of the
     general metrics must not go down. The domain and safety metrics must not go down at all.
   first_version: the base model the team fine-tuned from stands in for "serving"
-  on_pass: set alias serving to the candidate version, keep alias previous on the old one
+  on_pass: >-
+    register the run's model as a new version, set alias serving on it, keep alias previous
+    on the old one, then open a Git change that sets MODEL_VERSION in
+    su1/kubernetes/llm-ft-vllm.yaml; Argo CD rolls it out after review
   on_fail: no alias change, results attached to the version in MLflow

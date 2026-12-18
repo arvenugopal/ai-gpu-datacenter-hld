@@ -1,35 +1,35 @@
 fabric,a_device,a_rack,a_port,b_device,b_rack,b_port,media,length_m,bin_m,part
-in-band,dgx001,A01,BF3-1 port 2 (bond0),ib-sw01,N2,swp1s0,MMF MPO-12/APC,11.6,15,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx002,A01,BF3-1 port 2 (bond0),ib-sw01,N2,swp1s1,MMF MPO-12/APC,11.6,15,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx003,A02,BF3-1 port 2 (bond0),ib-sw01,N2,swp2s0,MMF MPO-12/APC,11.0,15,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx004,A02,BF3-1 port 2 (bond0),ib-sw01,N2,swp2s1,MMF MPO-12/APC,11.0,15,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx005,A03,BF3-1 port 2 (bond0),ib-sw01,N2,swp3s0,MMF MPO-12/APC,10.4,15,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx006,A03,BF3-1 port 2 (bond0),ib-sw01,N2,swp3s1,MMF MPO-12/APC,10.4,15,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx007,A04,BF3-1 port 2 (bond0),ib-sw01,N2,swp4s0,MMF MPO-12/APC,9.8,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx008,A04,BF3-1 port 2 (bond0),ib-sw01,N2,swp4s1,MMF MPO-12/APC,9.8,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx009,A05,BF3-1 port 2 (bond0),ib-sw01,N2,swp5s0,MMF MPO-12/APC,9.8,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx010,A05,BF3-1 port 2 (bond0),ib-sw01,N2,swp5s1,MMF MPO-12/APC,9.8,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx011,A06,BF3-1 port 2 (bond0),ib-sw01,N2,swp6s0,MMF MPO-12/APC,10.4,15,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx012,A06,BF3-1 port 2 (bond0),ib-sw01,N2,swp6s1,MMF MPO-12/APC,10.4,15,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx013,A07,BF3-1 port 2 (bond0),ib-sw01,N2,swp7s0,MMF MPO-12/APC,11.0,15,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx014,A07,BF3-1 port 2 (bond0),ib-sw01,N2,swp7s1,MMF MPO-12/APC,11.0,15,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx015,A08,BF3-1 port 2 (bond0),ib-sw01,N2,swp8s0,MMF MPO-12/APC,11.6,15,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx016,A08,BF3-1 port 2 (bond0),ib-sw01,N2,swp8s1,MMF MPO-12/APC,11.6,15,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx017,B01,BF3-1 port 2 (bond0),ib-sw01,N2,swp9s0,MMF MPO-12/APC,9.2,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx018,B01,BF3-1 port 2 (bond0),ib-sw01,N2,swp9s1,MMF MPO-12/APC,9.2,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx019,B02,BF3-1 port 2 (bond0),ib-sw01,N2,swp10s0,MMF MPO-12/APC,8.6,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx020,B02,BF3-1 port 2 (bond0),ib-sw01,N2,swp10s1,MMF MPO-12/APC,8.6,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx021,B03,BF3-1 port 2 (bond0),ib-sw01,N2,swp11s0,MMF MPO-12/APC,8.0,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx022,B03,BF3-1 port 2 (bond0),ib-sw01,N2,swp11s1,MMF MPO-12/APC,8.0,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx023,B04,BF3-1 port 2 (bond0),ib-sw01,N2,swp12s0,MMF MPO-12/APC,7.4,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx024,B04,BF3-1 port 2 (bond0),ib-sw01,N2,swp12s1,MMF MPO-12/APC,7.4,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx025,B05,BF3-1 port 2 (bond0),ib-sw01,N2,swp13s0,MMF MPO-12/APC,7.4,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx026,B05,BF3-1 port 2 (bond0),ib-sw01,N2,swp13s1,MMF MPO-12/APC,7.4,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx027,B06,BF3-1 port 2 (bond0),ib-sw01,N2,swp14s0,MMF MPO-12/APC,8.0,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx028,B06,BF3-1 port 2 (bond0),ib-sw01,N2,swp14s1,MMF MPO-12/APC,8.0,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx029,B07,BF3-1 port 2 (bond0),ib-sw01,N2,swp15s0,MMF MPO-12/APC,8.6,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx030,B07,BF3-1 port 2 (bond0),ib-sw01,N2,swp15s1,MMF MPO-12/APC,8.6,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx031,B08,BF3-1 port 2 (bond0),ib-sw01,N2,swp16s0,MMF MPO-12/APC,9.2,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx001,A01,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp1s0,MMF MPO-12/APC,11.6,15,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx002,A01,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp1s1,MMF MPO-12/APC,11.6,15,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx003,A02,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp2s0,MMF MPO-12/APC,11.0,15,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx004,A02,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp2s1,MMF MPO-12/APC,11.0,15,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx005,A03,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp3s0,MMF MPO-12/APC,10.4,15,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx006,A03,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp3s1,MMF MPO-12/APC,10.4,15,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx007,A04,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp4s0,MMF MPO-12/APC,9.8,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx008,A04,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp4s1,MMF MPO-12/APC,9.8,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx009,A05,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp5s0,MMF MPO-12/APC,9.8,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx010,A05,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp5s1,MMF MPO-12/APC,9.8,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx011,A06,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp6s0,MMF MPO-12/APC,10.4,15,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx012,A06,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp6s1,MMF MPO-12/APC,10.4,15,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx013,A07,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp7s0,MMF MPO-12/APC,11.0,15,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx014,A07,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp7s1,MMF MPO-12/APC,11.0,15,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx015,A08,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp8s0,MMF MPO-12/APC,11.6,15,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx016,A08,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp8s1,MMF MPO-12/APC,11.6,15,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx017,B01,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp9s0,MMF MPO-12/APC,9.2,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx018,B01,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp9s1,MMF MPO-12/APC,9.2,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx019,B02,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp10s0,MMF MPO-12/APC,8.6,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx020,B02,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp10s1,MMF MPO-12/APC,8.6,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx021,B03,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp11s0,MMF MPO-12/APC,8.0,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx022,B03,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp11s1,MMF MPO-12/APC,8.0,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx023,B04,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp12s0,MMF MPO-12/APC,7.4,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx024,B04,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp12s1,MMF MPO-12/APC,7.4,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx025,B05,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp13s0,MMF MPO-12/APC,7.4,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx026,B05,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp13s1,MMF MPO-12/APC,7.4,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx027,B06,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp14s0,MMF MPO-12/APC,8.0,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx028,B06,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp14s1,MMF MPO-12/APC,8.0,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx029,B07,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp15s0,MMF MPO-12/APC,8.6,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx030,B07,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp15s1,MMF MPO-12/APC,8.6,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx031,B08,Slot1 P2 enp170s0f1np1,ib-sw01,N2,swp16s0,MMF MPO-12/APC,9.2,10,"980-9I693-00NS00 (400G, MMF)"
 in-band,head01,M1,eth1,ib-sw01,N2,swp17s0,MMF MPO-12/APC,9.8,10,"980-9I51S-F4NS00 (400G OSFP, MMF)"
 in-band,head02,M1,eth1,ib-sw01,N2,swp17s1,MMF MPO-12/APC,9.8,10,"980-9I51S-F4NS00 (400G OSFP, MMF)"
 in-band,k8s-cp01,M1,eth1,ib-sw01,N2,swp18s0,MMF MPO-12/APC,9.8,10,"980-9I51S-F4NS00 (400G OSFP, MMF)"
@@ -38,47 +38,47 @@ in-band,k8s-cp03,M1,eth1,ib-sw01,N2,swp19s0,MMF MPO-12/APC,9.8,10,"980-9I51S-F4N
 in-band,svc01,M1,eth1,ib-sw01,N2,swp20s0,MMF MPO-12/APC,9.8,10,"980-9I51S-F4NS00 (400G OSFP, MMF)"
 in-band,svc02,M1,eth1,ib-sw01,N2,swp20s1,MMF MPO-12/APC,9.8,10,"980-9I51S-F4NS00 (400G OSFP, MMF)"
 in-band,svc03,M1,eth1,ib-sw01,N2,swp21s0,MMF MPO-12/APC,9.8,10,"980-9I51S-F4NS00 (400G OSFP, MMF)"
-in-band,obj01,M1,eth1,ib-sw01,N2,swp22s0,SMF DR1,9.8,10,100G QSFP28 DR1
-in-band,obj02,M1,eth1,ib-sw01,N2,swp22s1,SMF DR1,9.8,10,100G QSFP28 DR1
-in-band,obj03,M1,eth1,ib-sw01,N2,swp22s2,SMF DR1,9.8,10,100G QSFP28 DR1
-in-band,obj04,M1,eth1,ib-sw01,N2,swp22s3,SMF DR1,9.8,10,100G QSFP28 DR1
-in-band,ufm01,N2,eth1,ib-sw01,N2,swp23s0,SMF DR1,6.8,7,100G QSFP28 DR1
-in-band,ufm02,N2,eth1,ib-sw01,N2,swp23s1,SMF DR1,6.8,7,100G QSFP28 DR1
-oob-uplink,oob-sw01,N1,swp49,ib-sw01,N2,swp24s0,SMF DR1,9.2,10,100G QSFP28 DR1
-oob-uplink,oob-sw02,N1,swp49,ib-sw01,N2,swp24s1,SMF DR1,9.2,10,100G QSFP28 DR1
-oob-uplink,oob-sw03,N2,swp49,ib-sw01,N2,swp24s2,SMF DR1,6.8,7,100G QSFP28 DR1
-oob-uplink,oob-sw04,M1,swp49,ib-sw01,N2,swp24s3,SMF DR1,9.8,10,100G QSFP28 DR1
-in-band,dgx001,A01,BF3-2 port 2 (bond0),ib-sw02,N2,swp1s0,MMF MPO-12/APC,11.6,15,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx002,A01,BF3-2 port 2 (bond0),ib-sw02,N2,swp1s1,MMF MPO-12/APC,11.6,15,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx003,A02,BF3-2 port 2 (bond0),ib-sw02,N2,swp2s0,MMF MPO-12/APC,11.0,15,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx004,A02,BF3-2 port 2 (bond0),ib-sw02,N2,swp2s1,MMF MPO-12/APC,11.0,15,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx005,A03,BF3-2 port 2 (bond0),ib-sw02,N2,swp3s0,MMF MPO-12/APC,10.4,15,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx006,A03,BF3-2 port 2 (bond0),ib-sw02,N2,swp3s1,MMF MPO-12/APC,10.4,15,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx007,A04,BF3-2 port 2 (bond0),ib-sw02,N2,swp4s0,MMF MPO-12/APC,9.8,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx008,A04,BF3-2 port 2 (bond0),ib-sw02,N2,swp4s1,MMF MPO-12/APC,9.8,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx009,A05,BF3-2 port 2 (bond0),ib-sw02,N2,swp5s0,MMF MPO-12/APC,9.8,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx010,A05,BF3-2 port 2 (bond0),ib-sw02,N2,swp5s1,MMF MPO-12/APC,9.8,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx011,A06,BF3-2 port 2 (bond0),ib-sw02,N2,swp6s0,MMF MPO-12/APC,10.4,15,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx012,A06,BF3-2 port 2 (bond0),ib-sw02,N2,swp6s1,MMF MPO-12/APC,10.4,15,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx013,A07,BF3-2 port 2 (bond0),ib-sw02,N2,swp7s0,MMF MPO-12/APC,11.0,15,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx014,A07,BF3-2 port 2 (bond0),ib-sw02,N2,swp7s1,MMF MPO-12/APC,11.0,15,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx015,A08,BF3-2 port 2 (bond0),ib-sw02,N2,swp8s0,MMF MPO-12/APC,11.6,15,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx016,A08,BF3-2 port 2 (bond0),ib-sw02,N2,swp8s1,MMF MPO-12/APC,11.6,15,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx017,B01,BF3-2 port 2 (bond0),ib-sw02,N2,swp9s0,MMF MPO-12/APC,9.2,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx018,B01,BF3-2 port 2 (bond0),ib-sw02,N2,swp9s1,MMF MPO-12/APC,9.2,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx019,B02,BF3-2 port 2 (bond0),ib-sw02,N2,swp10s0,MMF MPO-12/APC,8.6,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx020,B02,BF3-2 port 2 (bond0),ib-sw02,N2,swp10s1,MMF MPO-12/APC,8.6,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx021,B03,BF3-2 port 2 (bond0),ib-sw02,N2,swp11s0,MMF MPO-12/APC,8.0,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx022,B03,BF3-2 port 2 (bond0),ib-sw02,N2,swp11s1,MMF MPO-12/APC,8.0,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx023,B04,BF3-2 port 2 (bond0),ib-sw02,N2,swp12s0,MMF MPO-12/APC,7.4,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx024,B04,BF3-2 port 2 (bond0),ib-sw02,N2,swp12s1,MMF MPO-12/APC,7.4,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx025,B05,BF3-2 port 2 (bond0),ib-sw02,N2,swp13s0,MMF MPO-12/APC,7.4,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx026,B05,BF3-2 port 2 (bond0),ib-sw02,N2,swp13s1,MMF MPO-12/APC,7.4,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx027,B06,BF3-2 port 2 (bond0),ib-sw02,N2,swp14s0,MMF MPO-12/APC,8.0,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx028,B06,BF3-2 port 2 (bond0),ib-sw02,N2,swp14s1,MMF MPO-12/APC,8.0,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx029,B07,BF3-2 port 2 (bond0),ib-sw02,N2,swp15s0,MMF MPO-12/APC,8.6,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx030,B07,BF3-2 port 2 (bond0),ib-sw02,N2,swp15s1,MMF MPO-12/APC,8.6,10,"980-9I693-00NS00 (400G, MMF)"
-in-band,dgx031,B08,BF3-2 port 2 (bond0),ib-sw02,N2,swp16s0,MMF MPO-12/APC,9.2,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,obj01,M1,eth1,ib-sw01,N2,swp25s0,SMF DR1,9.8,10,100G QSFP28 DR1
+in-band,obj02,M1,eth1,ib-sw01,N2,swp25s1,SMF DR1,9.8,10,100G QSFP28 DR1
+in-band,obj03,M1,eth1,ib-sw01,N2,swp25s2,SMF DR1,9.8,10,100G QSFP28 DR1
+in-band,obj04,M1,eth1,ib-sw01,N2,swp25s3,SMF DR1,9.8,10,100G QSFP28 DR1
+in-band,ufm01,N2,eth1,ib-sw01,N2,swp27s0,SMF DR1,6.8,7,100G QSFP28 DR1
+in-band,ufm02,N2,eth1,ib-sw01,N2,swp27s1,SMF DR1,6.8,7,100G QSFP28 DR1
+oob-uplink,oob-sw01,N1,swp49,ib-sw01,N2,swp29s0,SMF DR1,9.2,10,100G QSFP28 DR1
+oob-uplink,oob-sw02,N1,swp49,ib-sw01,N2,swp29s1,SMF DR1,9.2,10,100G QSFP28 DR1
+oob-uplink,oob-sw03,N2,swp49,ib-sw01,N2,swp29s2,SMF DR1,6.8,7,100G QSFP28 DR1
+oob-uplink,oob-sw04,M1,swp49,ib-sw01,N2,swp29s3,SMF DR1,9.8,10,100G QSFP28 DR1
+in-band,dgx001,A01,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp1s0,MMF MPO-12/APC,11.6,15,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx002,A01,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp1s1,MMF MPO-12/APC,11.6,15,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx003,A02,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp2s0,MMF MPO-12/APC,11.0,15,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx004,A02,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp2s1,MMF MPO-12/APC,11.0,15,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx005,A03,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp3s0,MMF MPO-12/APC,10.4,15,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx006,A03,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp3s1,MMF MPO-12/APC,10.4,15,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx007,A04,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp4s0,MMF MPO-12/APC,9.8,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx008,A04,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp4s1,MMF MPO-12/APC,9.8,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx009,A05,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp5s0,MMF MPO-12/APC,9.8,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx010,A05,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp5s1,MMF MPO-12/APC,9.8,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx011,A06,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp6s0,MMF MPO-12/APC,10.4,15,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx012,A06,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp6s1,MMF MPO-12/APC,10.4,15,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx013,A07,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp7s0,MMF MPO-12/APC,11.0,15,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx014,A07,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp7s1,MMF MPO-12/APC,11.0,15,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx015,A08,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp8s0,MMF MPO-12/APC,11.6,15,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx016,A08,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp8s1,MMF MPO-12/APC,11.6,15,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx017,B01,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp9s0,MMF MPO-12/APC,9.2,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx018,B01,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp9s1,MMF MPO-12/APC,9.2,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx019,B02,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp10s0,MMF MPO-12/APC,8.6,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx020,B02,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp10s1,MMF MPO-12/APC,8.6,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx021,B03,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp11s0,MMF MPO-12/APC,8.0,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx022,B03,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp11s1,MMF MPO-12/APC,8.0,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx023,B04,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp12s0,MMF MPO-12/APC,7.4,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx024,B04,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp12s1,MMF MPO-12/APC,7.4,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx025,B05,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp13s0,MMF MPO-12/APC,7.4,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx026,B05,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp13s1,MMF MPO-12/APC,7.4,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx027,B06,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp14s0,MMF MPO-12/APC,8.0,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx028,B06,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp14s1,MMF MPO-12/APC,8.0,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx029,B07,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp15s0,MMF MPO-12/APC,8.6,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx030,B07,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp15s1,MMF MPO-12/APC,8.6,10,"980-9I693-00NS00 (400G, MMF)"
+in-band,dgx031,B08,Slot2 P2 enp41s0f1np1,ib-sw02,N2,swp16s0,MMF MPO-12/APC,9.2,10,"980-9I693-00NS00 (400G, MMF)"
 in-band,head01,M1,eth2,ib-sw02,N2,swp17s0,MMF MPO-12/APC,9.8,10,"980-9I51S-F4NS00 (400G OSFP, MMF)"
 in-band,head02,M1,eth2,ib-sw02,N2,swp17s1,MMF MPO-12/APC,9.8,10,"980-9I51S-F4NS00 (400G OSFP, MMF)"
 in-band,k8s-cp01,M1,eth2,ib-sw02,N2,swp18s0,MMF MPO-12/APC,9.8,10,"980-9I51S-F4NS00 (400G OSFP, MMF)"
@@ -87,15 +87,15 @@ in-band,k8s-cp03,M1,eth2,ib-sw02,N2,swp19s0,MMF MPO-12/APC,9.8,10,"980-9I51S-F4N
 in-band,svc01,M1,eth2,ib-sw02,N2,swp20s0,MMF MPO-12/APC,9.8,10,"980-9I51S-F4NS00 (400G OSFP, MMF)"
 in-band,svc02,M1,eth2,ib-sw02,N2,swp20s1,MMF MPO-12/APC,9.8,10,"980-9I51S-F4NS00 (400G OSFP, MMF)"
 in-band,svc03,M1,eth2,ib-sw02,N2,swp21s0,MMF MPO-12/APC,9.8,10,"980-9I51S-F4NS00 (400G OSFP, MMF)"
-in-band,obj01,M1,eth2,ib-sw02,N2,swp22s0,SMF DR1,9.8,10,100G QSFP28 DR1
-in-band,obj02,M1,eth2,ib-sw02,N2,swp22s1,SMF DR1,9.8,10,100G QSFP28 DR1
-in-band,obj03,M1,eth2,ib-sw02,N2,swp22s2,SMF DR1,9.8,10,100G QSFP28 DR1
-in-band,obj04,M1,eth2,ib-sw02,N2,swp22s3,SMF DR1,9.8,10,100G QSFP28 DR1
-in-band,ufm01,N2,eth2,ib-sw02,N2,swp23s0,SMF DR1,6.8,7,100G QSFP28 DR1
-in-band,ufm02,N2,eth2,ib-sw02,N2,swp23s1,SMF DR1,6.8,7,100G QSFP28 DR1
-oob-uplink,oob-sw01,N1,swp50,ib-sw02,N2,swp24s0,SMF DR1,9.2,10,100G QSFP28 DR1
-oob-uplink,oob-sw02,N1,swp50,ib-sw02,N2,swp24s1,SMF DR1,9.2,10,100G QSFP28 DR1
-oob-uplink,oob-sw03,N2,swp50,ib-sw02,N2,swp24s2,SMF DR1,6.8,7,100G QSFP28 DR1
-oob-uplink,oob-sw04,M1,swp50,ib-sw02,N2,swp24s3,SMF DR1,9.8,10,100G QSFP28 DR1
+in-band,obj01,M1,eth2,ib-sw02,N2,swp25s0,SMF DR1,9.8,10,100G QSFP28 DR1
+in-band,obj02,M1,eth2,ib-sw02,N2,swp25s1,SMF DR1,9.8,10,100G QSFP28 DR1
+in-band,obj03,M1,eth2,ib-sw02,N2,swp25s2,SMF DR1,9.8,10,100G QSFP28 DR1
+in-band,obj04,M1,eth2,ib-sw02,N2,swp25s3,SMF DR1,9.8,10,100G QSFP28 DR1
+in-band,ufm01,N2,eth2,ib-sw02,N2,swp27s0,SMF DR1,6.8,7,100G QSFP28 DR1
+in-band,ufm02,N2,eth2,ib-sw02,N2,swp27s1,SMF DR1,6.8,7,100G QSFP28 DR1
+oob-uplink,oob-sw01,N1,swp50,ib-sw02,N2,swp29s0,SMF DR1,9.2,10,100G QSFP28 DR1
+oob-uplink,oob-sw02,N1,swp50,ib-sw02,N2,swp29s1,SMF DR1,9.2,10,100G QSFP28 DR1
+oob-uplink,oob-sw03,N2,swp50,ib-sw02,N2,swp29s2,SMF DR1,6.8,7,100G QSFP28 DR1
+oob-uplink,oob-sw04,M1,swp50,ib-sw02,N2,swp29s3,SMF DR1,9.8,10,100G QSFP28 DR1
 mlag-peer,ib-sw01,N2,swp63,ib-sw02,N2,swp63,DAC,6.8,,800G passive copper
 mlag-peer,ib-sw01,N2,swp64,ib-sw02,N2,swp64,DAC,6.8,,800G passive copper

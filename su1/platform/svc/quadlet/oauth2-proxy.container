@@ -1,0 +1,20 @@
+# Podman Quadlet unit, svc01 and svc02: /etc/containers/systemd/oauth2-proxy.container
+# Puts the company identity provider in front of the LiteLLM admin UI (llm-admin.ai.internal).
+[Unit]
+Description=oauth2-proxy for the gateway admin UI
+After=litellm.service
+
+[Container]
+Image=registry.ai.internal/platform/oauth2-proxy:PINNED
+Network=host
+EnvironmentFile=/etc/oauth2-proxy/env
+Exec=--http-address=${NODE_IP}:4180 --upstream=http://${NODE_IP}:4000/ --provider=oidc --oidc-issuer-url=${OIDC_ISSUER} --redirect-url=https://llm-admin.ai.internal/oauth2/callback --email-domain=* --allowed-group=${ADMIN_GROUP} --cookie-secure=true --reverse-proxy=true
+
+[Service]
+# /etc/oauth2-proxy/env: OAUTH2_PROXY_CLIENT_ID, OAUTH2_PROXY_CLIENT_SECRET,
+# OAUTH2_PROXY_COOKIE_SECRET, OIDC_ISSUER, ADMIN_GROUP, NODE_IP. From the vault, mode 0600.
+EnvironmentFile=/etc/oauth2-proxy/env
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
