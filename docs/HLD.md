@@ -1,629 +1,412 @@
-# High-Level Design: Kestrel Sovereign AI Cloud, Phase 1
+# High-level design: AI training cluster, one DGX B200 scalable unit, Singapore
 
-| Document control | |
+| Item | Value |
 |---|---|
-| Document | KSA-DES-002 High-Level Design (HLD) |
-| Version | 2.0 |
-| Status | Reference design for review. Nothing in this pack is deployed. |
+| Document | KSA-DES-002, high-level design |
+| Version | 3.0, December 2026. Replaces v2.0 in full |
+| Status | Draft for design review |
 | Author | Venugopal A.R. |
-| Reviewers | Network architecture, platform engineering, facilities, security, finance (review roles) |
-| Scope | SIN1 Singapore: one 248-GPU training pod (train-a) and one inference cluster (infer-a). MAA1 Chennai: one inference cluster (infer-b). |
-| Source of numbers | `config/sites.yaml`, computed by `aidc` into the [sizing report](generated/sizing-report.md) |
-| Related documents | [Design pack index](00-design-pack.md), [Business case](01-business-case-and-requirements.md), [LLD](LLD.md), [Build and cutover](04-build-and-cutover.md), [Test and acceptance](05-test-and-acceptance.md), [Operations](06-operations.md) |
-
-Kestrel is a fictional operator used for this case study. Hardware facts come from public
-NVIDIA documentation listed in [sources.md](sources.md). Prices, PUE, power budgets and
-per-GPU serving throughput are planning assumptions and are marked as such in the config.
-
-| Version | Date | Change |
-|---|---|---|
-| 1.0 | 2026-12-12 | First HLD with sizing model and ADRs |
-| 2.0 | 2026-12-18 | Full rewrite: numbered figures, MLAG storage fabric, traceability, split LLD |
+| Scope | One NVIDIA DGX SuperPOD scalable unit (31 x DGX B200, 248 GPUs) in one Singapore colocation hall |
+| Basis | NVIDIA DGX SuperPOD B200 reference architecture (RA), vendor datasheets, published 2026 prices. Every figure is sourced, a labelled design choice, or a numbered assumption |
+| Status of build | Reference design. Nothing is bought or deployed |
 
 ## Contents
 
-1. [Introduction](#1-introduction)
-2. [Business context](#2-business-context)
-3. [Requirements](#3-requirements)
-4. [Assumptions and constraints](#4-assumptions-and-constraints)
-5. [Solution overview](#5-solution-overview)
-6. [Sizing](#6-sizing)
-7. [Compute](#7-compute)
-8. [Software stack](#8-software-stack)
-9. [Networks](#9-networks)
-10. [Storage](#10-storage)
-11. [Power, cooling and racks](#11-power-cooling-and-racks)
-12. [Scheduling and platform services](#12-scheduling-and-platform-services)
-13. [GPU partitioning with MIG](#13-gpu-partitioning-with-mig)
-14. [Observability](#14-observability)
-15. [Security and multi-tenancy](#15-security-and-multi-tenancy)
-16. [Data residency and disaster recovery](#16-data-residency-and-disaster-recovery)
-17. [Operations model](#17-operations-model)
-18. [Cost summary](#18-cost-summary)
-19. [Risks and open items](#19-risks-and-open-items)
-20. [Pinned versions](#20-pinned-versions)
-21. [Architecture decisions](#21-architecture-decisions)
-22. [Requirements traceability](#22-requirements-traceability)
-23. [Glossary](#23-glossary)
+1. [Scope and what changed from v2.0](#1-scope-and-what-changed-from-v20)
+2. [Requirements](#2-requirements)
+3. [Design decisions](#3-design-decisions)
+4. [Bill of materials](#4-bill-of-materials)
+5. [Floor layout and racks](#5-floor-layout-and-racks)
+6. [Power and cooling](#6-power-and-cooling)
+7. [Compute fabric](#7-compute-fabric)
+8. [Storage fabric and storage sizing](#8-storage-fabric-and-storage-sizing)
+9. [In-band and out-of-band networks](#9-in-band-and-out-of-band-networks)
+10. [Software stack and versions](#10-software-stack-and-versions)
+11. [What the cluster delivers](#11-what-the-cluster-delivers)
+12. [Cost model](#12-cost-model)
+13. [Rollout, phases and gates](#13-rollout-phases-and-gates)
+14. [Acceptance criteria](#14-acceptance-criteria)
+15. [Risks](#15-risks)
+16. [Assumptions register](#16-assumptions-register)
+17. [Open items for the LLD](#17-open-items-for-the-lld)
+18. [Sources](#18-sources)
 
----
+## 1. Scope and what changed from v2.0
 
-## 1. Introduction
+This HLD is for one training cluster that a build team can order, rack, cable and accept. It
+covers one scalable unit (SU) of the NVIDIA DGX SuperPOD B200 RA, built in one colocation hall in
+Singapore, for one organisation with several internal teams.
 
-### 1.1 Purpose
+In scope: compute, compute fabric, storage fabric and storage, in-band and out-of-band networks,
+rack and floor layout, power and cooling requirements on the facility, software stack, cost,
+rollout and acceptance.
 
-This document describes the target architecture for phase 1 of the Kestrel Sovereign AI Cloud.
-It explains what is built, why each major choice was made and how the parts fit together. The
-[LLD](LLD.md) turns it into rack positions, ports, addresses and configs. The
-[build plan](04-build-and-cutover.md) and the [test plan](05-test-and-acceptance.md) turn it
-into work packages and acceptance gates.
+Out of scope: the building itself (the colocation provider owns power, cooling and fire
+suppression), WAN design beyond the hand-off ports, and model development.
 
-### 1.2 Audience
+v2.0 was rejected as not practical. The review findings and the fix for each:
 
-Architects, network and platform engineers, facilities, security, procurement and the
-operations team that will run the platform.
-
-### 1.3 Conventions
-
-- Every number comes from `config/sites.yaml` through `aidc`. CI fails if a generated file
-  drifts from the config.
-- "Assumption" marks a number that must be replaced by a quote or a test before purchase.
-- Figures are drawn from the same model, so a change to the config redraws them.
-
-## 2. Business context
-
-Enterprises and public agencies in Singapore and India want to train and serve large language
-models without sending data out of the country. Public cloud GPU capacity in-region is scarce
-and priced for burst use. Kestrel will sell reserved GPU capacity with data residency built in.
-The full business case, stakeholders and cost model are in
-[01-business-case-and-requirements.md](01-business-case-and-requirements.md).
-
-Phase 1 delivers three services:
-
-1. **Training as a service** in SIN1. Tenants run multi-node pre-training and fine-tuning on a
-   dedicated pod with a non-blocking InfiniBand fabric.
-2. **Inference as a service** in SIN1 and MAA1. Tenants deploy models behind an
-   OpenAI-compatible gateway, on whole GPUs or MIG slices.
-3. **Data residency by design.** Prompts, outputs, logs and retrieval indexes stay in the
-   country where the tenant signed up. Only signed model weights move between sites.
-
-Out of scope for phase 1: liquid-cooled racks, a second training scalable unit (designed for,
-see section 11.4) and a public self-service portal.
-
-## 3. Requirements
-
-### 3.1 Functional requirements
-
-*Table 1. Functional requirements*
-
-| ID | Requirement |
-|---|---|
-| F1 | Train a 70B-parameter dense model over 1 trillion tokens in BF16 within 30 days on one pod. |
-| F2 | Checkpoint the full training state every 30 minutes and resume automatically after a node failure. |
-| F3 | Serve a 70B FP8 model at 40,000 output tokens/s peak in SIN1 and 15,000 in MAA1, with N+1 nodes. |
-| F4 | Offer fractional GPUs (MIG) for small models, embeddings and notebooks. |
-| F5 | Give each tenant a guaranteed GPU quota, with borrowing of idle quota inside a cohort. |
-| F6 | Isolate tenants on the compute fabric, in Kubernetes and on shared GPUs. |
-
-### 3.2 Non-functional requirements
-
-*Table 2. Non-functional requirements*
-
-| ID | Area | Target |
+| v2.0 problem | Why it is not practical | v3.0 fix |
 |---|---|---|
-| N1 | Inference availability | 99.9% monthly per site for the gateway and model endpoints |
-| N2 | Training goodput | At least 90% of allocated GPU-hours do useful work |
-| N3 | Failed node | Drained and job requeued within 5 minutes; hardware replaced within 4 business hours |
-| N4 | Data residency | Tenant data never leaves its site; enforced by policy, network design and audit |
-| N5 | Security | Tenant isolation on IB (PKeys), GPU (MIG), Kubernetes; BMCs on an isolated network |
-| N6 | Observability | Every GPU, NIC and switch port scraped at 15 s; every alert names a runbook |
-| N7 | Change safety | All changes through Git, CI checks and staged rollout; versions pinned |
-| N8 | Network resilience | Loss of one Ethernet leaf, one IB spine or one power feed causes no service outage |
+| Two-country, multi-tenant sovereign cloud | The RA states SuperPOD supports multiple teams through Base Command Manager and does not support multitenancy | One site, one organisation, teams separated by Slurm accounts and Kubernetes namespaces |
+| 4 DGX per rack (about 57 kW) | The RA rack holds 2 DGX B200. 57 kW air-cooled racks are hard to source in colocation | 2 DGX per rack, 28.6 kW maximum, facility asked for 30 kW per rack |
+| Spine count did not match the RA | 1 SU needs 4 spines, not 8 | Leaf, spine and cable counts copied from RA Table 4 |
+| Placeholder prices and invented throughput numbers | A finance or build team cannot plan on them | Published prices with sources, ranges where prices vary, and an assumptions register with an owner for each gap |
+| Tutorial and course content | Not part of a design deliverable | Removed |
 
-## 4. Assumptions and constraints
+## 2. Requirements
 
-*Table 3. Assumptions and constraints*
-
-| ID | Item | Type |
+| ID | Requirement | Source |
 |---|---|---|
-| A1 | SIN1 colocation offers 1.2 MW of contracted facility power and rear-door heat exchangers rated at 60 kW per rack | Constraint |
-| A2 | MAA1 offers 400 kW and 45 kW per rack | Constraint |
-| A3 | The training pod follows the NVIDIA DGX SuperPOD reference architecture for DGX B200 | Decision (ADR-0001) |
-| A4 | One HGX B200 node (8 GPUs, 1,440 GB) holds a 70B FP8 model with room for KV cache, so inference needs no compute fabric | Assumption |
-| A5 | Serving throughput of 1,500 output tokens/s per GPU at the latency SLO | Assumption, replace with a load test (O2) |
-| A6 | PUE 1.35 in SIN1 and 1.45 in MAA1 | Assumption |
-| A7 | Hardware and support prices are placeholders | Assumption, replace with quotes |
+| R1 | Train dense models up to 70B parameters on one cluster, with a 1T-token run finishing in under 3 weeks | Business requirement |
+| R2 | Serve fine-tuned models from the same cluster on a separate partition | Business requirement |
+| R3 | Data stays in Singapore | Business requirement |
+| R4 | Non-blocking compute fabric across all GPUs in the cluster | RA |
+| R5 | Storage read at least 40 GB/s per DGX; aggregate 125 GB/s read and 62 GB/s write for 1 SU (enhanced tier) | RA Table 6 |
+| R6 | Write a 70B checkpoint in under 20 seconds | Derived from R1 and R5 |
+| R7 | Facility: 30 kW per rack air cooling, 490 kW IT for 19 racks, contained hot aisle | Section 6 |
+| R8 | Build cost and run cost known before the purchase order, with a comparison to renting the same GPUs | Business requirement |
+| R9 | Phased build: a pilot proves power, cooling, fabric and storage before the bulk of the spend is racked | Business requirement |
 
-## 5. Solution overview
+## 3. Design decisions
 
-### 5.1 Solution context
-
-Figure 1 shows who uses the platform and which external systems it touches.
-
-![Figure 1. Solution context](figures/hld-01-solution-context.svg)
-
-*Figure 1. Solution context: tenants, operators and the two sites*
-
-### 5.2 Logical architecture
-
-The platform has four layers in each site: access (gateway, login, VPN), compute (training
-pod and inference clusters), data (parallel file system and object store) and control
-(provisioning, schedulers, monitoring, identity). Figure 2 shows the layers and how the two
-sites connect.
-
-![Figure 2. Logical architecture](figures/hld-02-logical-architecture.svg)
-
-*Figure 2. Logical architecture across SIN1 and MAA1*
-
-*Table 4. Clusters in phase 1*
-
-| Cluster | Site | Nodes | GPUs | Scheduler | Purpose |
-|---|---|---|---|---|---|
-| train-a | SIN1 | 31 x DGX B200 | 248 | Slurm 26.05 | Multi-node training and fine-tuning |
-| infer-a | SIN1 | 8 x HGX B200 (6 full, 2 MIG) | 64 | Kubernetes with Kueue | Model serving, notebooks |
-| infer-b | MAA1 | 4 x HGX B200 (3 full, 1 MIG) | 32 | Kubernetes with Kueue | Model serving for Indian tenants |
-
-## 6. Sizing
-
-All figures come from `aidc`. The full tables are in the
-[generated sizing report](generated/sizing-report.md).
-
-![Figure 3. Training sizing](figures/hld-06-training-sizing.svg)
-
-*Figure 3. Training run and checkpoint sizing against the 30-day target*
-
-*Table 5. Sizing answers*
-
-| Question | Answer | Basis |
+| ID | Decision | Reason |
 |---|---|---|
-| How long does the reference training run take? | 21.8 days on 248 GPUs | 6 x 70e9 x 1e12 = 4.2e23 FLOPs; 2.25 PF dense BF16 per GPU at 40% MFU |
-| How big is a checkpoint and how fast must it write? | 0.98 TB at 10.9 GB/s for a 90 s write | 14 bytes per parameter (BF16 weights, FP32 master, two Adam moments) |
-| How long does a checkpoint take on this design? | About 20 s write, 10 s restore | 50 GB/s write and 100 GB/s read on the parallel file system |
-| How many inference GPUs does SIN1 need? | 35 GPUs: 5 nodes + 1 spare = 6 full-GPU nodes | 40,000 tok/s x 1.3 headroom / 1,500 tok/s per GPU |
-| How many inference GPUs does MAA1 need? | 13 GPUs: 2 nodes + 1 spare = 3 full-GPU nodes | 15,000 x 1.3 / 1,500 |
-| What does SIN1 draw? | 690 kW IT, 931 kW facility at PUE 1.35 | Inside the 1.2 MW contract |
-| Can SIN1 take the second training SU? | Not on the current contract: 1,569 kW facility | Open item O1 |
+| D1 | One SU: 31 DGX B200, 248 GPUs | RA building block. One DGX position goes to the UFM servers (RA Table 4). 1,116 PF dense FP8 meets R1 (section 11) |
+| D2 | 2 DGX per rack | RA rack design. Keeps each rack at 28.6 kW, which air-cooled colocation halls can supply |
+| D3 | InfiniBand NDR compute fabric, rail-optimised, 8 leaf and 4 spine QM9700 | RA for 1 SU. Non-blocking (R4) |
+| D4 | Separate InfiniBand storage fabric, 2 leaf and 2 spine QM9700 | RA keeps storage traffic off the compute fabric. Uses the DGX BlueField-3 InfiniBand ports |
+| D5 | Two parallel file system appliances, sized by the vendor to R5 | Enhanced tier for checkpoint-heavy LLM training. Vendor commits to the numbers in the contract |
+| D6 | Slurm on Base Command Manager for training; Kubernetes for inference | RA software stack. Teams are separated by Slurm accounts and Kubernetes namespaces |
+| D7 | Default split 27 DGX training, 4 DGX inference, changed in BCM by node category | Meets R2 without a second cluster |
+| D8 | Singapore wholesale colocation, not an owned building | 490 kW is too small for an own build. Colocation is priced per kW (section 12) |
+| D9 | No separate inference hardware in this phase | Inference partition on the same DGX nodes. Revisit at the 6-month capacity review |
 
-## 7. Compute
+## 4. Bill of materials
 
-### 7.1 Training node: NVIDIA DGX B200
+Part numbers are from RA Table 7 (4 SU list), scaled to 1 SU by this design. Quantities include
+no spares; the LLD adds a spares list.
 
-*Table 6. DGX B200 specification*
-
-| Component | Specification |
-|---|---|
-| GPUs | 8 x B200, 180 GB HBM3e each, 1,440 GB per node |
-| GPU interconnect | Fifth-generation NVLink through NVSwitch, 1.8 TB/s per GPU, all-to-all inside the node |
-| CPUs and memory | 2 x Intel Xeon Platinum 8570 (112 cores), 2 TB |
-| Compute network | 8 x ConnectX-7, one 400 Gb/s NDR port per GPU (one rail per GPU) |
-| Storage and in-band network | 2 x BlueField-3 DPUs, one 400GbE port to each Ethernet leaf |
-| Local cache | 8 x 3.84 TB NVMe for dataset staging and fast local checkpoints |
-| Power | 14.3 kW maximum, 6 x 3.3 kW power supplies (three on feed A, three on feed B) |
-| Size and cooling | 10 RU, air-cooled |
-
-Each GPU has its own NIC on the same PCIe switch. GPU-to-GPU traffic between nodes uses
-GPUDirect RDMA and never crosses the CPU. Inside a node, tensor-parallel traffic stays on
-NVLink. Between nodes, data-parallel and pipeline traffic uses the eight IB rails.
-
-### 7.2 Inference node: OEM HGX B200
-
-Same GPU baseboard as DGX B200. It has two 400GbE RoCE ports for storage, model loading and
-service traffic in place of eight compute NICs (ADR-0004). Inference never spans nodes in
-phase 1: a 70B FP8 model uses 70 GB of weights, well under half of a node's 1,440 GB, which
-leaves the rest for KV cache and batching.
-
-## 8. Software stack
-
-![Figure 4. Software stack](figures/hld-05-software-stack.svg)
-
-*Figure 4. Software stack for training and inference*
-
-*Table 7. Software stack by layer*
-
-| Layer | Training (train-a) | Inference (infer-a, infer-b) |
-|---|---|---|
-| OS and provisioning | DGX OS through NVIDIA Base Command Manager (BCM) | Ubuntu LTS through BCM and Ansible |
-| GPU driver | R570 branch from the DGX OS release | GPU Operator managed, R570 at 570.133.20 or later for B200 MIG |
-| CUDA | Inside tenant containers (NGC base images); the host carries the driver only | Same |
-| Containers | Enroot and Pyxis (`srun --container-image`) | containerd with the NVIDIA Container Toolkit |
-| Scheduler | Slurm 26.05 | Kubernetes with Kueue |
-| Collectives | NCCL over IB, SHARP in-network reduction through UFM | Not needed (single-node serving) |
-| Serving | Not applicable | vLLM or TensorRT-LLM containers behind the Kestrel gateway |
-
-## 9. Networks
-
-Each site has separate networks so that a fault or a load spike on one cannot affect another.
-
-*Table 8. Network summary*
-
-| Network | Technology | Sites | Carries |
-|---|---|---|---|
-| Compute fabric | InfiniBand NDR 400 Gb/s, rail-optimised fat tree | SIN1 train-a | GPU-to-GPU traffic between nodes (NCCL) |
-| Storage and in-band | Spectrum-X 400GbE, MLAG leaf pair, RoCE lossless | Both | Parallel file system, object store, PXE, Slurm, Kubernetes, monitoring |
-| Out-of-band | 1GbE per rack, 10GbE aggregation pair | Both | BMCs, switch management, PDUs, heat exchanger controllers |
-| Site edge | Redundant routers and a firewall HA pair | Both | Tenant ingress, private lines, inter-site link |
-
-### 9.1 Compute fabric: InfiniBand NDR, rail-optimised
-
-The training pod uses the SuperPOD compute fabric: a full fat tree with no oversubscription
-built from QM9700 switches (64 NDR ports each). Rail `n` of every node connects to leaf `n`,
-so GPU `n` on any node reaches GPU `n` on any other node through one leaf. Most collective
-traffic stays on its rail and never reaches a spine.
-
-![Figure 5. Compute fabric](figures/hld-03-compute-fabric.svg)
-
-*Figure 5. Rail-optimised compute fabric, one scalable unit with spines sized for two*
-
-*Table 9. Compute fabric counts*
-
-| Item | 1 SU installed | At 2 SU |
-|---|---|---|
-| Nodes | 31 (one slot reserved for UFM) | 63 |
-| Leaf switches | 8 | 16 |
-| Spine switches | 8 (installed now, ADR-0003) | 8 |
-| Leaf-to-spine links | 256 | 512 |
-| Node and UFM links | 252 | Added with SU2 leaves |
-| Ports used per spine | 32 of 64 | 64 of 64 |
-
-These counts match NVIDIA's published tables for 1, 2 and 4 SU. The tests check this, and
-[LLD](LLD.md) section 5 lists every cable.
-
-Fabric management:
-
-- **UFM** runs as a redundant pair and is the only subnet manager. It enables adaptive routing
-  and SHARP, so all-reduce can run in the switches.
-- **Partition keys (PKeys)** give each training tenant its own IB partition. The slurmctld
-  prolog adds a job's nodes to the tenant PKey through the UFM REST API and the epilog removes
-  them. NCCL uses the partition through `NCCL_IB_PKEY`. Nodes outside the partition cannot
-  reach the job's queue pairs.
-- **Telemetry.** UFM exports port counters to Prometheus. A port with rising symbol errors
-  raises the link-flap runbook before it fails.
-
-### 9.2 Storage and in-band network: Spectrum-X Ethernet with MLAG
-
-One converged 400GbE fabric per site carries storage, in-band management and service traffic.
-SuperPOD allows either IB or Ethernet here. Ethernet is chosen so training and inference share
-one storage network and the operations team runs one storage fabric (ADR-0002, ADR-0008).
-
-![Figure 6. Node network attachment](figures/hld-04-node-networks.svg)
-
-*Figure 6. How each node type attaches to the networks*
-
-- **Leaf pair.** Two SN5600 switches form an MLAG pair joined by a 4 x 400G peer link.
-- **Dual-homed servers.** Every GPU node, storage server and management server bonds two
-  ports with LACP: port A to leaf A, port B to leaf B. Losing a leaf, a cable or a NIC port
-  halves bandwidth for the affected servers and drops nothing (N8).
-- **VLANs.** VLAN 200 (in-band) is untagged on the bond so PXE works. VLAN 300 (storage) is
-  tagged. The leaves are the default gateway for both through VRR anycast addresses.
-- **Lossless RoCE.** The storage class runs with PFC on one priority and ECN marking. RoCE LAG
-  on the NICs keeps RDMA sessions on one member link and moves them if that link fails.
-- **Routing.** Each leaf runs eBGP to both edge routers (BGP unnumbered) and to its peer over
-  the peer link. Only the in-band /22 and loopbacks are advertised. The storage VLAN is not
-  routed outside the site.
-- **Bandwidth.** Each GPU node has 2 x 400 Gb/s (100 GB/s). The single-node read target is
-  40 GB/s, so dataset reads never starve the GPUs. Aggregate storage bandwidth is set by the
-  checkpoint restore and dataset staging targets in section 10.
-
-### 9.3 Out-of-band network
-
-A 1GbE switch in every rack connects BMCs, PDUs, switch management ports and heat exchanger
-controllers. Rack switches uplink to a 10GbE aggregation pair in the network rack. The OOB
-network is a separate routing domain with no route to tenant networks. Access is only through
-the jump hosts, with MFA and session recording.
-
-### 9.4 Site and inter-site connectivity
-
-- Tenant traffic enters through redundant internet and private-line links, then the firewall
-  HA pair, then the inference gateway. Training tenants upload data over private lines or
-  encrypted object transfer.
-- SIN1 and MAA1 connect through two diverse encrypted links. Only the model registry
-  replicates over them. Tenant data and logs never cross (section 16).
-
-### 9.5 IP addressing principles
-
-- Each site owns a /16 (SIN1 10.10.0.0/16, MAA1 10.20.0.0/16). Kubernetes pod and service
-  networks have their own /16s.
-- Addresses are derived from the device inventory, so a node keeps the same last octet on
-  every network. For example `sin1-dgx007` is 10.10.0.7 (BMC), 10.10.8.7 (in-band) and
-  10.10.16.7 (storage).
-- The full plan, with every device, is generated into `network/*-ip-plan.csv` and summarised in
-  [LLD](LLD.md) section 6.
-
-## 10. Storage
-
-*Table 10. Storage tiers*
-
-| Tier | SIN1 | MAA1 | Use |
-|---|---|---|---|
-| Node-local NVMe | 30.7 TB per DGX | Per OEM spec | Dataset staging, fast local checkpoint copy |
-| Parallel file system | 2 PB, 100 GB/s read, 50 GB/s write, 8 servers | 0.5 PB, 40/20 GB/s, 4 servers | Datasets, checkpoints, model cache |
-| Object storage (S3 API) | 10 PB, 8 servers | 4 PB, 4 servers | Raw data, checkpoint archive, model registry, logs |
-
-- **Checkpointing.** The trainer writes a full checkpoint (0.98 TB) every 30 minutes. At
-  50 GB/s that takes about 20 s, well under the 90 s target. Every sixth checkpoint is copied
-  to object storage and kept for 30 days.
-- **Model registry.** Signed model artefacts in object storage, versioned and immutable.
-  Inference nodes pull from the local registry into a read-only model cache.
-- **Quotas and isolation.** One project directory per tenant with quotas, POSIX ownership
-  mapped from the tenant's account, and encryption at rest with per-tenant keys.
-
-## 11. Power, cooling and racks
-
-![Figure 7. Power budget](figures/hld-07-power-budget.svg)
-
-*Figure 7. Facility power against contract, installed and with a second SU*
-
-*Table 11. Power by site*
-
-| Site | GPU racks | IT load | Facility load | Budget |
+| Item | Part number | Qty | Where | Source for qty |
 |---|---|---|---|---|
-| SIN1 installed | 10 | 690 kW | 931 kW | 1,200 kW |
-| SIN1 with second SU | 18 | 1,162 kW | 1,569 kW | 1,200 kW |
-| MAA1 | 2 | 103 kW | 149 kW | 400 kW |
+| DGX B200 (8 x B200, 1,440 GB HBM3e, 2 TB RAM) | Per NVIDIA quote | 31 | A01 to B08 | RA Table 4, 1 SU |
+| QM9700 NDR switch, compute fabric | 920-9B210-00FN-0M0 | 12 (8 leaf, 4 spine) | N1, N2 | RA Table 4, 1 SU |
+| QM9700 NDR switch, storage fabric | 920-9B210-00FN-0M0 | 4 (2 leaf, 2 spine) | N2 | Design (D4) |
+| SN5600 Ethernet switch, in-band | 920-9N42F-00RI-7C0 | 2 | N2 | Design, MLAG pair |
+| SN2201 Ethernet switch, out-of-band | 920-9N110-00F1-0C0 | 4 | N1 (2), N2, M1 | Design, port count section 9 |
+| UFM server | Per NVIDIA quote | 2 | N2 | RA (one DGX position) |
+| Management server (2 socket x86, 24+ cores, 384 GB, 2 x 480 GB RAID 1, 7.68 TB NVMe, 4 x NDR, TPM) | Per quote | 5 | M1 | RA spec; count is a design choice (2 BCM head, 3 Kubernetes control plane) |
+| Parallel file system appliance | Per storage vendor | 2 | M1 | D5 |
+| Rack | Legrand NVIDPD13 | 19 | All | RA rack model |
+| PDU | Raritan PX3-5878I2R-P1Q2R1A15D5 or PX3-5747V-V2 | 2 per rack (38) | All | RA Table 7 models; LLD picks per rack |
+| DGX-side transceiver, compute (2 x 400G, flat top) | 980-9I51A-00NS00 | 124 | DGX | 4 per DGX |
+| Switch-side transceiver, compute (2 x 400G, finned) | 980-9I510-00NS00 | 382 | Leaf and spine | 126 leaf down, 128 leaf up, 128 spine down |
+| UFM-side transceiver | 980-9I51S-00NS00 | 2 | UFM | RA part |
+| NDR multimode fibre, 30 m | 980-9I570-00N030 | 508 links (lengths set in LLD) | Compute fabric | RA Table 4: 252 + 256 |
+| DGX BlueField-3 transceiver, 400G QSFP112 | 980-9I693-00NS00 | 124 (62 storage, 62 in-band) | DGX | 2 BF-3 per DGX, 2 ports each |
+| Switch-side transceiver, storage fabric | 980-9I510-00NS00 | 80 plus storage appliance ports | Storage leaf and spine | Section 8 |
+| 800G DR8 transceiver, in-band | 980-9I510-F4NS00 | Set in LLD | SN5600 | Breakout plan in LLD |
 
-### 11.1 Rack density
+All fabric cabling is multimode fibre, as in the RA.
 
-Four DGX B200 per rack draw up to 57.35 kW, inside the 60 kW rear-door heat exchanger rating
-(ADR-0006). MAA1 racks hold two nodes (28.6 kW) to suit its 45 kW limit. Rack positions are
-in [LLD](LLD.md) section 4.
+## 5. Floor layout and racks
 
-### 11.2 Power feeds
+![Figure 1. Floor layout](hld/figures/hld3-01-floor-layout.svg)
 
-Every rack has four 415 V 63 A three-phase PDUs: A1 and A2 on UPS path A, B1 and B2 on UPS
-path B. Each DGX has six power supplies: three on side A and three on side B. One side alone
-carries the full load. The facility acceptance test pulls one side per rack under full GPU
-load (test T-FAC-02).
+*Figure 1. 19 racks in two rows around a contained hot aisle*
 
-### 11.3 Cooling
-
-Rear-door heat exchangers remove heat at the rack, so the hall only sees the residual load.
-At 57.35 kW per rack, each door removes about 195,700 BTU/h. [LLD](LLD.md) section 11 gives
-airflow and chilled water figures.
-
-### 11.4 Second scalable unit
-
-The spine layer is already sized for SU2 and racks A11 to A18 are reserved. The facility load
-would reach about 1.57 MW. Before ordering SU2 the program must either contract another
-400 kW or move SU2 to a liquid-cooled platform with a lower facility PUE (open item O1).
-
-## 12. Scheduling and platform services
-
-### 12.1 Training: Slurm
-
-Configuration is in [slurm/](../slurm/). Node, partition and topology lines are generated.
-
-![Figure 8. Slurm layout](figures/lld-05-slurm-layout.svg)
-
-*Figure 8. Slurm control plane, partitions and job flow*
-
-- **Placement.** `topology/tree` with one switch domain per SU and a spine above. With one SU
-  every job is one hop per rail. At two SUs Slurm packs jobs inside an SU before spreading.
-- **Whole nodes.** The `batch` partition is exclusive. GPUs are bound through `gres.conf`
-  (`AutoDetect=nvml`), so tasks get the CPU cores and NIC closest to their GPU.
-- **Fair share.** One Slurm account per tenant, multifactor priority with fair share dominant,
-  QoS for priority and preemptible work.
-- **Tenant isolation.** `PrologSlurmctld` joins the job's nodes to the tenant's IB PKey and
-  `EpilogSlurmctld` removes them. If removal fails, the nodes drain so they cannot carry the
-  next tenant's job.
-- **Health gates.** The node prolog runs DCGM health and a level-1 diagnostic and checks all
-  eight IB rails are Active at 400G. A failing node drains itself with a reason. The epilog
-  drains nodes with leftover GPU processes or new XID errors.
-- **Failure recovery.** Jobs run with `--requeue` and a signal 10 minutes before the time
-  limit. On a node failure Slurm requeues the job and the trainer resumes from the latest
-  checkpoint, which keeps goodput above 90% (N2).
-
-### 12.2 Inference: Kubernetes with the GPU Operator
-
-![Figure 9. Kubernetes layout](figures/lld-06-kubernetes-layout.svg)
-
-*Figure 9. Kubernetes inference cluster layout*
-
-*Table 12. Kubernetes platform components*
-
-| Component | Version | Role |
+| Rack | Contents | Max kW |
 |---|---|---|
-| NVIDIA GPU Operator | v26.7.3 | Driver, container toolkit, device plugin, feature discovery, MIG Manager, DCGM exporter |
-| NVIDIA Network Operator | 26.10.1 | DOCA driver, RDMA shared device plugin, secondary networks for RoCE storage |
-| Kueue | 0.21.2 | Tenant quotas, borrowing within a cohort, preemption |
-| kube-prometheus-stack | 96.7.0 | Prometheus, Alertmanager, Grafana |
+| A01 to A08, B01 to B07 | 2 x DGX B200 each, fibre patch panel | 28.6 each |
+| B08 | 1 x DGX B200 (the 31st node) | 14.3 |
+| N1 | 8 compute leaf QM9700, 8 rail patch panels, 2 SN2201 | 14.0 |
+| N2 | 4 compute spine, 4 storage QM9700, 2 SN5600, 2 UFM, 1 SN2201 | 20.0 |
+| M1 | 5 management servers, 2 storage appliances, 1 SN2201 | 11.1 |
 
-These are installed by the Terraform module in
-[terraform/modules/k8s-gpu-platform](../terraform/modules/k8s-gpu-platform) with pinned chart
-versions and values from [kubernetes/](../kubernetes/).
+The network racks sit in the middle of each row. That keeps every DGX within four racks of its
+leaf switch, so the 30 m fibre in the BOM covers every run with slack.
 
-- Nodes are labelled into two pools: `kestrel.ai/gpu-pool=full` and `kestrel.ai/gpu-pool=mig`.
-- Each tenant gets a namespace, a Kueue `ClusterQueue` with a guaranteed GPU quota and a
-  borrowing limit, and a `ResourceQuota` that caps the same resources.
-- Model servers run with pod anti-affinity across nodes, so the N+1 node absorbs a failure.
+![Figure 2. Rack elevations](hld/figures/hld3-02-rack-elevations.svg)
 
-## 13. GPU partitioning with MIG
+*Figure 2. Front elevations. DGX at U3 to U12 and U16 to U25*
 
-The GPU Operator runs with `mig.strategy: mixed`, so each MIG profile is a separate resource
-and Kueue can quota them separately (ADR-0005). Layouts live in a custom mig-parted ConfigMap
-and a node picks one with the label `nvidia.com/mig.config=<layout>`.
+Each DGX B200 is 10U and weighs 142.4 kg. Two per rack is 285 kg of compute before rack, PDUs and
+cabling. The colocation floor loading is confirmed in the contract (A1).
 
-![Figure 10. MIG layouts](figures/lld-08-mig-layouts.svg)
+## 6. Power and cooling
 
-*Figure 10. MIG layouts available on the MIG pool*
+Figures are nameplate maximum. The facility is sized to maximum. Running cost
+in section 12 uses an average.
 
-*Table 13. MIG layouts*
-
-| Layout | Per node | Used for |
+| Device | Max power | Source |
 |---|---|---|
-| `mixed-inference` (default) | GPUs 0-3: 2 x 3g.90gb each; GPUs 4-7: 7 x 1g.23gb each | 30B-class models on 3g.90gb, embeddings and small models on 1g.23gb |
-| `all-1g.23gb` | 56 x 1g.23gb | Notebooks and development |
-| `all-1g.45gb` | 32 x 1g.45gb | Memory-heavy small models |
-| `all-2g.45gb`, `all-3g.90gb` | 24 x 2g.45gb or 16 x 3g.90gb | Re-balancing when demand shifts |
-| `all-disabled` | 8 whole GPUs | Moving a node back to the full-GPU pool |
+| DGX B200 | 14.3 kW | DGX B200 user guide |
+| QM9700 | 1.72 kW with active cables (747 W typical, passive) | QM9700 specifications |
+| SN5600 | 2.08 kW with 64 optics (SN5610 figure, same ASIC, used as proxy) | SN5000 specifications |
+| SN2201 | 98 W typical | SN2201 specifications |
+| UFM server | 1.0 kW allowance | A8 |
+| Management server | 1.0 kW allowance | A8 |
+| Storage appliance | 3.0 kW allowance | A8 |
 
-A test checks every layout fits one B200 (at most 7 compute slices and 180 GB per GPU).
-Changing a node's layout drains its GPU pods first
-([mig-reconfigure runbook](runbooks/mig-reconfigure.md)).
+![Figure 3. Power per rack](hld/figures/hld3-05-rack-power.svg)
 
-## 14. Observability
+*Figure 3. Power per rack at maximum load*
 
-![Figure 11. Observability](figures/hld-09-observability.svg)
-
-*Figure 11. Telemetry sources, collection and alert routing*
-
-- **GPU.** DCGM exporter on every node at 15 s: utilisation, memory, temperature, power, XID
-  errors, row-remap failures, NVLink errors.
-- **Fabric.** UFM telemetry for IB ports. Switch telemetry and MLAG state from the Ethernet
-  leaves.
-- **Facility.** PDU and heat exchanger readings through the OOB network.
-- **Alerts.** [kubernetes/monitoring/dcgm-alerts.yaml](../kubernetes/monitoring/dcgm-alerts.yaml).
-  Every alert links a runbook and a test checks the runbook exists.
-- **Service SLOs.** Gateway availability and time to first token per tenant, with burn-rate
-  alerts.
-- **Capacity.** A recorded rule for fleet GPU utilisation feeds the monthly quota review.
-
-## 15. Security and multi-tenancy
-
-![Figure 12. Security zones](figures/hld-10-security-zones.svg)
-
-*Figure 12. Security zones and the controls between them*
-
-*Table 14. Security controls by layer*
-
-| Layer | Control |
+| Item | Value |
 |---|---|
-| Compute fabric | One IB partition (PKey) per training tenant; UFM is the only subnet manager; management keys set |
-| GPU | MIG gives each slice its own memory, cache and compute; full GPUs are not shared between tenants at the same time |
-| Node | Exclusive nodes for training; GPU memory cleared and DCGM checked between jobs |
-| Kubernetes | Namespace per tenant, pod security `restricted`, default-deny network policies, Kueue and ResourceQuota |
-| Identity | SSO with MFA for operators; per-tenant service accounts; no shared admin accounts |
-| Secrets | Central secrets manager per site; no secrets in Git; UFM credentials in a root-only netrc on the Slurm controllers |
-| Management plane | BMCs and switch management on the OOB network; jump hosts with session recording |
-| Supply chain | Signed container images and model artefacts; firmware only from vendor bundles with checksum verification |
-| Compliance mapping | Singapore PDPA and MTCS for SIN1 tenants; India DPDP Act for MAA1 tenants |
+| Total IT load at maximum | 488.4 kW |
+| Facility requirement | 30 kW per rack, 490 kW IT for the hall, 2N power to every rack (two PDUs on separate feeds) |
+| Heat to remove per compute rack | 28.6 kW, about 97,600 BTU/hr (2 x 48,794 BTU/hr, DGX user guide) |
+| DGX inlet range | 10 to 35 °C (DGX user guide). The colocation SLA is expected to be tighter |
+| DGX airflow | 1,550 CFM each, 3,100 CFM per compute rack |
+| DGX power supplies | 6 x 3.3 kW, 5+1. Three PSUs on each PDU, so one feed can fail |
 
-## 16. Data residency and disaster recovery
+The RA example shows more than 25 kW per rack and allows the layout to change to local power.
+If the hall cannot supply 30 kW per rack by air, the fallbacks are rear-door heat exchangers
+(provided by the colocation) or 1 DGX per rack, which needs 15 more racks of floor. Either is
+decided before the colocation contract is signed (gate G0).
 
-![Figure 13. Residency and DR](figures/hld-08-residency-dr.svg)
+## 7. Compute fabric
 
-*Figure 13. What stays in each site and what moves*
+![Figure 4. Compute fabric](hld/figures/hld3-03-compute-fabric.svg)
 
-- **What stays.** Prompts, outputs, request logs, fine-tuning data, retrieval indexes and
-  checkpoints stay in the tenant's home site. Each namespace carries a residency label and the
-  gateway refuses to route a tenant outside its site.
-- **What moves.** Signed base model weights replicate between the two registries.
-- **Inference DR.** Serving is stateless. A tenant can opt in to failover. Their endpoint is
-  then deployed in both sites and the gateway moves traffic only if the contract allows
-  processing in the other country. The default is no cross-border failover.
-- **Training DR.** A site loss stops training. Checkpoints in object storage let the job
-  resume when capacity returns. RPO is 30 minutes of training; RTO depends on hardware
-  recovery.
-- **Platform state.** Slurm state and accounting databases, Kubernetes etcd, BCM and UFM
-  configuration and Terraform state are backed up daily inside the site.
+*Figure 4. Rail-optimised fat tree. Rail k of every DGX lands on leaf k*
 
-## 17. Operations model
-
-*Table 15. Lifecycle phases*
-
-| Phase | Activities | Document |
+| Item | Count | Source |
 |---|---|---|
-| Day 0 | Facility readiness, rack and cable plan, firmware baseline, BCM and UFM install | [Build and cutover](04-build-and-cutover.md) |
-| Day 1 | Burn-in, fabric validation, performance and failover tests, acceptance | [Test and acceptance](05-test-and-acceptance.md) |
-| Day 2 | Monitoring, incident response, runbooks, monthly firmware window, quarterly capacity review | [Operations](06-operations.md) |
+| Compute ports per DGX | 8 x NDR 400 Gb/s (ConnectX-7, one per GPU) | DGX user guide |
+| Leaf switches | 8 QM9700 | RA Table 4, 1 SU |
+| Spine switches | 4 QM9700 | RA Table 4, 1 SU |
+| Node and UFM links | 252 (248 DGX + 4 UFM) | RA Table 4 |
+| Leaf to spine links | 256 (32 per leaf, 8 to each spine) | RA Table 4 |
+| Ports per leaf | 32 down, 32 up. Non-blocking | Derived |
+| Subnet manager | UFM, 2 servers, active and standby | RA |
 
-Platform changes go through pull requests. CI runs the sizing checks, drift checks, YAML and
-Terraform validation, manifest schema checks and shell linting. Rollouts are staged: one node,
-one rack, then the rest, with DCGM and NCCL checks between stages.
+GPUs on the same rail in different DGX talk through one leaf switch. Traffic between rails goes
+through the spine. NCCL uses all 8 rails; the job scripts set every HCA.
 
-## 18. Cost summary
+## 8. Storage fabric and storage sizing
 
-Placeholder prices (USD) give the shape of the business case. The full model is in the
-[business case](01-business-case-and-requirements.md) section 7.
+| Item | Value | Basis |
+|---|---|---|
+| DGX storage ports | 2 per DGX (InfiniBand port of each BlueField-3), 62 in total | DGX user guide |
+| Storage leaf switches | 2 QM9700, 31 ports down and 24 up each | Design. Up to down ratio about 4:3 |
+| Storage spine switches | 2 QM9700, 24 ports from leaves, 40 left for storage and management servers | Design |
+| Line rate per DGX | 2 x 400 Gb/s = 100 GB/s | Above the 40 GB/s RA minimum |
+| Aggregate target | 125 GB/s read, 62 GB/s write | RA Table 6, 1 SU enhanced tier |
+| Appliances | 2. Vendor sizes to the target and commits to it in the contract | D5 |
 
-*Table 16. Cost summary*
+The 4:3 oversubscription at the storage leaf still gives each DGX far more than the 40 GB/s
+minimum. The appliances set the aggregate limit before the fabric does.
 
-| Site | Capex | Power per year | Support per year | Cost per GPU-hour at 70% utilisation |
+Checkpoint check for R6:
+
+| Step | Value | Source |
+|---|---|---|
+| Bytes per parameter in a checkpoint (weights and Adam states, no gradients) | 14 | ZeRO paper |
+| 70B checkpoint size | 70e9 x 14 = 0.98 TB | Derived |
+| Write time at 62 GB/s | about 16 s | Derived. Meets R6 |
+| Read time at 125 GB/s (restart) | about 8 s | Derived |
+
+One appliance of the candidate class is published at up to 140 GB/s read (DDN AI400X3, July
+2025). No write figure is published, so write is the number the vendor must commit to (A5).
+
+User home directories use NFS at 100 Gb/s or more, per the RA. An existing NFS service can be
+reused.
+
+## 9. In-band and out-of-band networks
+
+| Network | Switches | Ports used | Purpose |
+|---|---|---|---|
+| In-band | 2 x SN5600, MLAG pair | 62 DGX ports (2 per DGX, bonded at 200 Gb/s per node, per the RA), management servers, storage front end, 2 x 400G uplinks per switch to the site network (A9) | Provisioning, Slurm and Kubernetes traffic, user access, inference ingress |
+| Out-of-band | 4 x SN2201 (48 x 1GbE, 4 x 100G each) | About 100 of 192: 31 DGX BMC, 16 QM9700, 2 SN5600, 38 PDUs, 5 server BMC, 2 UFM, storage management | BMC, switch and PDU management |
+
+The DGX 10GbE host port is not used. Provisioning runs over in-band, as in the RA.
+
+## 10. Software stack and versions
+
+| Layer | Component | Version | Note |
+|---|---|---|---|
+| Node OS | DGX OS | Release current at Phase 0 | Pinned in the LLD |
+| GPU driver | R570 branch | 570.133.20 or later | Needed for B200 MIG on the inference partition |
+| Cluster manager | NVIDIA Base Command Manager | Release current at Phase 0 | RA. Provisions all nodes and switches |
+| Fabric manager | UFM | 6.27 or later | RA |
+| Training scheduler | Slurm | 26.05 | topology/tree matched to the rails |
+| Kubernetes GPU stack | NVIDIA GPU Operator | v26.7.3 | Pinned in Terraform |
+| Kubernetes networking | NVIDIA Network Operator | 26.10.1 | Pinned in Terraform |
+| Kubernetes queueing | Kueue | 0.21.2 | Pinned in Terraform. Quotas per team |
+| Monitoring | kube-prometheus-stack | 96.7.0 | Pinned in Terraform. DCGM exporter for GPU metrics |
+| Switch OS | Cumulus Linux (SN5600, SN2201) | 5.x | LLD pins the release |
+| Software subscription | NVIDIA AI Enterprise | Per quote | Licence count in the quote (A7) |
+
+Run:ai, part of NVIDIA Mission Control, is an alternative to Kueue for the inference partition.
+It is costed in the vendor quote and decided at gate G1.
+
+## 11. What the cluster delivers
+
+| Item | Value | Basis |
+|---|---|---|
+| GPUs | 248 B200 | D1 |
+| GPU memory | 31 x 1,440 GB = 44.6 TB HBM3e | DGX datasheet |
+| Peak dense FP8 | 31 x 36 PF = 1,116 PF | DGX datasheet: 72 PF sparse, dense is half |
+| Peak dense FP8, training partition (27 DGX) | 972 PF | D7 |
+
+Training time for R1, using 6 x parameters x tokens FLOPs (Kaplan et al.):
+
+| Step | Value |
+|---|---|
+| Work for 70B parameters and 1T tokens | 6 x 70e9 x 1e12 = 4.2e23 FLOPs |
+| Model FLOPs utilisation | 35% (A4, measured in the pilot) |
+| Time on 27 DGX at FP8 | 4.2e23 / (972e15 x 0.35) = 1.23e6 s, about 14.3 days |
+| Time on all 31 DGX at FP8 | about 12.4 days |
+
+Both meet R1. At BF16 the time doubles, to about 29 days on 27 DGX, which misses R1. FP8 training
+is therefore a requirement on the training stack, tested in the pilot.
+
+## 12. Cost model
+
+All amounts in USD unless marked. Prices exclude GST and import duty. SGD converted at
+1 USD = 1.29 SGD (A13).
+
+### 12.1 Capital cost
+
+| Item | Low | Base | High | Basis |
 |---|---|---|---|---|
-| SIN1 | 24.69M | 1.79M | 2.47M | 5.45 |
-| MAA1 | 2.86M | 0.29M | 0.29M | 6.57 |
+| 31 x DGX B200 | 13.95M | 15.50M | 17.05M | USD 450k to 550k per 8-GPU system (Thunder Compute estimate, via Glamdring Research, Sep 2026). A European reseller lists DGX B200 at EUR 455k to 628k |
+| Network: 16 QM9700, 2 SN5600, 4 SN2201, 2 UFM, about 700 transceivers, fibre | 1.87M | 1.87M | 1.87M | Allowance A8, replaced by quote |
+| Storage, 2 appliances | 1.00M | 1.00M | 1.00M | Allowance A8 |
+| Management servers, 5 | 0.13M | 0.13M | 0.13M | Allowance A8 |
+| Racks and PDUs, 19 racks | 0.21M | 0.21M | 0.21M | Allowance A8 |
+| Integration and installation, 3% | 0.52M | 0.56M | 0.61M | Allowance A8 |
+| **Total capital** | **17.67M** | **19.27M** | **20.86M** | |
 
-The biggest levers are utilisation (Kueue borrowing and MIG for small workloads) and power
-price.
+All-in cost per DGX at base: 19.27M / 31 = about 0.62M. A full compute rack (2 DGX with its share
+of network, storage and installation) is about 1.24M.
 
-## 19. Risks and open items
+### 12.2 Running cost per year, base case
 
-*Table 17. Open items*
-
-| ID | Item | Owner | Next step |
+| Item | Calculation | Per year | Basis |
 |---|---|---|---|
-| O1 | SU2 exceeds the SIN1 power contract | Program | Price a 400 kW uplift against a liquid-cooled SU2 |
-| O2 | Serving throughput per GPU is assumed | Platform | Load-test the tenant model at the latency SLO and update the config |
-| O3 | Network Operator component image versions | Platform | Take them from the 26.10.1 release component matrix at deployment |
-| O4 | Lead time for B200 systems and NDR optics | Procurement | Confirm delivery dates; keep B300 as a fallback (ADR-0001) |
-| O5 | Cross-border failover terms | Legal | Standard clause for tenants who opt in |
-| O6 | NVUE commands marked "check against release" | Network | Validate on the installed Cumulus release in the staging lab |
+| Colocation rent | 490 kW x USD 403 per kW per month x 12 | 2.37M | Singapore wholesale benchmark USD 403, range 330 to 475 (coloprice.com Q3 2026 index, via TechInfraHub). Range gives 1.94M to 2.79M |
+| Energy | 488.4 kW x 75% average (A3) x PUE 1.3 (A6) x 8,760 h = 4.17 GWh, at SGD 0.2859 per kWh | SGD 1.19M, about 0.92M | SP Group tariff Q4 2026, before GST. A colocation contract may pass power through at its own rate (A2) |
+| Support and software | 6% of hardware cost | 1.12M | Allowance A7 |
+| Operations staff | 4 FTE x SGD 200k loaded | SGD 0.80M, about 0.62M | Allowance A10 |
+| **Total running cost** | | **5.04M** | |
 
-## 20. Pinned versions
+Rent is the largest running cost. In Singapore it is the highest in the region (Hong Kong USD 295,
+Tokyo USD 280 in the same index). A Johor, Malaysia site with a low-latency link to Singapore is
+worth a quote if R3 allows it.
 
-*Table 18. Pinned versions*
+### 12.3 Cost per GPU-hour and build or rent
 
-| Component | Version |
+| Item | Value |
 |---|---|
-| Slurm | 26.05 |
-| NVIDIA GPU Operator Helm chart | v26.7.3 |
-| NVIDIA Network Operator Helm chart | 26.10.1 |
-| Kueue Helm chart | 0.21.2 |
-| kube-prometheus-stack Helm chart | 96.7.0 |
-| B200 GPU driver (minimum for MIG) | R570, 570.133.20 |
-| Ethernet leaf OS | Cumulus Linux 5.x (release fixed at build) |
-| UFM Enterprise | 6.27 or later (REST API used by the PKey prolog) |
+| Depreciation, 4 years straight line (A12) | 4.82M per year |
+| Total cost per year (depreciation + running) | 9.85M |
+| Cost per GPU-hour at 50% utilisation | 9.07 |
+| Cost per GPU-hour at 70% utilisation (A11) | 6.48 |
+| Cost per GPU-hour at 85% utilisation | 5.34 |
+| Cloud B200 on demand, per GPU-hour (Sep 2026) | Modal 6.25, Lambda 6.69, RunPod 6.79, CoreWeave 8.60 |
+| Break-even against the cheapest on-demand price | about 73% sustained utilisation |
 
-## 21. Architecture decisions
+Cost of capital is not included; at any interest rate it raises the break-even.
 
-*Table 19. Architecture decision records*
+The build only beats renting if the organisation keeps the GPUs busy above about 75% for four
+years, or if R3 rules out a cloud provider. Committed-term cloud prices are lower than on-demand
+and are not published, so gate G0 needs two 3-year reserved quotes for 248 B200 GPUs in a
+Singapore region. If a reserved quote is below the own-build cost at the expected utilisation,
+renting is the recommendation.
 
-| ADR | Decision |
-|---|---|
-| [ADR-0001](adr/0001-dgx-b200-superpod-ra.md) | DGX B200 on the SuperPOD reference architecture |
-| [ADR-0002](adr/0002-fabrics.md) | InfiniBand for compute, Ethernet RoCE for storage |
-| [ADR-0003](adr/0003-spine-built-for-two-su.md) | Build the spine layer for two SUs on day 1 |
-| [ADR-0004](adr/0004-slurm-training-kubernetes-inference.md) | Slurm for training, Kubernetes for inference |
-| [ADR-0005](adr/0005-mig-mixed-strategy.md) | MIG mixed strategy on a dedicated pool |
-| [ADR-0006](adr/0006-rear-door-cooling.md) | Rear-door heat exchangers, four nodes per rack |
-| [ADR-0007](adr/0007-data-residency-and-dr.md) | Data residency and opt-in DR |
-| [ADR-0008](adr/0008-mlag-storage-leaf-pair.md) | MLAG leaf pair with dual-homed servers for storage and in-band |
+## 13. Rollout, phases and gates
 
-## 22. Requirements traceability
+![Figure 5. Phases and gates](hld/figures/hld3-04-phases.svg)
 
-*Table 20. Requirements to design, artefact and test*
+*Figure 5. Each phase starts only when the gate before it passes*
 
-| Req | Met by (section) | Artefact | Acceptance test |
-|---|---|---|---|
-| F1 | 6, 7.1, 9.1 | `config/sites.yaml`, sizing report | T-PERF-02 NCCL full pod, T-PERF-04 MFU smoke run |
-| F2 | 10, 12.1 | `slurm/jobs/llm-pretrain.sbatch` | T-STO-03 checkpoint write and restore, T-FAIL-03 node loss resume |
-| F3 | 6, 7.2, 12.2 | `kubernetes/inference/llm-deployment.yaml` | T-PERF-05 serving load test |
-| F4 | 13 | `kubernetes/gpu-operator/mig-parted-config.yaml` | T-K8S-03 MIG layout apply |
-| F5 | 12.2 | `kubernetes/kueue/flavors-and-queues.yaml` | T-K8S-04 quota and borrowing |
-| F6 | 9.1, 15 | `slurm/ctld.d/ib-pkey.sh`, `slurm/ib-pkeys.csv` | T-SEC-01 PKey isolation |
-| N1 | 9.2, 12.2 | Anti-affinity, N+1 nodes | T-FAIL-04 inference node loss |
-| N2 | 12.1 | Requeue and resume | T-FAIL-03 |
-| N3 | 12.1, 17 | Prolog and epilog drains, RMA runbook | T-OPS-02 drain timing |
-| N4 | 16 | Gateway residency label, registry replication policy | T-SEC-04 residency check |
-| N5 | 9.3, 15 | OOB design, PKeys, MIG, network policies | T-SEC-01 to T-SEC-03 |
-| N6 | 14 | `kubernetes/monitoring/` | T-OPS-01 alert to runbook |
-| N7 | 17, 20 | CI workflow, pinned versions | T-OPS-03 CI gate |
-| N8 | 9.2, 11.2 | MLAG pair, A and B feeds, 8 spines | T-FAIL-01 leaf loss, T-FAC-02 feed pull, T-FAIL-02 spine loss |
+| Phase | Work | Depends on |
+|---|---|---|
+| G0, investment decision | Cost model with vendor quotes, reserved cloud quotes, colocation contract for 19 racks at 30 kW and 490 kW IT | Quotes for A1, A2, A7, A8 |
+| Phase 0, pilot | Hall ready for 19 racks. Build N1, N2 and M1 in full. 4 DGX in A01 and A02. 1 storage appliance. BCM, UFM, Slurm on the pilot nodes | G0. Network and storage lead times |
+| G1 | Racks A01 and A02 hold 28.6 kW with inlet in range. Pilot benchmarks recorded. A3 to A6 replaced with measured values | Phase 0 |
+| Phase 1, full unit | 27 more DGX in 14 racks. Second storage appliance. Full fabric burn-in. Slurm and Kubernetes partitions live | G1. DGX delivery |
+| G2 | Acceptance in section 14 passed. Runbooks and on-call in place. Security review closed | Phase 1 |
+| Phase 2, service | Training and inference partitions in service. Capacity review at 6 months | G2 |
 
-## 23. Glossary
+The full network is built in Phase 0 so that Phase 1 adds compute without touching the fabric.
+Phase 1 DGX are ordered at G0 to hold the delivery slot, and racked only after G1. Durations come
+from vendor lead times at order and are tracked in the build plan.
 
-*Table 21. Glossary*
+## 14. Acceptance criteria
 
-| Term | Meaning |
-|---|---|
-| BCM | NVIDIA Base Command Manager, cluster provisioning and management |
-| DCGM | NVIDIA Data Center GPU Manager, GPU health and telemetry |
-| HGX | NVIDIA GPU baseboard used in OEM servers |
-| MFU | Model FLOPs utilisation, the share of peak GPU throughput a training job achieves |
-| MIG | Multi-Instance GPU, hardware partitioning of one GPU |
-| MLAG | Multi-chassis link aggregation: one server bond spread across two switches |
-| NCCL | NVIDIA Collective Communications Library |
-| PKey | InfiniBand partition key, the IB equivalent of a VLAN |
-| RDHx | Rear-door heat exchanger |
-| SU | Scalable unit, 31 DGX nodes with their 8 leaf switches |
-| UFM | NVIDIA Unified Fabric Manager, the IB subnet manager and telemetry service |
-| VRR | Virtual router redundancy, an anycast default gateway shared by both leaves |
+| Gate | Test | Pass mark |
+|---|---|---|
+| G1 | Full load on 4 DGX for 24 hours | Rack power at or below 28.6 kW, inlet inside the colocation SLA, no thermal throttling |
+| G1 | NCCL all-reduce, 4 nodes, all 8 rails | Bus bandwidth recorded as the baseline for G2 |
+| G1 | Storage, 1 appliance, IOR read and write | Recorded and checked against the vendor commitment, pro rata |
+| G1 | 70B FP8 training step on 4 nodes | MFU measured; A4 updated |
+| G2 | Burn-in of all 31 DGX, 72 hours | No hardware faults open |
+| G2 | NCCL all-reduce, 31 nodes | At least 90% of the G1 per-node baseline |
+| G2 | Storage, 2 appliances, IOR | 125 GB/s read and 62 GB/s write or better |
+| G2 | 70B checkpoint write | Under 20 s (R6) |
+| G2 | Failover | UFM standby takes over; one PDU feed off with no node down; one SN5600 off with no loss of access |
+
+## 15. Risks
+
+| ID | Risk | Impact | Mitigation | Owner |
+|---|---|---|---|---|
+| K1 | Hall cannot cool 30 kW per rack by air | Racks run hot or cannot be filled | Confirm at G0 in the contract. Fallback rear-door heat exchangers or 1 DGX per rack | Facilities lead |
+| K2 | GPU utilisation stays below 75% | Own build costs more than renting | Reserved cloud quotes at G0. Commit workloads before purchase | Finance and platform lead |
+| K3 | DGX delivery late | Phase 1 slips | Order Phase 1 at G0. Pilot proves the rest meanwhile | Procurement |
+| K4 | Storage write below 62 GB/s | Checkpoints slow training | Write figure in the storage contract with a remedy | Storage vendor |
+| K5 | Optics short or wrong type | Fabric not complete | Order transceivers and fibre with the switches, plus 5% spares | Network lead |
+| K6 | Power tariff changes each quarter | Running cost moves | SP tariff is revised quarterly. Model plus or minus 20%. Fix rate in the colocation contract where possible | Finance |
+| K7 | Demand for strict tenant isolation | RA does not support multitenancy | Separate cluster or a dedicated partition with its own fabric partition key, decided case by case | Platform lead |
+| K8 | FP8 training not stable for a model | R1 missed at BF16 | Test FP8 in the pilot. Fall back to all 31 DGX for that run | ML platform lead |
+
+## 16. Assumptions register
+
+Each assumption is replaced by a measured or quoted value before the gate shown.
+
+| ID | Assumption | Value used | Replaced by | Gate |
+|---|---|---|---|---|
+| A1 | Colocation provides 30 kW per rack air cooling, 490 kW IT, contained hot aisle, floor loading for 2 DGX per rack | As stated | Colocation contract | G0 |
+| A2 | Colocation rent excludes metered energy | Rent and energy counted separately | Colocation quote | G0 |
+| A3 | Average IT draw during training | 75% of maximum | Pilot metering | G1 |
+| A4 | Model FLOPs utilisation, 70B dense, FP8 | 35% | Pilot training run | G1 |
+| A5 | Two appliances meet 125 GB/s read and 62 GB/s write | Met | Pilot IOR and vendor contract | G1 |
+| A6 | PUE | 1.3, in line with Singapore's green data centre target | Colocation meter in the pilot | G1 |
+| A7 | Support and software per year | 6% of hardware | NVIDIA and vendor quotes | G0 |
+| A8 | Network, storage, server, rack and installation prices; UFM, server and storage power | Allowances in section 12.1 and section 6 | Vendor quotes | G0 |
+| A9 | Uplinks to the site network | 2 x 400G per SN5600 | Network design with the site team | LLD |
+| A10 | Operations team | 4 FTE at SGD 200k loaded | HR plan | G0 |
+| A11 | Sustained GPU utilisation | 70% | Committed workload plan | G0 |
+| A12 | Depreciation period | 4 years | Finance policy | G0 |
+| A13 | Exchange rate | 1 USD = 1.29 SGD | Rate on the purchase date | G0 |
+
+## 17. Open items for the LLD
+
+1. Rack U positions for the storage appliances and management servers, from the vendor models.
+2. Fibre lengths per run from the hall drawing.
+3. In-band breakout plan and transceiver count on the SN5600.
+4. IP plan, VLANs and InfiniBand partition keys.
+5. BCM node categories for the training and inference partitions.
+6. Slurm topology file matched to the rails, and Kueue quotas per team.
+7. Spares list.
+8. Monitoring and alert thresholds from the G1 baseline.
+
+## 18. Sources
+
+| Topic | Source | Used for |
+|---|---|---|
+| Cluster layout | NVIDIA DGX SuperPOD B200 reference architecture, docs.nvidia.com (updated Sep 2026): components, network fabrics (Table 4), storage architecture (Table 6), bill of materials (Table 7) | SU size, switch and cable counts, part numbers, storage targets, rack model, multitenancy limit |
+| Compute node | NVIDIA DGX B200 user guide and product page | Power, size, weight, airflow, heat, ports, FP8 throughput |
+| QM9700 | networking-docs.nvidia.com/qm97x0hw/specifications | Power, ports |
+| SN5600 and SN5610 | networking-docs.nvidia.com/sn5000hw/specifications | Power, ports |
+| SN2201 | networking-docs.nvidia.com/sn2201hw/specifications | Power, ports |
+| Storage appliance | DDN AI400X3 announcement, dig.watch (Jul 2025) | Read throughput per appliance |
+| DGX price | Glamdring Research, B200 rental price by provider (Sep 2026) | DGX B200 price range, cloud B200 prices |
+| Colocation rent | TechInfraHub colocation pricing comparison (Sep 2026), citing the coloprice.com Q3 2026 index | Singapore wholesale USD 403 per kW per month, range 330 to 475 |
+| Power tariff | SP Group tariff information, Q4 2026 | 28.59 cents per kWh before GST |
+| Exchange rate | dollarfx.org, December 2026 | USD to SGD |
+| Checkpoint size | Rajbhandari et al., ZeRO, arXiv:1910.02054 | 14 bytes per parameter |
+| Training compute | Kaplan et al., arXiv:2001.08361 | 6 x parameters x tokens |

@@ -1,0 +1,67 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1100' height='520' viewBox='0 0 1100 520' role='img' aria-label='Power per rack at maximum load'>
+<title>Power per rack at maximum load</title>
+<rect width='1100' height='520' fill='#FFFFFF'/>
+<text x='30.0' y='38.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='21' font-weight='700' fill='#1B2A41' text-anchor='start'>Power per rack at maximum load</text>
+<text x='30.0' y='62.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='400' fill='#5B6B82' text-anchor='start'>Nameplate maximum, not typical draw. Sources in HLD section 6.</text>
+<path d='M80.0,430.0 L1040.0,430.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<text x='70.0' y='434.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='end'>0</text>
+<path d='M80.0,338.6 L1040.0,338.6' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<text x='70.0' y='342.6' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='end'>10</text>
+<path d='M80.0,247.1 L1040.0,247.1' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<text x='70.0' y='251.1' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='end'>20</text>
+<path d='M80.0,155.7 L1040.0,155.7' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<text x='70.0' y='159.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='400' fill='#5B6B82' text-anchor='end'>30</text>
+<text x='40.0' y='96.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='600' fill='#5B6B82' text-anchor='start'>kW</text>
+<path d='M80.0,155.7 L1040.0,155.7' fill='none' stroke='#B26B00' stroke-width='2' stroke-dasharray='6 4'/>
+<text x='1040.0' y='147.7' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#B26B00' text-anchor='end'>Facility requirement: 30 kW per rack</text>
+<path d='M100.0,430 L100.0,172.5 Q100.0,168.5 104.0,168.5 L134.0,168.5 Q138.0,168.5 138.0,172.5 L138.0,430 Z' fill='#4E8200'/>
+<text x='119.0' y='448.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#1B2A41' text-anchor='middle'>A01</text>
+<text x='119.0' y='162.5' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='600' fill='#1B2A41' text-anchor='middle'>28.6</text>
+<path d='M149.0,430 L149.0,172.5 Q149.0,168.5 153.0,168.5 L183.0,168.5 Q187.0,168.5 187.0,172.5 L187.0,430 Z' fill='#4E8200'/>
+<text x='168.0' y='448.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#1B2A41' text-anchor='middle'>A02</text>
+<path d='M198.0,430 L198.0,172.5 Q198.0,168.5 202.0,168.5 L232.0,168.5 Q236.0,168.5 236.0,172.5 L236.0,430 Z' fill='#4E8200'/>
+<text x='217.0' y='448.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#1B2A41' text-anchor='middle'>A03</text>
+<path d='M247.0,430 L247.0,172.5 Q247.0,168.5 251.0,168.5 L281.0,168.5 Q285.0,168.5 285.0,172.5 L285.0,430 Z' fill='#4E8200'/>
+<text x='266.0' y='448.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#1B2A41' text-anchor='middle'>A04</text>
+<path d='M296.0,430 L296.0,172.5 Q296.0,168.5 300.0,168.5 L330.0,168.5 Q334.0,168.5 334.0,172.5 L334.0,430 Z' fill='#4E8200'/>
+<text x='315.0' y='448.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#1B2A41' text-anchor='middle'>A05</text>
+<path d='M345.0,430 L345.0,172.5 Q345.0,168.5 349.0,168.5 L379.0,168.5 Q383.0,168.5 383.0,172.5 L383.0,430 Z' fill='#4E8200'/>
+<text x='364.0' y='448.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#1B2A41' text-anchor='middle'>A06</text>
+<path d='M394.0,430 L394.0,172.5 Q394.0,168.5 398.0,168.5 L428.0,168.5 Q432.0,168.5 432.0,172.5 L432.0,430 Z' fill='#4E8200'/>
+<text x='413.0' y='448.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#1B2A41' text-anchor='middle'>A07</text>
+<path d='M443.0,430 L443.0,172.5 Q443.0,168.5 447.0,168.5 L477.0,168.5 Q481.0,168.5 481.0,172.5 L481.0,430 Z' fill='#4E8200'/>
+<text x='462.0' y='448.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#1B2A41' text-anchor='middle'>A08</text>
+<path d='M492.0,430 L492.0,172.5 Q492.0,168.5 496.0,168.5 L526.0,168.5 Q530.0,168.5 530.0,172.5 L530.0,430 Z' fill='#4E8200'/>
+<text x='511.0' y='448.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#1B2A41' text-anchor='middle'>B01</text>
+<path d='M541.0,430 L541.0,172.5 Q541.0,168.5 545.0,168.5 L575.0,168.5 Q579.0,168.5 579.0,172.5 L579.0,430 Z' fill='#4E8200'/>
+<text x='560.0' y='448.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#1B2A41' text-anchor='middle'>B02</text>
+<path d='M590.0,430 L590.0,172.5 Q590.0,168.5 594.0,168.5 L624.0,168.5 Q628.0,168.5 628.0,172.5 L628.0,430 Z' fill='#4E8200'/>
+<text x='609.0' y='448.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#1B2A41' text-anchor='middle'>B03</text>
+<path d='M639.0,430 L639.0,172.5 Q639.0,168.5 643.0,168.5 L673.0,168.5 Q677.0,168.5 677.0,172.5 L677.0,430 Z' fill='#4E8200'/>
+<text x='658.0' y='448.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#1B2A41' text-anchor='middle'>B04</text>
+<path d='M688.0,430 L688.0,172.5 Q688.0,168.5 692.0,168.5 L722.0,168.5 Q726.0,168.5 726.0,172.5 L726.0,430 Z' fill='#4E8200'/>
+<text x='707.0' y='448.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#1B2A41' text-anchor='middle'>B05</text>
+<path d='M737.0,430 L737.0,172.5 Q737.0,168.5 741.0,168.5 L771.0,168.5 Q775.0,168.5 775.0,172.5 L775.0,430 Z' fill='#4E8200'/>
+<text x='756.0' y='448.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#1B2A41' text-anchor='middle'>B06</text>
+<path d='M786.0,430 L786.0,172.5 Q786.0,168.5 790.0,168.5 L820.0,168.5 Q824.0,168.5 824.0,172.5 L824.0,430 Z' fill='#4E8200'/>
+<text x='805.0' y='448.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#1B2A41' text-anchor='middle'>B07</text>
+<path d='M835.0,430 L835.0,303.3 Q835.0,299.3 839.0,299.3 L869.0,299.3 Q873.0,299.3 873.0,303.3 L873.0,430 Z' fill='#4E8200'/>
+<text x='854.0' y='448.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#1B2A41' text-anchor='middle'>B08</text>
+<text x='854.0' y='293.3' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='600' fill='#1B2A41' text-anchor='middle'>14.3</text>
+<path d='M884.0,430 L884.0,306.4 Q884.0,302.4 888.0,302.4 L918.0,302.4 Q922.0,302.4 922.0,306.4 L922.0,430 Z' fill='#2D6DB5'/>
+<text x='903.0' y='448.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#1B2A41' text-anchor='middle'>N1</text>
+<text x='903.0' y='296.4' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='600' fill='#1B2A41' text-anchor='middle'>14.0</text>
+<path d='M933.0,430 L933.0,251.0 Q933.0,247.0 937.0,247.0 L967.0,247.0 Q971.0,247.0 971.0,251.0 L971.0,430 Z' fill='#2D6DB5'/>
+<text x='952.0' y='448.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#1B2A41' text-anchor='middle'>N2</text>
+<text x='952.0' y='241.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='600' fill='#1B2A41' text-anchor='middle'>20.0</text>
+<path d='M982.0,430 L982.0,332.5 Q982.0,328.5 986.0,328.5 L1016.0,328.5 Q1020.0,328.5 1020.0,332.5 L1020.0,430 Z' fill='#7A4FB3'/>
+<text x='1001.0' y='448.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' fill='#1B2A41' text-anchor='middle'>M1</text>
+<text x='1001.0' y='322.5' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='11.5' font-weight='600' fill='#1B2A41' text-anchor='middle'>11.1</text>
+<rect x='80.0' y='470.0' width='14.0' height='14.0' rx='2' fill='#4E8200' stroke='#4E8200' stroke-width='1'/>
+<text x='102.0' y='482.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>Compute</text>
+<rect x='280.0' y='470.0' width='14.0' height='14.0' rx='2' fill='#2D6DB5' stroke='#2D6DB5' stroke-width='1'/>
+<text x='302.0' y='482.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>Network</text>
+<rect x='480.0' y='470.0' width='14.0' height='14.0' rx='2' fill='#7A4FB3' stroke='#7A4FB3' stroke-width='1'/>
+<text x='502.0' y='482.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>Management and storage</text>
+<text x='30.0' y='508.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='start'>Total IT load at maximum: 488 kW. M1 includes vendor allowances that the storage and server quotes replace.</text>
+</svg>

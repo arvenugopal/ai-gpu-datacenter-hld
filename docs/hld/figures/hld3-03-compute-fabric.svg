@@ -1,0 +1,128 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1100' height='600' viewBox='0 0 1100 600' role='img' aria-label='Compute fabric, rail-optimised fat tree'>
+<title>Compute fabric, rail-optimised fat tree</title>
+<rect width='1100' height='600' fill='#FFFFFF'/>
+<text x='30.0' y='38.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='21' font-weight='700' fill='#1B2A41' text-anchor='start'>Compute fabric, rail-optimised fat tree</text>
+<text x='30.0' y='62.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='400' fill='#5B6B82' text-anchor='start'>NVIDIA DGX SuperPOD B200 reference architecture, one scalable unit</text>
+<rect x='240.0' y='95.0' width='120.0' height='40.0' rx='4' fill='#DCE8F7' stroke='#2D6DB5' stroke-width='1'/>
+<text x='300.0' y='120.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#1B2A41' text-anchor='middle'>Spine S1</text>
+<rect x='410.0' y='95.0' width='120.0' height='40.0' rx='4' fill='#DCE8F7' stroke='#2D6DB5' stroke-width='1'/>
+<text x='470.0' y='120.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#1B2A41' text-anchor='middle'>Spine S2</text>
+<rect x='580.0' y='95.0' width='120.0' height='40.0' rx='4' fill='#DCE8F7' stroke='#2D6DB5' stroke-width='1'/>
+<text x='640.0' y='120.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#1B2A41' text-anchor='middle'>Spine S3</text>
+<rect x='750.0' y='95.0' width='120.0' height='40.0' rx='4' fill='#DCE8F7' stroke='#2D6DB5' stroke-width='1'/>
+<text x='810.0' y='120.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#1B2A41' text-anchor='middle'>Spine S4</text>
+<path d='M110.0,245.0 L300.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<path d='M110.0,245.0 L470.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<path d='M110.0,245.0 L640.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<path d='M110.0,245.0 L810.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<rect x='58.0' y='245.0' width='104.0' height='40.0' rx='4' fill='#DCE8F7' stroke='#2D6DB5' stroke-width='2'/>
+<text x='110.0' y='270.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#1B2A41' text-anchor='middle'>Leaf L1</text>
+<path d='M235.0,245.0 L300.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<path d='M235.0,245.0 L470.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<path d='M235.0,245.0 L640.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<path d='M235.0,245.0 L810.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<rect x='183.0' y='245.0' width='104.0' height='40.0' rx='4' fill='#DCE8F7' stroke='#4E8200' stroke-width='2'/>
+<text x='235.0' y='270.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#1B2A41' text-anchor='middle'>Leaf L2</text>
+<path d='M360.0,245.0 L300.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<path d='M360.0,245.0 L470.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<path d='M360.0,245.0 L640.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<path d='M360.0,245.0 L810.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<rect x='308.0' y='245.0' width='104.0' height='40.0' rx='4' fill='#DCE8F7' stroke='#B26B00' stroke-width='2'/>
+<text x='360.0' y='270.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#1B2A41' text-anchor='middle'>Leaf L3</text>
+<path d='M485.0,245.0 L300.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<path d='M485.0,245.0 L470.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<path d='M485.0,245.0 L640.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<path d='M485.0,245.0 L810.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<rect x='433.0' y='245.0' width='104.0' height='40.0' rx='4' fill='#DCE8F7' stroke='#7A4FB3' stroke-width='2'/>
+<text x='485.0' y='270.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#1B2A41' text-anchor='middle'>Leaf L4</text>
+<path d='M610.0,245.0 L300.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<path d='M610.0,245.0 L470.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<path d='M610.0,245.0 L640.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<path d='M610.0,245.0 L810.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<rect x='558.0' y='245.0' width='104.0' height='40.0' rx='4' fill='#DCE8F7' stroke='#A2402E' stroke-width='2'/>
+<text x='610.0' y='270.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#1B2A41' text-anchor='middle'>Leaf L5</text>
+<path d='M735.0,245.0 L300.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<path d='M735.0,245.0 L470.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<path d='M735.0,245.0 L640.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<path d='M735.0,245.0 L810.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<rect x='683.0' y='245.0' width='104.0' height='40.0' rx='4' fill='#DCE8F7' stroke='#1F8A8A' stroke-width='2'/>
+<text x='735.0' y='270.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#1B2A41' text-anchor='middle'>Leaf L6</text>
+<path d='M860.0,245.0 L300.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<path d='M860.0,245.0 L470.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<path d='M860.0,245.0 L640.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<path d='M860.0,245.0 L810.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<rect x='808.0' y='245.0' width='104.0' height='40.0' rx='4' fill='#DCE8F7' stroke='#5B6B82' stroke-width='2'/>
+<text x='860.0' y='270.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#1B2A41' text-anchor='middle'>Leaf L7</text>
+<path d='M985.0,245.0 L300.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<path d='M985.0,245.0 L470.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<path d='M985.0,245.0 L640.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<path d='M985.0,245.0 L810.0,135.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<rect x='933.0' y='245.0' width='104.0' height='40.0' rx='4' fill='#DCE8F7' stroke='#C2185B' stroke-width='2'/>
+<text x='985.0' y='270.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#1B2A41' text-anchor='middle'>Leaf L8</text>
+<rect x='270.0' y='174.0' width='560.0' height='24.0' rx='4' fill='#FFFFFF' stroke='#FFFFFF' stroke-width='0'/>
+<text x='550.0' y='190.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='600' fill='#1B2A41' text-anchor='middle'>Each leaf: 32 ports down, 32 up (8 to each spine). Non-blocking.</text>
+<rect x='65.0' y='410.0' width='110.0' height='42.0' rx='4' fill='#E8F1DA' stroke='#9AA7BA' stroke-width='1'/>
+<text x='120.0' y='436.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#1B2A41' text-anchor='middle'>DGX 1</text>
+<path d='M78.0,410.0 L68.0,285.0' fill='none' stroke='#2D6DB5' stroke-width='1.1'/>
+<path d='M90.0,410.0 L193.0,285.0' fill='none' stroke='#4E8200' stroke-width='1.1'/>
+<path d='M102.0,410.0 L318.0,285.0' fill='none' stroke='#B26B00' stroke-width='1.1'/>
+<path d='M114.0,410.0 L443.0,285.0' fill='none' stroke='#7A4FB3' stroke-width='1.1'/>
+<path d='M126.0,410.0 L568.0,285.0' fill='none' stroke='#A2402E' stroke-width='1.1'/>
+<path d='M138.0,410.0 L693.0,285.0' fill='none' stroke='#1F8A8A' stroke-width='1.1'/>
+<path d='M150.0,410.0 L818.0,285.0' fill='none' stroke='#5B6B82' stroke-width='1.1'/>
+<path d='M162.0,410.0 L943.0,285.0' fill='none' stroke='#C2185B' stroke-width='1.1'/>
+<rect x='205.0' y='410.0' width='110.0' height='42.0' rx='4' fill='#E8F1DA' stroke='#9AA7BA' stroke-width='1'/>
+<text x='260.0' y='436.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#1B2A41' text-anchor='middle'>DGX 2</text>
+<path d='M218.0,410.0 L82.0,285.0' fill='none' stroke='#2D6DB5' stroke-width='1.1'/>
+<path d='M230.0,410.0 L207.0,285.0' fill='none' stroke='#4E8200' stroke-width='1.1'/>
+<path d='M242.0,410.0 L332.0,285.0' fill='none' stroke='#B26B00' stroke-width='1.1'/>
+<path d='M254.0,410.0 L457.0,285.0' fill='none' stroke='#7A4FB3' stroke-width='1.1'/>
+<path d='M266.0,410.0 L582.0,285.0' fill='none' stroke='#A2402E' stroke-width='1.1'/>
+<path d='M278.0,410.0 L707.0,285.0' fill='none' stroke='#1F8A8A' stroke-width='1.1'/>
+<path d='M290.0,410.0 L832.0,285.0' fill='none' stroke='#5B6B82' stroke-width='1.1'/>
+<path d='M302.0,410.0 L957.0,285.0' fill='none' stroke='#C2185B' stroke-width='1.1'/>
+<rect x='345.0' y='410.0' width='110.0' height='42.0' rx='4' fill='#E8F1DA' stroke='#9AA7BA' stroke-width='1'/>
+<text x='400.0' y='436.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#1B2A41' text-anchor='middle'>DGX 3</text>
+<path d='M358.0,410.0 L96.0,285.0' fill='none' stroke='#2D6DB5' stroke-width='1.1'/>
+<path d='M370.0,410.0 L221.0,285.0' fill='none' stroke='#4E8200' stroke-width='1.1'/>
+<path d='M382.0,410.0 L346.0,285.0' fill='none' stroke='#B26B00' stroke-width='1.1'/>
+<path d='M394.0,410.0 L471.0,285.0' fill='none' stroke='#7A4FB3' stroke-width='1.1'/>
+<path d='M406.0,410.0 L596.0,285.0' fill='none' stroke='#A2402E' stroke-width='1.1'/>
+<path d='M418.0,410.0 L721.0,285.0' fill='none' stroke='#1F8A8A' stroke-width='1.1'/>
+<path d='M430.0,410.0 L846.0,285.0' fill='none' stroke='#5B6B82' stroke-width='1.1'/>
+<path d='M442.0,410.0 L971.0,285.0' fill='none' stroke='#C2185B' stroke-width='1.1'/>
+<text x='540.0' y='435.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='22' font-weight='700' fill='#5B6B82' text-anchor='middle'>...</text>
+<rect x='625.0' y='410.0' width='110.0' height='42.0' rx='4' fill='#E8F1DA' stroke='#9AA7BA' stroke-width='1'/>
+<text x='680.0' y='436.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#1B2A41' text-anchor='middle'>DGX 30</text>
+<path d='M638.0,410.0 L124.0,285.0' fill='none' stroke='#2D6DB5' stroke-width='1.1'/>
+<path d='M650.0,410.0 L249.0,285.0' fill='none' stroke='#4E8200' stroke-width='1.1'/>
+<path d='M662.0,410.0 L374.0,285.0' fill='none' stroke='#B26B00' stroke-width='1.1'/>
+<path d='M674.0,410.0 L499.0,285.0' fill='none' stroke='#7A4FB3' stroke-width='1.1'/>
+<path d='M686.0,410.0 L624.0,285.0' fill='none' stroke='#A2402E' stroke-width='1.1'/>
+<path d='M698.0,410.0 L749.0,285.0' fill='none' stroke='#1F8A8A' stroke-width='1.1'/>
+<path d='M710.0,410.0 L874.0,285.0' fill='none' stroke='#5B6B82' stroke-width='1.1'/>
+<path d='M722.0,410.0 L999.0,285.0' fill='none' stroke='#C2185B' stroke-width='1.1'/>
+<rect x='765.0' y='410.0' width='110.0' height='42.0' rx='4' fill='#E8F1DA' stroke='#9AA7BA' stroke-width='1'/>
+<text x='820.0' y='436.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#1B2A41' text-anchor='middle'>DGX 31</text>
+<path d='M778.0,410.0 L138.0,285.0' fill='none' stroke='#2D6DB5' stroke-width='1.1'/>
+<path d='M790.0,410.0 L263.0,285.0' fill='none' stroke='#4E8200' stroke-width='1.1'/>
+<path d='M802.0,410.0 L388.0,285.0' fill='none' stroke='#B26B00' stroke-width='1.1'/>
+<path d='M814.0,410.0 L513.0,285.0' fill='none' stroke='#7A4FB3' stroke-width='1.1'/>
+<path d='M826.0,410.0 L638.0,285.0' fill='none' stroke='#A2402E' stroke-width='1.1'/>
+<path d='M838.0,410.0 L763.0,285.0' fill='none' stroke='#1F8A8A' stroke-width='1.1'/>
+<path d='M850.0,410.0 L888.0,285.0' fill='none' stroke='#5B6B82' stroke-width='1.1'/>
+<path d='M862.0,410.0 L1013.0,285.0' fill='none' stroke='#C2185B' stroke-width='1.1'/>
+<rect x='905.0' y='410.0' width='110.0' height='42.0' rx='4' fill='#EDE7F6' stroke='#9AA7BA' stroke-width='1'/>
+<text x='960.0' y='436.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='700' fill='#1B2A41' text-anchor='middle'>UFM x2</text>
+<path d='M960.0,410.0 L150.0,285.0' fill='none' stroke='#5B6B82' stroke-width='1' stroke-dasharray='4 3'/>
+<path d='M960.0,410.0 L275.0,285.0' fill='none' stroke='#5B6B82' stroke-width='1' stroke-dasharray='4 3'/>
+<path d='M960.0,410.0 L400.0,285.0' fill='none' stroke='#5B6B82' stroke-width='1' stroke-dasharray='4 3'/>
+<path d='M960.0,410.0 L525.0,285.0' fill='none' stroke='#5B6B82' stroke-width='1' stroke-dasharray='4 3'/>
+<text x='30.0' y='495.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>Rail k of every DGX (GPU k and its ConnectX-7 port) lands on leaf Lk. Traffic between GPUs on the same rail crosses one switch.</text>
+<text x='30.0' y='525.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='700' fill='#1B2A41' text-anchor='start'>Compute nodes</text>
+<text x='190.0' y='525.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>31 DGX B200, 248 GPUs, 8 x NDR 400 Gb/s each</text>
+<text x='30.0' y='547.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='700' fill='#1B2A41' text-anchor='start'>Switches</text>
+<text x='190.0' y='547.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>8 leaf + 4 spine QM9700 (64 x NDR 400 Gb/s each)</text>
+<text x='30.0' y='569.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='700' fill='#1B2A41' text-anchor='start'>Links</text>
+<text x='190.0' y='569.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12.5' font-weight='400' fill='#1B2A41' text-anchor='start'>252 node and UFM links, 256 leaf to spine links</text>
+</svg>

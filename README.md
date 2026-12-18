@@ -18,7 +18,7 @@ placeholders.
 |---|---|---|
 | [00 Design pack index](docs/00-design-pack.md) | Document register, figure list, artefact register | |
 | [01 Business case and requirements](docs/01-business-case-and-requirements.md) | Need, scope, RACI, requirements, cost model, payback, delivery plan | [PDF](docs/pack/01-business-case-and-requirements.pdf) |
-| [02 High-level design](docs/HLD.md) | 23 sections, 13 figures: sizing, compute, fabrics, storage, power, scheduling, MIG, security, DR, traceability | [PDF](docs/pack/02-hld.pdf) |
+| [02 High-level design](docs/HLD.md) | v3.0: one DGX B200 SU in Singapore. BOM with part numbers, racks, power, fabrics, storage, cost per GPU-hour, phases, acceptance, risks | [PDF](docs/pack/02-hld.pdf) |
 | [03 Low-level design](docs/LLD.md) | Racks, U positions, IB port rules, cable plan, IP and VLAN plan, MLAG, NVUE, storage, Slurm, Kubernetes, power and cooling, BOM | [PDF](docs/pack/03-lld.pdf) |
 | [04 Build and cutover](docs/04-build-and-cutover.md) | 12 work packages, schedule, staging lab, cable validation, bring-up, tenant cutover, rollback | [PDF](docs/pack/04-build-and-cutover.pdf) |
 | [05 Test and acceptance](docs/05-test-and-acceptance.md) | 30 tests in 7 gates with pass marks and requirement coverage | [PDF](docs/pack/05-test-and-acceptance.pdf) |

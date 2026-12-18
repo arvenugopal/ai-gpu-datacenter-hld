@@ -14,6 +14,12 @@ Public documents read for this design (December 2026). Facts taken from them are
 | Quotas | Kueue documentation (kueue.sigs.k8s.io) | ClusterQueue, ResourceFlavor, cohorts, current chart 0.21.2 |
 | Monitoring | kube-prometheus-stack on Artifact Hub | Current chart 96.7.0 |
 | Slurm topology | Slurm topology guide (slurm.schedmd.com) | topology/tree, topology/block and the ring plugin in 26.05 |
+| Switch power and ports | QM9700, SN5000 and SN2201 hardware specifications (networking-docs.nvidia.com) | Rack power budget in HLD v3.0 section 6 |
+| Storage appliance | DDN AI400X3 announcement (dig.watch, Jul 2025) | Read throughput per appliance |
+| DGX and cloud prices | Glamdring Research, B200 rental price by provider (Sep 2026) | DGX B200 price range, cloud B200 on-demand prices |
+| Colocation rent | TechInfraHub colocation pricing comparison (Sep 2026), citing the coloprice.com Q3 2026 index | Singapore wholesale rent per kW per month |
+| Power tariff | SP Group tariff information, Q4 2026 (spgroup.com.sg) | Energy cost per kWh |
+| Exchange rate | dollarfx.org (Dec 2026) | USD to SGD |
 
 Training compute uses the common estimate of 6 FLOPs per parameter per token for dense
 transformers. Checkpoint size uses the standard mixed-precision layout of 14 bytes per parameter.
