@@ -1,0 +1,131 @@
+# Software bill of materials for the SU1 platform, driver to served model (KSA-DES-007).
+# One file decides every version on every node and in every image. `aidc stack-check` reads it
+# and fails CI when a rule in KSA-DES-007 section 5 is broken. Change a version here first, then
+# the image build, Helm values and manifests that carry it.
+#
+# Versions are what NVIDIA published on the "as_of" date. At Phase 0 the platform lead refreshes
+# every "current" entry to the newest release on the same line and records the date (KSA-DES-007 9.1).
+
+release: "27.1"            # stack release name, YY.Q of the quarter it enters service
+as_of: "2026-12-19"
+
+planning:                  # assumption A-S1 (KSA-DES-007 section 13); replace with the build plan dates
+  service_start: "2027-09"
+  asset_end: "2031-09"     # HLD A12: 4-year straight-line depreciation
+  min_branch_support_after_service_months: 24
+
+driver:
+  branch: R620
+  version: "620.70.10"
+  designation: LTSB
+  end_of_life: "2029-09"
+  max_cuda: "13.5"         # CUDA 13.5 new features need R620 (CUDA 13.5 Update 1 release notes)
+  source: https://docs.nvidia.com/datacenter/tesla/drivers/latest/supported-drivers-and-cuda-toolkit-versions.html
+  fallback:
+    branch: R580
+    version: "580.196.11"
+    designation: LTSB
+    end_of_life: "2028-06"
+    max_cuda: "13.0"
+
+# Driver branches known to be out of support. stack-check fails if any file pins one.
+branches_out_of_support:
+  - branch: R570
+    source: https://docs.nvidia.com/dgx/dgx-os-7-user-guide/release_notes.html
+  - branch: R535
+    source: https://docs.nvidia.com/ai-enterprise/lifecycle/latest/eol-notices.html
+
+node_image:                # delivered by BCM software image, one per release (KSA-DES-007 7.1)
+  name: dgxos7-b200-r620-27.1
+  components:
+    - {name: DGX OS, version: "7 (Ubuntu 24.04)", source: https://docs.nvidia.com/dgx/dgx-os-7-user-guide/release_notes.html}
+    - {name: GPU driver and Fabric Manager, version: "620.70.10", source: https://docs.nvidia.com/dgx/dgx-os-7-user-guide/release_notes.html}
+    - {name: DOCA OFED (host), version: "3.6.1-016000", source: https://docs.nvidia.com/dgx/dgx-os-7-user-guide/release_notes.html}
+    - {name: NVIDIA Container Toolkit, version: "1.20.2", source: https://docs.nvidia.com/dgx/dgx-os-7-user-guide/release_notes.html}
+    - {name: DCGM, version: "4.7.0", source: https://github.com/NVIDIA/dcgm-exporter/releases/tag/4.9.0}
+    - {name: GDRCopy, version: "2.7", source: https://docs.nvidia.com/dgx/dgx-os-7-user-guide/release_notes.html}
+    - {name: enroot and pyxis, version: current at Phase 0, source: docs/HLD.md}
+    - {name: Slurm client, version: "26.05", source: docs/HLD.md}
+  firmware: {name: DGX B200 firmware, version: "26.03.1", source: https://docs.nvidia.com/dgx/dgx-os-7-user-guide/release_notes.html}
+
+dcgm:
+  host_version: "4.7.0"
+  exporter_version: "4.9.0"
+  exporter_tested_with: ["4.7.0", "4.7.1"]
+  note: DGX OS ships DCGM 4.8.0; the image holds 4.7.0 so host engine and exporter match
+
+kubernetes:                # inference partition, versions from NVIDIA AI Enterprise Infra 9.1
+  ai_enterprise_infra: "9.1"
+  charts:
+    gpu_operator: "v26.7.3"
+    network_operator: "26.10.0"
+    nim_operator: "3.1.4"
+    kueue: "0.21.2"
+    kube_prometheus_stack: "96.7.0"
+  source: https://docs.nvidia.com/ai-enterprise/release-9/latest/overview/release-notes-9/9.1.html
+
+containers:                # NGC images, mirrored to registry.ai.internal and pinned by digest
+  - name: pytorch
+    image: nvcr.io/nvidia/pytorch
+    tag: "26.11-py3"
+    cuda: "13.5"
+    use: base image for team code and data preparation
+    parts: {cudnn: "9.28.0.42", nccl: "2.32.6", tensorrt: "11.5.0.61", transformer_engine: "2.21"}
+    source: https://docs.nvidia.com/deeplearning/frameworks/pytorch-release-notes/rel-26-11.html
+  - name: nemo
+    image: nvcr.io/nvidia/nemo
+    tag: "26.06"
+    cuda: "13.2"
+    use: pre-training and fine-tuning (D11)
+    parts: {megatron_core: "0.18.0", transformer_engine: "2.16", pytorch: "2.12.0a0"}
+    source: https://docs.nvidia.com/nemo/megatron-bridge/latest/releases/software-versions.html
+  - name: vllm-model-free-nim
+    image: nvcr.io/nim/nvidia/vllm-model-free-nim
+    tag: "2.1.7"
+    cuda: null           # not published per image; NIM checks the driver at start
+    use: base model and fine-tuned models (decision S8)
+    parts: {vllm: "0.33.0"}
+    source: https://docs.nvidia.com/nim/large-language-models/about-nim-llm/release-notes
+  - name: content-safety-nim
+    image: nvcr.io/nim/nvidia/llama-3.1-nemoguard-8b-content-safety
+    tag: "1.10.1"
+    cuda: null           # not published per image; NIM checks the driver at start
+    use: guardrails input and output check (App LLD 5.7)
+    source: docs/APP-LLD.md
+  - name: jailbreak-detect-nim
+    image: nvcr.io/nim/nvidia/nemoguard-jailbreak-detect
+    tag: "1.10.1"
+    cuda: null           # not published per image; NIM checks the driver at start
+    use: guardrails jailbreak check (App LLD 5.7)
+    source: docs/APP-LLD.md
+
+phase2:                    # not installed at build; adopted when a KSA-DES-007 S9 trigger fires
+  dynamo:
+    version: "1.7.1"
+    released: "2026-12-03"
+    backend: vllm
+    engine: "0.33.0"
+    cuda: "13.0"
+    min_driver_branch: R580
+    source: https://docs.nvidia.com/dynamo/latest/reference/compatibility
+
+# AI Enterprise lifecycle notices that touch this design (KSA-DES-007 section 2).
+not_allowed:
+  - image: nvcr.io/nim/meta/llama-3.1-70b-instruct
+    reason: End of Support July 2026, model replaced
+    source: https://docs.nvidia.com/ai-enterprise/lifecycle/latest/eol-notices.html
+  - image: nvcr.io/nvidia/nemo-microservices
+    reason: NeMo Microservices End of Support 1 October 2026
+    source: https://docs.nvidia.com/ai-enterprise/lifecycle/latest/eol-notices.html
+
+# DCGM exporter 4.9.0 renamed these default metrics, and 4.8.3 renamed the Hostname label.
+# Alert and dashboard files must use the right-hand names.
+renamed_metrics:
+  DCGM_FI_DEV_GPU_UTIL: DCGM_FI_DEV_GPU_UTIL_RATIO
+  DCGM_FI_DEV_FB_USED: DCGM_FI_DEV_FB_USED_BYTES
+  DCGM_FI_DRIVER_VERSION: DCGM_FI_SYSTEM_DRIVER_VERSION
+renamed_labels:
+  Hostname: hostname
+
+nccl:
+  env_file: su1/stack/nccl/nccl-b200.env

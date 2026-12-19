@@ -14,8 +14,8 @@
 # training entry point are placeholders for the tenant's own framework.
 set -euo pipefail
 
-# NCCL over the eight compute rails (one ConnectX-7 per GPU).
-export NCCL_IB_HCA="=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_6,mlx5_7"
+# NCCL over the eight compute rails (one ConnectX-7 per GPU), names from LLD 6.2.
+export NCCL_IB_HCA="=mlx5_4,mlx5_7,mlx5_8,mlx5_9,mlx5_10,mlx5_13,mlx5_14,mlx5_15"
 export NCCL_IB_GID_INDEX=0
 export NCCL_SOCKET_IFNAME=bond0
 # NCCL_IB_PKEY is set per node by the TaskProlog (slurm/task.d/nccl-pkey.sh).

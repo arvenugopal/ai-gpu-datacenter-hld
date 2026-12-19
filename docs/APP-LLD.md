@@ -85,7 +85,7 @@ service, object and Kubernetes control plane nodes (`su1/configs/bcm/networks-in
 | Host firewall (nftables) | distribution package | svc01 to svc03 | 3, same file | | `su1/platform/svc/nftables-svc.conf` |
 | Policy routing | script and unit | svc01 to svc03, obj01 to obj04 | 7 | | `su1/platform/svc/vip-policy-routing.{sh,service}` |
 | Object store S3 (Ceph RADOS Gateway and cephadm ingress) | IBM Storage Ceph, PINNED | obj01 to obj04 | 4 gateways, 1 VIP | gateways 8080, VIP 443 | `su1/platform/objectstore.yaml`, `su1/platform/objstore/ceph-rgw.yaml` |
-| Base model llm-70b (NIM) | image digest PINNED | inference DGX, Kubernetes | 1 to 4 (2 GPUs each) | pod 8000, LB 10.40.12.20 | `su1/kubernetes/llm-70b-nim.yaml` |
+| Base model llm-70b (model-free NIM 2.1.7, KSA-DES-007 S8) | image digest PINNED | inference DGX, Kubernetes | 1 to 4 (2 GPUs each) | pod 8000, LB 10.40.12.20 | `su1/kubernetes/llm-70b-nim.yaml` |
 | Content safety (NIM) | 1.10.1 | inference DGX | 1 (1 GPU) | pod 8000, LB 10.40.12.21 | `su1/kubernetes/safety-nims.yaml` |
 | Jailbreak detection (NIM) | 1.10.1 | inference DGX | 1 (1 GPU) | pod 8000, LB 10.40.12.22 | `su1/kubernetes/safety-nims.yaml` |
 | Fine-tuned model (vLLM) | PINNED | inference DGX | 1 (2 GPUs) | pod 8000, LB 10.40.12.23 | `su1/kubernetes/llm-ft-vllm.yaml` |
@@ -291,9 +291,9 @@ a new tagged image, reviewed like code.
 
 | Item | Value |
 |---|---|
-| Image | `nvcr.io/nim/meta/llama-3.1-70b-instruct@sha256:PINNED` |
-| Profile | B200, NVFP4, tensor parallel 2. Profile ID read with `list-model-profiles` on the pinned image |
-| Weights | Downloaded from NGC on first start into `/raid/nim-cache` on the node |
+| Image | `nvcr.io/nim/nvidia/vllm-model-free-nim:2.1.7`, mirrored and pinned by digest. Replaces the model-specific Llama 3.1 70B NIM, End of Support since July 2026 (KSA-DES-007 F6) |
+| Profile | Tensor parallel 2, FP8 weights and FP8 KV cache. Selected by NIM for the local checkpoint; sizing in KSA-DES-007 8.4 |
+| Weights | MLflow model version `models:/llm-70b/<version>`, downloaded by the init container to `/raid/models` and served from there (`NIM_MODEL_PATH`). Nothing is pulled from NGC at run time |
 | API | OpenAI style, `POST /v1/chat/completions`, model name `llm-70b` |
 | Health | `GET /v1/health/ready` (readiness) |
 | Metrics | `GET /v1/metrics` on port 8000 |

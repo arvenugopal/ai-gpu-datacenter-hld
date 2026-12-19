@@ -1,21 +1,26 @@
-# NVIDIA GPU Operator values for the inference clusters (infer-a SIN1, infer-b MAA1).
-# Chart version is pinned in terraform/modules/k8s-gpu-platform.
+# NVIDIA GPU Operator values for the inference partition (DGX B200, KSA-DES-007 section 7.2).
+# Chart version is pinned in terraform/modules/k8s-gpu-platform (v26.7.3, AI Enterprise Infra 9.1).
+#
+# On DGX the GPU driver, Fabric Manager, NVIDIA Container Toolkit and DCGM come from the BCM
+# software image (su1/stack/stack-matrix.yaml, node_image), the same image the Slurm nodes run.
+# The Operator therefore does not install them:
+#   - driver: the chart default for 26.7.x is 595.91.07 (R595, end of life March 2027), and an
+#     Operator-managed upgrade from 595 to 620 without a reboot leaves GPUs unusable
+#     (GPU Operator 26.7.3 known issues). A node moves between Slurm and Kubernetes by changing
+#     its BCM category (D7), which only works if both use one driver.
+#   - toolkit: DGX OS ships Container Toolkit 1.20.2, the version in Infra 9.1.
+#   - dcgm: one host engine per node, from the image, pinned to DCGM 4.7.0 because DCGM
+#     Exporter 4.9.0 is tested with 4.7.0 and 4.7.1 only. The exporter connects to it.
 operator:
   defaultRuntime: containerd
 
 driver:
-  # Operator-managed driver. B200 MIG needs driver branch R570 at 570.133.20 or later;
-  # the chart's default driver for the pinned release meets this.
-  enabled: true
-  upgradePolicy:
-    autoUpgrade: true
-    maxParallelUpgrades: 1
-    drain:
-      enable: true
-      deleteEmptyDir: true
-      timeoutSeconds: 900
+  enabled: false
 
 toolkit:
+  enabled: false
+
+cdi:
   enabled: true
 
 devicePlugin:
@@ -31,8 +36,17 @@ migManager:
     name: kestrel-mig-parted-config
     default: all-disabled
 
+dcgm:
+  enabled: false
+
 dcgmExporter:
   enabled: true
+  env:
+    # Host engine started by the nvidia-dcgm service in the node image. The exporter pod is not on
+    # the host network, so this is the address the host engine listens on for the pod network.
+    # Set at Phase 0 from the image's nv-hostengine bind address; test T-S6 proves metrics flow.
+    - name: DCGM_REMOTE_HOSTENGINE_INFO
+      value: SET_AT_PHASE0:5555
   serviceMonitor:
     enabled: true
     interval: 15s

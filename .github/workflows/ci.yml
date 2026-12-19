@@ -22,6 +22,7 @@ jobs:
       - run: yamllint -s .
       - run: aidc check
       - run: aidc verify
+      - run: aidc stack-check
       - run: pytest -q
 
   terraform:
@@ -59,6 +60,7 @@ jobs:
             kubernetes/gpu-operator/mig-parted-config.yaml \
             kubernetes/kueue kubernetes/monitoring/dcgm-alerts.yaml \
             kubernetes/network-operator/nic-cluster-policy.yaml \
-            kubernetes/security kubernetes/inference
+            kubernetes/security kubernetes/inference \
+            su1/stack/policy
       - name: Shellcheck Slurm scripts
-        run: shellcheck slurm/prolog.d/*.sh slurm/epilog.d/*.sh slurm/ctld.d/*.sh slurm/task.d/*.sh slurm/jobs/*.sbatch
+        run: shellcheck slurm/prolog.d/*.sh slurm/epilog.d/*.sh slurm/ctld.d/*.sh slurm/task.d/*.sh slurm/jobs/*.sbatch su1/stack/*/*.sh

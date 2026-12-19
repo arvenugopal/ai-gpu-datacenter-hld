@@ -5,16 +5,9 @@ kind: NicClusterPolicy
 metadata:
   name: nic-cluster-policy
 spec:
-  ofedDriver:
-    image: doca-driver
-    repository: nvcr.io/nvidia/mellanox
-    version: doca-driver-version-pinned-by-release   # set from the Network Operator release notes
-    upgradePolicy:
-      autoUpgrade: true
-      maxParallelUpgrades: 1
-      drain:
-        enable: true
-        deleteEmptyDir: true
+  # No ofedDriver: DOCA-OFED is installed on the host by the BCM image (DOCA 3.6.1). On NVLink 5
+  # systems such as DGX B200 the GPU driver's NVLink Subnet Manager holds ib_umad, which stops a
+  # containerized DOCA-OFED update (GPU Operator 26.7.2 known issues). KSA-DES-007 decision S4.
   rdmaSharedDevicePlugin:
     image: k8s-rdma-shared-dev-plugin
     repository: nvcr.io/nvidia/mellanox

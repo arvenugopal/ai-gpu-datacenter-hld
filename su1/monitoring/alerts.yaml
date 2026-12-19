@@ -7,25 +7,25 @@ groups:
       - alert: GpuXidError
         expr: increase(DCGM_FI_DEV_XID_ERRORS[5m]) > 0
         labels: {severity: page}
-        annotations: {summary: "XID {{ $value }} on {{ $labels.Hostname }} GPU {{ $labels.gpu }}. Drain the node."}
+        annotations: {summary: "XID {{ $value }} on {{ $labels.hostname }} GPU {{ $labels.gpu }}. Drain the node."}
       - alert: GpuDoubleBitEcc
         expr: increase(DCGM_FI_DEV_ECC_DBE_VOL_TOTAL[10m]) > 0
         labels: {severity: page}
-        annotations: {summary: "Uncorrectable ECC on {{ $labels.Hostname }}. Drain and open a support case."}
+        annotations: {summary: "Uncorrectable ECC on {{ $labels.hostname }}. Drain and open a support case."}
       - alert: GpuRowRemapFailure
         expr: DCGM_FI_DEV_ROW_REMAP_FAILURE > 0
         labels: {severity: page}
-        annotations: {summary: "Row remap failed on {{ $labels.Hostname }}. GPU needs replacement."}
+        annotations: {summary: "Row remap failed on {{ $labels.hostname }}. GPU needs replacement."}
       - alert: GpuHot
         expr: DCGM_FI_DEV_GPU_TEMP > 85
         for: 10m
         labels: {severity: warn}
-        annotations: {summary: "GPU above 85 C for 10 minutes on {{ $labels.Hostname }}. Check rack inlet."}
+        annotations: {summary: "GPU above 85 C for 10 minutes on {{ $labels.hostname }}. Check rack inlet."}
       - alert: GpuMissing
-        expr: count by (Hostname) (DCGM_FI_DEV_GPU_TEMP) < 8
+        expr: count by (hostname) (DCGM_FI_DEV_GPU_TEMP) < 8
         for: 5m
         labels: {severity: page}
-        annotations: {summary: "{{ $labels.Hostname }} reports fewer than 8 GPUs."}
+        annotations: {summary: "{{ $labels.hostname }} reports fewer than 8 GPUs."}
   - name: facility
     rules:
       - alert: RackOverBudget

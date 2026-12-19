@@ -15,7 +15,7 @@ spec:
           labels:
             severity: critical
           annotations:
-            summary: "XID error on {{ $labels.Hostname }} GPU {{ $labels.gpu }}"
+            summary: "XID error on {{ $labels.hostname }} GPU {{ $labels.gpu }}"
             runbook: docs/runbooks/gpu-xid-errors.md
         - alert: GpuRowRemapFailure
           expr: DCGM_FI_DEV_ROW_REMAP_FAILURE > 0
@@ -23,7 +23,7 @@ spec:
           labels:
             severity: critical
           annotations:
-            summary: "Row remap failure on {{ $labels.Hostname }} GPU {{ $labels.gpu }}, plan RMA"
+            summary: "Row remap failure on {{ $labels.hostname }} GPU {{ $labels.gpu }}, plan RMA"
             runbook: docs/runbooks/node-drain-and-rma.md
         - alert: GpuTemperatureHigh
           expr: DCGM_FI_DEV_GPU_TEMP > 85
@@ -31,22 +31,23 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: "GPU {{ $labels.gpu }} on {{ $labels.Hostname }} above 85 C for 10 minutes"
+            summary: "GPU {{ $labels.gpu }} on {{ $labels.hostname }} above 85 C for 10 minutes"
             runbook: docs/runbooks/gpu-xid-errors.md
         - alert: GpuMissing
-          expr: count by (Hostname) (DCGM_FI_DEV_GPU_TEMP) < 8
+          expr: count by (hostname) (DCGM_FI_DEV_GPU_TEMP) < 8
           for: 5m
           labels:
             severity: critical
           annotations:
-            summary: "{{ $labels.Hostname }} reports fewer than 8 GPUs"
+            summary: "{{ $labels.hostname }} reports fewer than 8 GPUs"
             runbook: docs/runbooks/node-drain-and-rma.md
     - name: gpu.capacity
       rules:
+        # DCGM Exporter 4.9.0: utilisation is a 0 to 1 ratio under the new name (was a percentage).
         - record: cluster:gpu_utilisation:avg
-          expr: avg(DCGM_FI_DEV_GPU_UTIL)
+          expr: avg(DCGM_FI_DEV_GPU_UTIL_RATIO)
         - alert: GpuFleetIdle
-          expr: avg_over_time(cluster:gpu_utilisation:avg[6h]) < 30
+          expr: avg_over_time(cluster:gpu_utilisation:avg[6h]) < 0.30
           labels:
             severity: info
           annotations:

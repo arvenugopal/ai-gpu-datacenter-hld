@@ -1,9 +1,10 @@
-# One copy of a 70B instruct model on NIM, B200 profile NVFP4 with tensor parallel 2
-# (NIM support matrix, HLD 11.4; App LLD KSA-DES-004 section 5.6). This is the base model:
-# NIM downloads the weights from NGC into the node cache on first start (/raid/nim-cache).
-# Fine-tuned models from the MLflow registry are served by vLLM instead (llm-ft-vllm.yaml).
-# Clients reach it through the MetalLB address in model-endpoints.yaml, not this Service.
-# Replicas scale up to the team quota.
+# Base model llm-70b on the vLLM model-free NIM (KSA-DES-007 decision S8, replaces the
+# model-specific Llama 3.1 70B NIM, which NVIDIA AI Enterprise lists as End of Support since
+# July 2026). The weights are an approved 70B instruct checkpoint, quantised to FP8 by the
+# platform pipeline and registered in MLflow like any fine-tune, so the base model and the
+# fine-tunes follow one path: registry version -> eval gate -> this file -> Argo CD.
+# NIM serves a local directory given in NIM_MODEL_PATH (NIM model-free docs); nothing is pulled
+# from NGC at run time. Tensor parallel 2 on B200: sizing in KSA-DES-007 section 8.4.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -27,22 +28,55 @@ spec:
         - key: ai.internal/inference
           operator: Exists
           effect: NoSchedule
-      imagePullSecrets:
-        - name: ngc-registry
-      containers:
-        - name: nim
-          image: nvcr.io/nim/meta/llama-3.1-70b-instruct@sha256:PINNED_AT_DEPLOY
+      initContainers:
+        - name: fetch-model
+          image: registry.ai.internal/platform/mlflow@sha256:PINNED_AT_DEPLOY
+          command:
+            - sh
+            - -c
+            - >-
+              test -f /models/llm-70b-v${MODEL_VERSION}/model/config.json ||
+              mlflow artifacts download
+              -u "models:/llm-70b/${MODEL_VERSION}"
+              -d /models/llm-70b-v${MODEL_VERSION}
           env:
-            - name: NIM_TENSOR_PARALLEL_SIZE
-              value: "2"
-            # Profile ID printed by list-model-profiles for B200, NVFP4, TP2 on the pinned image.
-            - name: NIM_MODEL_PROFILE
-              value: "SET_FROM_LIST_MODEL_PROFILES"
-            - name: NGC_API_KEY
+            - name: MODEL_VERSION
+              value: "1"
+            - name: MLFLOW_TRACKING_URI
+              value: https://mlflow.ai.internal
+            - name: MLFLOW_TRACKING_USERNAME
               valueFrom:
                 secretKeyRef:
-                  name: ngc-api
-                  key: key
+                  name: mlflow-reader
+                  key: username
+            - name: MLFLOW_TRACKING_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mlflow-reader
+                  key: password
+            - name: REQUESTS_CA_BUNDLE
+              value: /etc/ai-ca/ca.crt
+          volumeMounts:
+            - name: models
+              mountPath: /models
+            - name: ai-ca
+              mountPath: /etc/ai-ca
+              readOnly: true
+      containers:
+        - name: nim
+          # nvcr.io/nim/nvidia/vllm-model-free-nim:2.1.7 (vLLM 0.33.0), mirrored and pinned by digest.
+          image: registry.ai.internal/nim/vllm-model-free-nim@sha256:PINNED_AT_DEPLOY
+          env:
+            - name: MODEL_VERSION
+              value: "1"
+            - name: NIM_MODEL_PATH
+              value: /models/llm-70b-v$(MODEL_VERSION)/model
+            - name: NIM_SERVED_MODEL_NAME
+              value: llm-70b
+            - name: NIM_TENSOR_PARALLEL_SIZE
+              value: "2"
+            - name: NIM_CACHE_PATH
+              value: /opt/nim/.cache
           ports:
             - containerPort: 8000
               name: http
@@ -60,13 +94,29 @@ spec:
             periodSeconds: 10
             failureThreshold: 60
           volumeMounts:
-            - name: model-cache
+            - name: models
+              mountPath: /models
+              readOnly: true
+            - name: nim-cache
               mountPath: /opt/nim/.cache
+            - name: dshm
+              mountPath: /dev/shm
       volumes:
-        - name: model-cache
+        - name: models
+          hostPath:
+            path: /raid/models
+            type: DirectoryOrCreate
+        - name: nim-cache
           hostPath:
             path: /raid/nim-cache
             type: DirectoryOrCreate
+        - name: ai-ca
+          configMap:
+            name: ai-ca
+        - name: dshm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 16Gi
 ---
 apiVersion: v1
 kind: Service

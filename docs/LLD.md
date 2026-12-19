@@ -691,7 +691,7 @@ passes the G1 test set, then rolls through by node category.
 
 | Layer | Rule |
 |---|---|
-| DGX OS and GPU driver | DGX OS 7 release current at Phase 0, driver on the R570 branch, 570.133.20 or later. One BCM software image per category, named with the date |
+| DGX OS and GPU driver | DGX OS 7 release current at Phase 0, driver R620 LTSB 620.70.10 (changed from R570, now at end of support). One BCM software image per stack release for all DGX categories. Versions, rules and upgrade process: software stack LLD (KSA-DES-007) |
 | Switch OS | Cumulus Linux release that NVIDIA lists for SN5600 and SN2201 at Phase 0. QM9700 MLNX-OS release paired with UFM 6.27 or later |
 | Slurm | 26.05 maintenance release current at Phase 0 |
 | Kubernetes stack | Versions in HLD section 10, pinned in Terraform |

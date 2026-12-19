@@ -1,4 +1,4 @@
-"""Command line: `aidc check`, `report`, `gen`, `verify` and `validate-cabling`."""
+"""Command line: `aidc check`, `report`, `gen`, `verify`, `validate-cabling` and `stack-check`."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import re
 import sys
 from pathlib import Path
 
-from aidc import config, render, sizing, validate
+from aidc import config, render, sizing, stack, validate
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -56,6 +56,7 @@ def main(argv: list[str] | None = None) -> int:
         "target", nargs="?", choices=["all", "slurm"], default="all"
     )
     sub.add_parser("verify", help="exit 1 if generated files differ from config")
+    sub.add_parser("stack-check", help="check the software stack matrix and the files that carry it")
     val = sub.add_parser("validate-cabling", help="compare observed links with a cable plan")
     val.add_argument("plan", help="cable plan CSV, for example network/sin1-ib-cable-plan.csv")
     src = val.add_mutually_exclusive_group(required=True)
@@ -74,6 +75,13 @@ def main(argv: list[str] | None = None) -> int:
             result = validate.compare(expected, validate.parse_lldp_csv(text))
         print(result.report())
         return 0 if result.passed else 1
+
+    if args.command == "stack-check":
+        failed = 0
+        for name, passed, detail in stack.stack_checks(Path(args.root)):
+            print(f"[{'PASS' if passed else 'FAIL'}] {name}: {detail}")
+            failed += not passed
+        return 1 if failed else 0
 
     design = config.load(args.config)
     root = Path(args.root)

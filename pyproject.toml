@@ -34,3 +34,4 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 # Drawing code is mostly coordinates and caption strings; long lines read better unwrapped.
 "src/aidc/drawings.py" = ["E501"]
 "tools/hld_figures.py" = ["E501"]
+"tools/stack_figures.py" = ["E501"]

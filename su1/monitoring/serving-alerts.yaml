@@ -1,0 +1,26 @@
+# Serving alerts for NIM and vLLM endpoints (KSA-DES-007 section 10.2). The model-free NIM runs
+# vLLM 0.33.0, so both expose vLLM's Prometheus metrics. Metric names are read from /metrics on
+# the pinned images at G1 (test T-S8) before these rules go live; baselines come from the G1
+# inference load test (HLD 15).
+groups:
+  - name: serving
+    rules:
+      - record: model:ttft_seconds:p95
+        expr: histogram_quantile(0.95, sum by (le, model_name) (rate(vllm:time_to_first_token_seconds_bucket[5m])))
+      - record: model:e2e_seconds:p95
+        expr: histogram_quantile(0.95, sum by (le, model_name) (rate(vllm:e2e_request_latency_seconds_bucket[5m])))
+      - alert: ModelTimeToFirstTokenHigh
+        expr: model:ttft_seconds:p95 > 1.5 * on(model_name) group_left() model_ttft_p95_baseline_seconds
+        for: 10m
+        labels: {severity: warn}
+        annotations: {summary: "{{ $labels.model_name }} p95 time to first token 50% above the G1 baseline. Check queue depth and add a replica."}
+      - alert: ModelQueueBuilding
+        expr: sum by (model_name) (vllm:num_requests_waiting) > 32
+        for: 5m
+        labels: {severity: warn}
+        annotations: {summary: "{{ $labels.model_name }} has more than 32 requests waiting for 5 minutes. Scale out within the team quota."}
+      - alert: ModelEndpointDown
+        expr: up{job=~"llm-.*|team-.*"} == 0
+        for: 2m
+        labels: {severity: page}
+        annotations: {summary: "Model endpoint {{ $labels.job }} is not answering scrapes."}

@@ -1,0 +1,35 @@
+# Only images from the internal registry, pinned by digest, run on the inference partition
+# (KSA-DES-007 decision S5). Built-in ValidatingAdmissionPolicy, no extra admission controller.
+# Namespaces labelled ai.internal/image-policy=exempt (kube-system, the operators) are skipped.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: internal-registry-by-digest
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods"]
+  validations:
+    - expression: >-
+        object.spec.containers.all(c, c.image.startsWith('registry.ai.internal/') && c.image.contains('@sha256:'))
+        && (!has(object.spec.initContainers) || object.spec.initContainers.all(c,
+        c.image.startsWith('registry.ai.internal/') && c.image.contains('@sha256:')))
+      message: "Images must come from registry.ai.internal and be pinned by digest (image@sha256:...)."
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: internal-registry-by-digest
+spec:
+  policyName: internal-registry-by-digest
+  validationActions: ["Deny"]
+  matchResources:
+    namespaceSelector:
+      matchExpressions:
+        - key: ai.internal/image-policy
+          operator: NotIn
+          values: ["exempt"]

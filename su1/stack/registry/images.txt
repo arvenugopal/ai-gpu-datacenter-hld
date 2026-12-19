@@ -1,0 +1,9 @@
+# NGC images mirrored into registry.ai.internal for stack release 27.1 (KSA-DES-007 section 7.3).
+# One line per image: source reference, then the target path under registry.ai.internal.
+# mirror-images.sh resolves each tag to a digest once and writes images.lock; manifests and job
+# templates take digests from images.lock, never tags.
+nvcr.io/nvidia/pytorch:26.11-py3                                  nvidia/pytorch
+nvcr.io/nvidia/nemo:26.06                                         nvidia/nemo
+nvcr.io/nim/nvidia/vllm-model-free-nim:2.1.7                      nim/vllm-model-free-nim
+nvcr.io/nim/nvidia/llama-3.1-nemoguard-8b-content-safety:1.10.1   nim/content-safety
+nvcr.io/nim/nvidia/nemoguard-jailbreak-detect:1.10.1              nim/jailbreak-detect

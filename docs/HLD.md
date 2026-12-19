@@ -249,7 +249,7 @@ The DGX 10GbE host port is not used. Provisioning runs over in-band, as in the R
 | Layer | Component | Version | Note |
 |---|---|---|---|
 | Node OS | DGX OS | Release current at Phase 0 | Pinned in the LLD |
-| GPU driver | R570 branch | 570.133.20 or later | Needed for B200 MIG on the inference partition |
+| GPU driver | R620 Long Term Support Branch | 620.70.10 | Changed from R570, now at end of support. Reasons and full version matrix in the software stack LLD (KSA-DES-007) |
 | Cluster manager | NVIDIA Base Command Manager | Release current at Phase 0 | RA. Provisions all nodes and switches |
 | Fabric manager | UFM | 6.27 or later | RA |
 | Training scheduler | Slurm | 26.05 | topology/tree matched to the rails |
@@ -319,7 +319,7 @@ rebuilt.
 
 The NIM support matrix lists a B200 profile for Llama 3.1 70B Instruct at NVFP4 with tensor
 parallel size 2. On that profile the 32 inference GPUs hold up to 16 copies of a 70B model.
-Smaller models can share a GPU through MIG on the R570 driver (section 10).
+Smaller models can share a GPU through MIG (section 10).
 
 Tokens per second and latency depend on prompt and answer length, so this HLD does not state
 them. They are measured at G1 on one DGX with the organisation's own prompt mix and become the
