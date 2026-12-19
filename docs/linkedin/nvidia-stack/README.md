@@ -84,7 +84,24 @@ The hosted services need a check first. NVIDIA ended support for NeMo Microservi
 
 The article closes its tour with an end to end flow. I drew the same stack as layers, because each layer needs one owner and one tool to change it.
 
-![Every layer has one owner and one way to change it: the software stack on one DGX B200 unit, 8 layers](stack-layers.png)
+**Every layer has one owner and one way to change it** (release 27.1, one DGX B200 unit)
+
+```mermaid
+flowchart TB
+    L8["<b>Serving</b> · article: NIM<br/>Model-free NIM 2.1.7 and two guardrail NIMs<br/><i>Git digest, Argo CD</i>"]
+    L7["<b>Distributed inference</b> · article: Dynamo<br/>Dynamo 1.7.x, added when a trigger fires<br/><i>Not at build</i>"]
+    L6["<b>Engines</b> · article: TensorRT-LLM<br/>vLLM 0.33 in NIM; TensorRT-LLM in NIM profiles<br/><i>Inside NIM</i>"]
+    L5["<b>Training</b> · article: NeMo<br/>NeMo 26.06: Megatron Core 0.18, FP8<br/><i>Slurm, by digest</i>"]
+    L4["<b>Libraries</b> · article: CUDA<br/>CUDA 13.5, cuBLAS, cuDNN 9.28, NCCL 2.32<br/><i>NGC mirror</i>"]
+    L3["<b>Cluster</b><br/>Slurm 26.05; GPU Operator 26.7.3, Kueue<br/><i>Terraform, BCM</i>"]
+    L2["<b>Node image</b><br/>DGX OS 7, driver R620 620.70.10, DOCA, DCGM 4.7<br/><i>BCM image</i>"]
+    L1["<b>Firmware</b><br/>DGX B200 26.03.1, ConnectX-7, BlueField-3<br/><i>BCM bundle</i>"]
+    L8 --- L7 --- L6 --- L5 --- L4 --- L3 --- L2 --- L1
+    classDef guard fill:#E3EEFB,stroke:#1F6FD1,stroke-width:2px
+    class L2 guard
+```
+
+Each box shows the layer, what runs in it, and how it is delivered.
 
 The node image is the layer I would guard most. It holds the driver, and every container above depends on it. A package installed by hand on a running node is gone at the next reboot from the image, which is what I want. Each quarter the whole stack moves as one release: build the image, run a canary for 7 days, pass a gate, then roll out in batches of 4 nodes.
 
