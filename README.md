@@ -33,6 +33,7 @@ source or a numbered assumption, and every config file checked in CI against the
 | [06 Operations](docs/06-operations.md) | SLOs, RACI, alerting, incident and change process, runbook index | [PDF](docs/pack/06-operations.pdf) |
 | [KSA-DES-004 App LLD](docs/APP-LLD.md) | AI platform services: gateway, guardrails, registry, object store, model serving | [PDF](docs/pack/04-app-lld.pdf) |
 | [KSA-DES-007 Software stack LLD](docs/STACK-LLD.md) | Driver to served model: version matrix and rules, how each layer is installed, tuning, licensing, monitoring, security, quarterly upgrade and rollback | [PDF](docs/pack/07-stack-lld.pdf) |
+| [Article: NVIDIA's AI software stack in practice](docs/linkedin/nvidia-stack/README.md) | The stack design told layer by layer, CUDA to NeMo, following Gajanan Hatkar's article (credited) | |
 | Full pack | All six documents in one file | [PDF](docs/pack/kestrel-design-pack.pdf) |
 
 ## Implementation artefacts
