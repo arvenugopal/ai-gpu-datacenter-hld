@@ -40,7 +40,7 @@ COVER = (
 
 def build() -> Path:
     OUT.mkdir(parents=True, exist_ok=True)
-    body = build_pack._render((DOCS / "HLD.md").read_text(encoding="utf-8"))
+    body = build_pack._single_links(build_pack._render((DOCS / "HLD.md").read_text(encoding="utf-8")))
     page = COVER + build_pack._doc_html("HLD.md", "KSA-DES-002", "High-level design", body, "hld")
     html = f"<html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{page}</body></html>"
     HTML(string=html, base_url=str(DOCS)).write_pdf(PDF)

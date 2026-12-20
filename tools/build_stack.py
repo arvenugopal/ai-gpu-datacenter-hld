@@ -56,7 +56,7 @@ def build_one(src, pdf, docid, short, title, lines, version) -> Path:
         f"<div class='sub'>{lines}</div></div>"
         f"<div class='meta'>Venugopal A.R. &middot; Version {version} &middot; December 2026</div></section>"
     )
-    body = build_pack._render((DOCS / src).read_text(encoding="utf-8"))
+    body = build_pack._single_links(build_pack._render((DOCS / src).read_text(encoding="utf-8")))
     page = cover + build_pack._doc_html(src, docid, short, body, docid.lower())
     html = f"<html><head><meta charset='utf-8'><style>{css}</style></head><body>{page}</body></html>"
     out = OUT / pdf

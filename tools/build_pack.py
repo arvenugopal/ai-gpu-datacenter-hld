@@ -111,15 +111,38 @@ def _cover(doc_id: str, title: str) -> str:
     )
 
 
+REPO_URL = "https://github.com/arvenugopal/ai-gpu-datacenter-hld"
+# PDFs built by the other tools, so a link to their source opens the PDF
+EXTRA_PDF = {
+    "APP-LLD.md": "04-app-lld.pdf",
+    "STACK-LLD.md": "07-stack-lld.pdf",
+    "PLAYBOOK.md": "08-playbook.pdf",
+}
+
+
+def web_link(target: str, frag: str = "") -> str:
+    """Turn a link relative to docs/ into a GitHub address that works from any PDF viewer.
+
+    Relative links in a PDF resolve against the folder of the build machine, so they break
+    as soon as the PDF is opened anywhere else.
+    """
+    pdf = SOURCE_TO_PDF.get(target) or EXTRA_PDF.get(target)
+    if pdf:
+        return f"{REPO_URL}/blob/main/docs/pack/{pdf}"
+    path = (DOCS / target).resolve()
+    rel = path.relative_to(ROOT).as_posix()
+    kind = "tree" if path.is_dir() or target.endswith("/") else "blob"
+    return f"{REPO_URL}/{kind}/main/{rel}{frag}"
+
+
 def _single_links(html: str) -> str:
-    """In a single PDF, point links to other documents at their PDFs."""
+    """In a single PDF, point every link to another file at its address on GitHub."""
 
     def fix(m: re.Match[str]) -> str:
         target, frag = m.group(1), m.group(2) or ""
-        pdf = SOURCE_TO_PDF.get(target)
-        return f'href="{pdf}{frag}"' if pdf else m.group(0)
+        return f'href="{web_link(target, frag)}"'
 
-    return re.sub(r'href="([\w.-]+\.md)(#[^"]*)?"', fix, html)
+    return re.sub(r'href="(?!https?:|mailto:|#)([^"#]+)(#[^"]*)?"', fix, html)
 
 
 def _pack_links(html: str, key: str) -> str:
@@ -151,7 +174,7 @@ def build() -> list[Path]:
     pack_parts = [_cover("KSA-DES", "AI Data Center Design Pack")]
     for src, pdf, doc_id, title, key in DOCUMENTS:
         body = _render((DOCS / src).read_text(encoding="utf-8"))
-        pack_parts.append(_doc_html(src, doc_id, title, _pack_links(body, key), key))
+        pack_parts.append(_doc_html(src, doc_id, title, _single_links(_pack_links(body, key)), key))
         if pdf is None:
             continue
         page = _cover(doc_id, title) + _doc_html(src, doc_id, title, _single_links(body), key)

@@ -509,9 +509,9 @@ def build_pdf() -> Path:
         "<div class='sub'>Racks, power, port maps, cable schedule, addressing<br>"
         "Slurm, Kubernetes and AI platform configuration, monitoring, spares<br>"
         "Built on HLD KSA-DES-002 v3.1. Reference design. Nothing is bought or deployed.</div>"
-        "</div><div class='meta'>Venugopal A.R. &middot; Version 1.0 &middot; December 2026</div></section>"
+        "</div><div class='meta'>Venugopal A.R. &middot; Version 1.1 &middot; December 2026</div></section>"
     )
-    body = build_pack._render((DOCS / "LLD.md").read_text(encoding="utf-8"))
+    body = build_pack._single_links(build_pack._render((DOCS / "LLD.md").read_text(encoding="utf-8")))
     page = cover + build_pack._doc_html("LLD.md", "KSA-DES-003", "Low-level design", body, "lld")
     html = f"<html><head><meta charset='utf-8'><style>{css}</style></head><body>{page}</body></html>"
     pdf = build_pack.OUT / "03-lld.pdf"
