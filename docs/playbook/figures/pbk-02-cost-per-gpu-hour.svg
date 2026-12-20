@@ -1,0 +1,42 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1100' height='470' viewBox='0 0 1100 470' role='img' aria-label='Own build against renting'>
+<title>Own build against renting</title>
+<rect width='1100' height='470' fill='#FFFFFF'/>
+<text x='30.0' y='38.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='21' font-weight='700' fill='#1B2A41' text-anchor='start'>Own build against renting</text>
+<text x='30.0' y='62.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='400' fill='#5B6B82' text-anchor='start'>USD 10.14M a year (4-year depreciation plus running cost) over 248 GPUs. Cloud prices Sep 2026, HLD 13.3</text>
+<path d='M290.0,90.0 L290.0,408.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<text x='290.0' y='428.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='middle'>0</text>
+<path d='M430.0,90.0 L430.0,408.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<text x='430.0' y='428.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='middle'>2</text>
+<path d='M570.0,90.0 L570.0,408.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<text x='570.0' y='428.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='middle'>4</text>
+<path d='M710.0,90.0 L710.0,408.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<text x='710.0' y='428.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='middle'>6</text>
+<path d='M850.0,90.0 L850.0,408.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<text x='850.0' y='428.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='middle'>8</text>
+<path d='M990.0,90.0 L990.0,408.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<text x='990.0' y='428.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='middle'>10</text>
+<text x='640.0' y='452.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#5B6B82' text-anchor='middle'>USD per GPU-hour</text>
+<text x='278.0' y='120.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='400' fill='#1B2A41' text-anchor='end'>Own build at 50% utilisation</text>
+<rect x='290.0' y='100.0' width='653.8' height='30.0' rx='2' fill='#E8F1DA' stroke='#4E8200' stroke-width='1.2'/>
+<text x='953.8' y='120.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='600' fill='#1B2A41' text-anchor='start'>9.34</text>
+<text x='278.0' y='164.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='600' fill='#1B2A41' text-anchor='end'>Own build at 70% utilisation</text>
+<rect x='290.0' y='144.0' width='466.9' height='30.0' rx='2' fill='#CFE3B4' stroke='#4E8200' stroke-width='1.2'/>
+<text x='766.9' y='164.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='600' fill='#1B2A41' text-anchor='start'>6.67</text>
+<text x='278.0' y='208.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='400' fill='#1B2A41' text-anchor='end'>Own build at 85% utilisation</text>
+<rect x='290.0' y='188.0' width='384.3' height='30.0' rx='2' fill='#E8F1DA' stroke='#4E8200' stroke-width='1.2'/>
+<text x='684.3' y='208.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='600' fill='#1B2A41' text-anchor='start'>5.49</text>
+<text x='278.0' y='252.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='400' fill='#1B2A41' text-anchor='end'>Modal, on demand</text>
+<rect x='290.0' y='232.0' width='437.5' height='30.0' rx='2' fill='#DCE8F7' stroke='#2D6DB5' stroke-width='1.2'/>
+<text x='737.5' y='252.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='600' fill='#1B2A41' text-anchor='start'>6.25</text>
+<text x='278.0' y='296.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='400' fill='#1B2A41' text-anchor='end'>Lambda, on demand</text>
+<rect x='290.0' y='276.0' width='468.3' height='30.0' rx='2' fill='#DCE8F7' stroke='#2D6DB5' stroke-width='1.2'/>
+<text x='768.3' y='296.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='600' fill='#1B2A41' text-anchor='start'>6.69</text>
+<text x='278.0' y='340.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='400' fill='#1B2A41' text-anchor='end'>RunPod, on demand</text>
+<rect x='290.0' y='320.0' width='475.3' height='30.0' rx='2' fill='#DCE8F7' stroke='#2D6DB5' stroke-width='1.2'/>
+<text x='775.3' y='340.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='600' fill='#1B2A41' text-anchor='start'>6.79</text>
+<text x='278.0' y='384.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='400' fill='#1B2A41' text-anchor='end'>CoreWeave, on demand</text>
+<rect x='290.0' y='364.0' width='602.0' height='30.0' rx='2' fill='#DCE8F7' stroke='#2D6DB5' stroke-width='1.2'/>
+<text x='902.0' y='384.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='600' fill='#1B2A41' text-anchor='start'>8.60</text>
+<path d='M727.5,82.0 L727.5,408.0' fill='none' stroke='#B26B00' stroke-width='1.5' stroke-dasharray='5,4'/>
+<text x='719.5' y='78.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#B26B00' text-anchor='end'>Break-even with the cheapest on-demand price: about 75% utilisation</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1100' height='340' viewBox='0 0 1100 340' role='img' aria-label='With 2N power, one feed must carry the whole rack'>
+<title>With 2N power, one feed must carry the whole rack</title>
+<rect width='1100' height='340' fill='#FFFFFF'/>
+<text x='30.0' y='38.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='21' font-weight='700' fill='#1B2A41' text-anchor='start'>With 2N power, one feed must carry the whole rack</text>
+<text x='30.0' y='62.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='400' fill='#5B6B82' text-anchor='start'>A 32 A PDU falls short of a 28.6 kW rack. Every rack gets a 63 A three-phase feed per PDU (LLD C1)</text>
+<path d='M330.0,100.0 L330.0,308.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<text x='330.0' y='328.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='middle'>0 kW</text>
+<path d='M510.0,100.0 L510.0,308.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<text x='510.0' y='328.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='middle'>10 kW</text>
+<path d='M690.0,100.0 L690.0,308.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<text x='690.0' y='328.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='middle'>20 kW</text>
+<path d='M870.0,100.0 L870.0,308.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<text x='870.0' y='328.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='middle'>30 kW</text>
+<path d='M1050.0,100.0 L1050.0,308.0' fill='none' stroke='#D5DBE5' stroke-width='1'/>
+<text x='1050.0' y='328.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='middle'>40 kW</text>
+<path d='M844.8,94.0 L844.8,308.0' fill='none' stroke='#B23A2A' stroke-width='1.5' stroke-dasharray='5,4'/>
+<text x='318.0' y='135.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='400' fill='#1B2A41' text-anchor='end'>Compute rack, 2 x DGX B200</text>
+<rect x='330.0' y='110.0' width='514.8' height='40.0' rx='2' fill='#FBE3DE' stroke='#B23A2A' stroke-width='1.2'/>
+<text x='854.8' y='135.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='600' fill='#1B2A41' text-anchor='start'>28.6 kW</text>
+<text x='318.0' y='201.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='400' fill='#1B2A41' text-anchor='end'>One 400 V 32 A PDU, 80% continuous</text>
+<rect x='330.0' y='176.0' width='318.6' height='40.0' rx='2' fill='#DCE8F7' stroke='#2D6DB5' stroke-width='1.2'/>
+<text x='658.6' y='201.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='600' fill='#1B2A41' text-anchor='start'>17.7 kW</text>
+<text x='318.0' y='267.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='400' fill='#1B2A41' text-anchor='end'>One 400 V 63 A PDU</text>
+<rect x='330.0' y='242.0' width='628.2' height='40.0' rx='2' fill='#E8F1DA' stroke='#4E8200' stroke-width='1.2'/>
+<text x='968.2' y='267.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='600' fill='#1B2A41' text-anchor='start'>34.9 kW</text>
+</svg>

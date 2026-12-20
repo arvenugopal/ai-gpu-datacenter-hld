@@ -1,0 +1,60 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1100' height='430' viewBox='0 0 1100 430' role='img' aria-label='Twelve plays, three gates'>
+<title>Twelve plays, three gates</title>
+<rect width='1100' height='430' fill='#FFFFFF'/>
+<text x='30.0' y='38.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='21' font-weight='700' fill='#1B2A41' text-anchor='start'>Twelve plays, three gates</text>
+<text x='30.0' y='62.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='14' font-weight='400' fill='#5B6B82' text-anchor='start'>One DGX B200 scalable unit, 248 GPUs, Singapore colocation. Each play closes at the gate shown</text>
+<rect x='30.0' y='95.0' width='250.0' height='72.0' rx='4' fill='#E8F1DA' stroke='#4E8200' stroke-width='1.4'/>
+<text x='44.0' y='125.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#4E8200' text-anchor='start'>Play 1</text>
+<text x='44.0' y='149.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15' font-weight='600' fill='#1B2A41' text-anchor='start'>Build or rent</text>
+<text x='266.0' y='125.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='end'>closes at G0</text>
+<rect x='300.0' y='95.0' width='250.0' height='72.0' rx='4' fill='#E8F1DA' stroke='#4E8200' stroke-width='1.4'/>
+<text x='314.0' y='125.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#4E8200' text-anchor='start'>Play 2</text>
+<text x='314.0' y='149.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15' font-weight='600' fill='#1B2A41' text-anchor='start'>Size from the workload</text>
+<text x='536.0' y='125.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='end'>closes at G0</text>
+<rect x='570.0' y='95.0' width='250.0' height='72.0' rx='4' fill='#E8F1DA' stroke='#4E8200' stroke-width='1.4'/>
+<text x='584.0' y='125.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#4E8200' text-anchor='start'>Play 3</text>
+<text x='584.0' y='149.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15' font-weight='600' fill='#1B2A41' text-anchor='start'>Reference unit</text>
+<text x='806.0' y='125.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='end'>closes at G0</text>
+<rect x='840.0' y='95.0' width='250.0' height='72.0' rx='4' fill='#E8F1DA' stroke='#4E8200' stroke-width='1.4'/>
+<text x='854.0' y='125.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#4E8200' text-anchor='start'>Play 4</text>
+<text x='854.0' y='149.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15' font-weight='600' fill='#1B2A41' text-anchor='start'>Power per rack and feed</text>
+<text x='1076.0' y='125.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='end'>closes at G0</text>
+<rect x='30.0' y='189.0' width='250.0' height='72.0' rx='4' fill='#E8F1DA' stroke='#4E8200' stroke-width='1.4'/>
+<text x='44.0' y='219.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#4E8200' text-anchor='start'>Play 5</text>
+<text x='44.0' y='243.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15' font-weight='600' fill='#1B2A41' text-anchor='start'>Cooling and floor</text>
+<text x='266.0' y='219.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='end'>closes at G0</text>
+<rect x='300.0' y='189.0' width='250.0' height='72.0' rx='4' fill='#DCE8F7' stroke='#2D6DB5' stroke-width='1.4'/>
+<text x='314.0' y='219.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#2D6DB5' text-anchor='start'>Play 6</text>
+<text x='314.0' y='243.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15' font-weight='600' fill='#1B2A41' text-anchor='start'>Four networks</text>
+<text x='536.0' y='219.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='end'>closes at G1</text>
+<rect x='570.0' y='189.0' width='250.0' height='72.0' rx='4' fill='#DCE8F7' stroke='#2D6DB5' stroke-width='1.4'/>
+<text x='584.0' y='219.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#2D6DB5' text-anchor='start'>Play 7</text>
+<text x='584.0' y='243.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15' font-weight='600' fill='#1B2A41' text-anchor='start'>Storage from checkpoint</text>
+<text x='806.0' y='219.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='end'>closes at G1</text>
+<rect x='840.0' y='189.0' width='250.0' height='72.0' rx='4' fill='#DCE8F7' stroke='#2D6DB5' stroke-width='1.4'/>
+<text x='854.0' y='219.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#2D6DB5' text-anchor='start'>Play 8</text>
+<text x='854.0' y='243.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15' font-weight='600' fill='#1B2A41' text-anchor='start'>Stack and support dates</text>
+<text x='1076.0' y='219.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='end'>closes at G1</text>
+<rect x='30.0' y='283.0' width='250.0' height='72.0' rx='4' fill='#E8F1DA' stroke='#4E8200' stroke-width='1.4'/>
+<text x='44.0' y='313.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#4E8200' text-anchor='start'>Play 9</text>
+<text x='44.0' y='337.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15' font-weight='600' fill='#1B2A41' text-anchor='start'>Support terms in writing</text>
+<text x='266.0' y='313.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='end'>closes at G0</text>
+<rect x='300.0' y='283.0' width='250.0' height='72.0' rx='4' fill='#FFF1D6' stroke='#B26B00' stroke-width='1.4'/>
+<text x='314.0' y='313.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#B26B00' text-anchor='start'>Play 10</text>
+<text x='314.0' y='337.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15' font-weight='600' fill='#1B2A41' text-anchor='start'>Data to served model</text>
+<text x='536.0' y='313.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='end'>closes at G2</text>
+<rect x='570.0' y='283.0' width='250.0' height='72.0' rx='4' fill='#E8F1DA' stroke='#4E8200' stroke-width='1.4'/>
+<text x='584.0' y='313.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#4E8200' text-anchor='start'>Play 11</text>
+<text x='584.0' y='337.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15' font-weight='600' fill='#1B2A41' text-anchor='start'>Cost on one page</text>
+<text x='806.0' y='313.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='end'>closes at G0</text>
+<rect x='840.0' y='283.0' width='250.0' height='72.0' rx='4' fill='#FFF1D6' stroke='#B26B00' stroke-width='1.4'/>
+<text x='854.0' y='313.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='600' fill='#B26B00' text-anchor='start'>Play 12</text>
+<text x='854.0' y='337.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='15' font-weight='600' fill='#1B2A41' text-anchor='start'>Gates and day two</text>
+<text x='1076.0' y='313.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='12' font-weight='400' fill='#5B6B82' text-anchor='end'>closes at G2</text>
+<rect x='30.0' y='391.0' width='18.0' height='18.0' rx='3' fill='#E8F1DA' stroke='#4E8200' stroke-width='1.4'/>
+<text x='58.0' y='405.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>G0 investment: decided before any order</text>
+<rect x='380.0' y='391.0' width='18.0' height='18.0' rx='3' fill='#DCE8F7' stroke='#2D6DB5' stroke-width='1.4'/>
+<text x='408.0' y='405.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>G1 pilot: proven on 4 DGX before bulk racking</text>
+<rect x='730.0' y='391.0' width='18.0' height='18.0' rx='3' fill='#FFF1D6' stroke='#B26B00' stroke-width='1.4'/>
+<text x='758.0' y='405.0' font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size='13' font-weight='400' fill='#1B2A41' text-anchor='start'>G2 service: accepted before users arrive</text>
+</svg>
