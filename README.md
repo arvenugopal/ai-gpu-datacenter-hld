@@ -55,13 +55,19 @@ source or a numbered assumption, and every config file checked in CI against the
 
 ## Key results
 
-- The 70B, 1T-token reference run takes **21.8 days** on 248 B200 GPUs at 40% MFU.
-- The compute fabric matches NVIDIA's published counts: 31 nodes, 8 leaves, 256 leaf-spine links
-  per SU. Spines are built for two SUs on day 1, so growth needs no recabling.
-- SIN1 draws **931 kW** of its 1.2 MW contract. A second SU would need **1.57 MW**, so the design
-  flags a power uplift or a liquid-cooled SU2 before that order.
-- Cost per GPU-hour is **USD 5.45** in SIN1 at 70% utilisation (placeholder prices).
-- 508 InfiniBand links and 154 Ethernet links in SIN1, each with a cable ID and both-end labels.
+Figures from HLD v3.1 and LLD v1.1 (one DGX B200 SU in Singapore):
+
+- The 70B, 1T-token reference run takes about **14.3 days** at FP8 on the 27-system training
+  partition at 35% MFU (about 12.4 days on all 31). At BF16 it takes about 29 days, so FP8 is a
+  requirement.
+- The compute fabric matches NVIDIA's published counts for one SU: 31 nodes, 8 leaves, 4 spines,
+  508 links, non-blocking.
+- IT load is **496.4 kW** at maximum against a 500 kW contract: 19 racks, 28.6 kW per compute
+  rack, 2N power with a 63 A three-phase feed per PDU.
+- Cost per GPU-hour is **USD 6.67** at 70% utilisation from published prices. Owning beats the
+  cheapest on-demand B200 price (USD 6.25) only above about 75% sustained utilisation.
+- 845 links in SU1 (508 compute, 130 storage, 100 in-band, 107 out-of-band), each with a cable ID
+  and both-end labels.
 
 ![Compute fabric](docs/figures/hld-03-compute-fabric.svg)
 
